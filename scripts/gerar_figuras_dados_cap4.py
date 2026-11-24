@@ -5,7 +5,7 @@ Gera, a partir do conjunto de dados final do protocolo e do arquivo bruto da est
 * ``serie_pm25_sapo_2017_2023``: série horária de PM2,5 (2017 a 2023) com a média diária;
 * ``eda_sapo_cobertura_lacunas``: cobertura mensal de PM2,5 por bloco cronológico e maiores lacunas (em horas);
 * ``serie_temporal_componentes_sapo``: decomposição aditiva calculada só com horas medidas de 2017 a 2020,
-  mostrada em um trecho do treino;
+  mostrada em um trecho do treino (tendência e resíduo só nas horas com medição, com quebras nas lacunas);
 * ``artefatos/dados_cap4_resumo.json``: cobertura das colunas do arquivo, estatísticas descritivas,
   participação de cada componente na variância e maiores lacunas.
 """
@@ -167,7 +167,11 @@ def decomposition(df: pd.DataFrame) -> dict:
     detrended = y - trend
     profile = detrended.groupby(dev.index.hour).mean()
     seasonal = pd.Series(dev.index.hour, index=dev.index).map(profile).astype(float)
-    resid = y - trend - seasonal
+    resid = y - trend - seasonal  # já é NaN nas horas sem medição
+    # A média móvel usa as horas medidas da janela e, por isso, tem valor também dentro das lacunas.
+    # Na figura, a tendência é mostrada só nas horas com medição, como a série e o resíduo.
+    # As participações abaixo já usavam só essas horas, então não mudam.
+    trend_shown = trend.where(y.notna())
     ok = y.notna() & trend.notna()
     var_y = y[ok].var()
     shares = {
@@ -181,22 +185,34 @@ def decomposition(df: pd.DataFrame) -> dict:
 
     start, end = pd.Timestamp("2019-06-01"), pd.Timestamp("2019-09-30 23:59")
     sl = slice(start, end)
-    fig, axes = plt.subplots(4, 1, figsize=(12, 8.0), sharex=True, gridspec_kw={"hspace": 0.18})
-    panels = [
-        (y[sl], "Série medida", "#1F3B73"),
-        (trend[sl], "Tendência\n(média móvel de 7 dias)", "#2E8B57"),
-        (seasonal[sl], "Padrão horário", "#E08A2E"),
-        (resid[sl], "Resíduo", "#7B4FC9"),
-    ]
-    for ax, (s, label, color) in zip(axes, panels):
+    # O padrão horário é o mesmo ciclo de 24 h repetido; desenhado ao longo de quatro meses, vira uma mancha.
+    # Por isso o terceiro painel mostra o próprio perfil de 24 horas, com eixo próprio (hora do dia); os
+    # outros três painéis compartilham o eixo de datas.
+    fig = plt.figure(figsize=(12, 8.6))
+    grid = fig.add_gridspec(4, 1, height_ratios=[1, 1, 0.8, 1], hspace=0.42)
+    ax_y = fig.add_subplot(grid[0])
+    ax_trend = fig.add_subplot(grid[1], sharex=ax_y)
+    ax_prof = fig.add_subplot(grid[2])
+    ax_res = fig.add_subplot(grid[3], sharex=ax_y)
+    for ax, s, label, color in ((ax_y, y[sl], "Série medida", "#1F3B73"),
+                                (ax_trend, trend_shown[sl], "Tendência\n(média móvel de 7 dias)", "#2E8B57"),
+                                (ax_res, resid[sl], "Resíduo", "#7B4FC9")):
         ax.plot(s.index, s.values, color=color, linewidth=0.9)
         ax.set_ylabel(label, fontsize=9.5)
-    axes[3].axhline(0, color="black", linewidth=0.6, linestyle="--")
-    axes[0].set_title(
+    for ax in (ax_y, ax_trend):
+        ax.tick_params(labelbottom=False)
+    ax_prof.plot(profile.index, profile.values, color="#E08A2E", linewidth=1.6, marker="o", markersize=4)
+    ax_prof.axhline(0, color="black", linewidth=0.6, linestyle="--")
+    ax_prof.set_xlim(-0.5, 23.5)
+    ax_prof.set_xticks(range(0, 24, 3))
+    ax_prof.set_xlabel("Hora do dia (o mesmo perfil se repete em todos os dias)", fontsize=9.5)
+    ax_prof.set_ylabel("Padrão horário\n(perfil de 24 h)", fontsize=9.5)
+    ax_res.axhline(0, color="black", linewidth=0.6, linestyle="--")
+    ax_y.set_title(
         "Decomposição aditiva do PM2,5 (µg/m³) — trecho de jun. a set. de 2019, no treino",
         fontsize=11.5, weight="bold",
     )
-    axes[3].xaxis.set_major_formatter(mdates.DateFormatter("%d/%m"))
+    ax_res.xaxis.set_major_formatter(mdates.DateFormatter("%d/%m"))
     save(fig, "serie_temporal_componentes_sapo")
     return shares
 

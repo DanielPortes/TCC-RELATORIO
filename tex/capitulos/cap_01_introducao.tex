@@ -12,22 +12,20 @@ A literatura de previsão de PM2,5 já emprega modelos de aprendizado profundo, 
 
 Para isso, este Trabalho de Conclusão de Curso (TCC) desenvolve um estudo comparativo para a previsão horária de PM2,5 nas 24 horas seguintes, utilizando diferentes modelos: uma regressão linear, um modelo baseado em árvores de decisão (\textit{Extreme Gradient Boosting}, XGBoost), redes LSTM e modelos sequência-para-sequência (\textit{Sequence-to-Sequence}, Seq2Seq) com e sem atenção. O estudo busca responder não apenas qual modelo erra menos, mas também quanto os modelos mais elaborados acrescentam aos mais simples e o que acontece nos picos de concentração, que são os momentos de maior risco para a saúde. O estudo de caso é a série da estação Sapo, em Conceição do Mato Dentro, Minas Gerais, com dados da Fundação Estadual do Meio Ambiente de Minas Gerais (FEAM) \cite{feam2026dadosmonitoramento}. A estação tem sete anos de medições, mas registra apenas material particulado, sem nenhuma variável meteorológica.
 
-Os menores erros foram os do XGBoost e da regressão linear, muito próximos entre si. As redes neurais, inclusive as versões com atenção, erraram um pouco mais: nesta série, os modelos mais elaborados não trouxeram ganho sobre os mais simples. Nenhum modelo previu bem os picos.
-
 \section{Objetivos}
 \label{sec:objetivos}
 
 O objetivo geral deste trabalho é comparar diferentes modelos para a previsão horária de PM2,5 nas 24 horas seguintes.
 
-Os objetivos específicos correspondem às etapas da metodologia:
+Os objetivos específicos são:
 
 \begin{enumerate}
-    \item Preparar a série horária de PM2,5 e de PM10 e transformá-la em exemplos de entrada e saída para os modelos.
-    \item Preencher os dados faltantes da série.
-    \item Ajustar e treinar redes recorrentes (LSTM e Seq2Seq), um modelo baseado em árvores de decisão (XGBoost) e uma regressão linear.
+    \item Preparar as séries horárias de PM2,5 e de variáveis exógenas, como o PM10, e transformá-las em exemplos de entrada e saída para os modelos.
+    \item Imputar os dados faltantes da série.
+    \item Ajustar e treinar os modelos propostos: redes recorrentes (LSTM e Seq2Seq), um modelo baseado em árvores de decisão (XGBoost) e uma regressão linear.
     \item Avaliar as previsões pelo erro médio, pela evolução do erro ao longo das 24 horas previstas e pelo comportamento nos picos de concentração, verificando se as diferenças entre os modelos são estatisticamente significativas.
 \end{enumerate}
 
 \section{Organização do Trabalho}
 
-Este documento está estruturado em seis capítulos. Além desta introdução, o Capítulo~\ref{chap:fundamentacao_teorica} reúne os conceitos necessários para compreender o problema de previsão e os modelos utilizados, e o Capítulo~\ref{chap:trabalhos_relacionados} revisa trabalhos sobre previsão de PM2,5 e sobre imputação de dados ausentes em séries temporais. Em seguida, o Capítulo~\ref{chap:materiais_metodos} descreve os dados, a preparação da série, os modelos comparados e o procedimento de avaliação, e o Capítulo~\ref{chap:resultados} apresenta e discute os resultados. Por fim, o Capítulo~\ref{chap:conclusao} sintetiza as conclusões, as limitações e as possibilidades de continuidade, e o Apêndice~\ref{ap:teste_historico} reúne as tabelas complementares.
+Este documento está estruturado em seis capítulos. Além desta introdução, o Capítulo~\ref{chap:fundamentacao_teorica} reúne os conceitos necessários para compreender o problema de previsão e os modelos utilizados. O Capítulo~\ref{chap:trabalhos_relacionados} revisa trabalhos correlatos sobre previsão de PM2,5 e sobre imputação de dados ausentes em séries temporais. Em seguida, o Capítulo~\ref{chap:materiais_metodos} descreve os dados, a preparação da série, os modelos comparados e o procedimento de avaliação. O Capítulo~\ref{chap:resultados} apresenta e discute os resultados. Por fim, o Capítulo~\ref{chap:conclusao} sintetiza as conclusões, as limitações e as possibilidades de continuidade. O Apêndice~\ref{ap:teste_historico} reúne as tabelas complementares.

@@ -1,0 +1,50 @@
+\begin{table}[!htbp]
+    \centering
+    \caption[Resumo das variações e verificações no teste final]{Resumo das variações e verificações no teste final (2021--2023). A diferença é o MAE com a mudança menos o MAE sem ela, em µg/m\textsuperscript{3}; o IC de 95\% vem do bootstrap em blocos. A leitura só é dada quando há IC: ``piora'' ou ``melhora'' quando o IC exclui o zero e ``sem diferença'' quando o contém. As tabelas detalhadas estão no Apêndice~A.}
+    \label{tab:resumo_variacoes}
+    \small
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth}rrrl}
+        \toprule
+         & MAE sem a & MAE com a & Diferença & \\
+        Modelo & mudança & mudança & (IC de 95\%) & Leitura \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Perda absoluta ponderada no lugar da de Huber}} \\
+        \hangindent=1em\hangafter=0 LSTM direta & 2,965 & 2,971 & 0,007 ($-$0,008 a 0,022) & sem diferença \\
+        \hangindent=1em\hangafter=0 LSTM recursiva & 2,940 & 2,935 & $-$0,005 ($-$0,024 a 0,013) & sem diferença \\
+        \hangindent=1em\hangafter=0 Seq2Seq básico & 2,968 & 2,953 & $-$0,015 ($-$0,048 a 0,019) & sem diferença \\
+        \hangindent=1em\hangafter=0 Seq2Seq com atenção & 2,877 & 2,879 & 0,002 ($-$0,007 a 0,013) & sem diferença \\
+        \hangindent=1em\hangafter=0 Seq2Seq com atenção por faixas & 2,884 & 2,835 & $-$0,049 ($-$0,063 a $-$0,032) & melhora \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Aprendizado residual}} \\
+        \hangindent=1em\hangafter=0 LSTM direta & 2,965 & 2,969 & 0,004 ($-$0,036 a 0,042) & sem diferença \\
+        \hangindent=1em\hangafter=0 Seq2Seq com atenção por faixas & 2,884 & 2,946 & 0,063 (0,018 a 0,110) & piora \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Perda auxiliar de pico (com a perda ponderada)}} \\
+        \hangindent=1em\hangafter=0 Seq2Seq com atenção por faixas & 2,835 & 2,814 & $-$0,021 ($-$0,032 a $-$0,011) & melhora \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Seq2Seq com atenção por faixas, com uma das quatro escolhas desfeita}} \\
+        \hangindent=1em\hangafter=0 Sem as seis faixas & 2,884 & 2,898 & 0,014 (0,001 a 0,028) & piora \\
+        \hangindent=1em\hangafter=0 Sem estado inicial comum por hora & 2,884 & 2,877 & $-$0,006 ($-$0,021 a 0,009) & sem diferença \\
+        \hangindent=1em\hangafter=0 Com input feeding & 2,884 & 2,884 & 0,000 ($-$0,012 a 0,012) & sem diferença \\
+        \hangindent=1em\hangafter=0 Consulta sem hora prevista e sem variáveis futuras conhecidas & 2,884 & 2,883 & $-$0,001 ($-$0,015 a 0,013) & sem diferença \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Sem as variáveis de PM10}} \\
+        \hangindent=1em\hangafter=0 LSTM direta & 2,965 & 2,950 & $-$0,015 ($-$0,061 a 0,036) & sem diferença \\
+        \hangindent=1em\hangafter=0 XGBoost & 2,767 & 2,783 & 0,016 (0,010 a 0,021) & piora \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Nova busca de hiperparâmetros para a perda ponderada}} \\
+        \hangindent=1em\hangafter=0 LSTM direta & 2,971 & 2,967 & $-$0,004 ($-$0,023 a 0,013) & sem diferença \\
+        \hangindent=1em\hangafter=0 Seq2Seq com atenção por faixas & 2,835 & 2,841 & 0,006 ($-$0,014 a 0,025) & sem diferença \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Pesos de atenção iguais, sem novo treinamento}} \\
+        \hangindent=1em\hangafter=0 Seq2Seq com atenção por faixas & 2,876 & 3,026 & 0,150 & --- \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Avaliação incluindo as horas com valor imputado}} \\
+        \hangindent=1em\hangafter=0 XGBoost & 2,767 & 2,734 & $-$0,033 & --- \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Estações vizinhas e meteorologia do Aeroporto (montagem simplificada)}} \\
+        \hangindent=1em\hangafter=0 XGBoost & 2,776 & 2,771 & $-$0,005 ($-$0,026 a 0,017) & sem diferença \\
+        \bottomrule
+    \end{tabular}
+\end{table}

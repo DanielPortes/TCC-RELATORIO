@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Ablação de cada elemento do desenho do Seq2Seq com atenção por faixas: teste preliminar (27/05 a 31/12/2020)}
+    \caption{Efeito de desfazer cada uma das quatro escolhas do Seq2Seq com atenção por faixas: teste preliminar (27/05 a 31/12/2020)}
     \label{tab:ablacao_desenho_teste_historico}
     \small
     \begin{adjustbox}{max width=\textwidth}
@@ -8,10 +8,10 @@
         \toprule
         Caso & Base & MAE caso & MAE base & $\Delta$ MAE & IC inf. & IC sup. & Veredito \\
         \midrule
-        Seq2Seq com atenção por faixas (sem reinício por horizonte) & Seq2Seq com atenção por faixas (Huber) & 2,697 & 2,722 & $-$0,026 & $-$0,050 & $-$0,004 & melhor \\
+        Seq2Seq com atenção por faixas (sem estado inicial comum por hora) & Seq2Seq com atenção por faixas (Huber) & 2,697 & 2,722 & $-$0,026 & $-$0,050 & $-$0,004 & melhor \\
         Seq2Seq com atenção por faixas (com input feeding) & Seq2Seq com atenção por faixas (Huber) & 2,705 & 2,722 & $-$0,018 & $-$0,037 & 0,002 & empate estatístico \\
-        Seq2Seq com atenção por faixas (sem faixas de defasagem) & Seq2Seq com atenção por faixas (Huber) & 2,741 & 2,722 & 0,018 & $-$0,016 & 0,058 & empate estatístico \\
-        Seq2Seq com atenção por faixas (consulta sem horizonte/exógenas) & Seq2Seq com atenção por faixas (Huber) & 2,698 & 2,722 & $-$0,025 & $-$0,044 & $-$0,003 & melhor \\
+        Seq2Seq com atenção por faixas (sem as seis faixas) & Seq2Seq com atenção por faixas (Huber) & 2,741 & 2,722 & 0,018 & $-$0,016 & 0,058 & empate estatístico \\
+        Seq2Seq com atenção por faixas (consulta sem hora prevista e sem variáveis futuras conhecidas) & Seq2Seq com atenção por faixas (Huber) & 2,698 & 2,722 & $-$0,025 & $-$0,044 & $-$0,003 & melhor \\
         \bottomrule
     \end{tabular}
     \end{adjustbox}

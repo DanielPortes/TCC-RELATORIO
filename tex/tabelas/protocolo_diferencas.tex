@@ -4,7 +4,7 @@
     \label{tab:protocolo_diferencas}
     \small
     \begin{adjustbox}{max width=\textwidth}
-    \begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth}lllrrl>{\raggedright\arraybackslash}p{0.19\textwidth}}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.23\textwidth}lllrrl>{\raggedright\arraybackslash}p{0.18\textwidth}}
         \toprule
         Caso & Grupo & Arquitetura & Perda & Resíduo & Perda aux. de pico & Contrato & Hiperparâmetros de \\
         \midrule
@@ -23,16 +23,16 @@
         LSTM direta (Huber + resíduo) & extras & lstm\_direct & huber & True & False & clean\_pm10\_decoder\_proxy & LSTM direta (Huber) \\
         Seq2Seq com atenção por faixas (Huber + resíduo) & extras & seq2seq\_attention\_new & huber & True & False & clean\_pm10\_decoder\_proxy & Seq2Seq com atenção por faixas (Huber) \\
         Seq2Seq com atenção por faixas (abs. pond. + aux. de pico + resíduo) & extras & seq2seq\_attention\_new & weighted\_l1 & True & True & clean\_pm10\_decoder\_proxy & Seq2Seq com atenção por faixas (Huber) \\
-        Seq2Seq com atenção por faixas (sem reinício por horizonte) & design\_ablation & seq2seq\_attention\_new & huber & False & False & clean\_pm10\_decoder\_proxy & Seq2Seq com atenção por faixas (Huber) \\
+        Seq2Seq com atenção por faixas (sem estado inicial comum por hora) & design\_ablation & seq2seq\_attention\_new & huber & False & False & clean\_pm10\_decoder\_proxy & Seq2Seq com atenção por faixas (Huber) \\
         Seq2Seq com atenção por faixas (com input feeding) & design\_ablation & seq2seq\_attention\_new & huber & False & False & clean\_pm10\_decoder\_proxy & Seq2Seq com atenção por faixas (Huber) \\
-        Seq2Seq com atenção por faixas (sem faixas de defasagem) & design\_ablation & seq2seq\_attention\_new & huber & False & False & clean\_pm10\_decoder\_proxy & Seq2Seq com atenção por faixas (Huber) \\
-        Seq2Seq com atenção por faixas (consulta sem horizonte/exógenas) & design\_ablation & seq2seq\_attention\_new & huber & False & False & clean\_pm10\_decoder\_proxy & Seq2Seq com atenção por faixas (Huber) \\
-        LSTM direta (Huber) [PM10 só no histórico] & pm10\_ablation & lstm\_direct & huber & False & False & pm10\_history\_no\_decoder\_proxy & LSTM direta (Huber) [PM10 só no histórico] \\
-        XGBoost (erro abs.) [PM10 só no histórico] & pm10\_ablation & xgboost & absolute & False & False & pm10\_history\_no\_decoder\_proxy & XGBoost (erro abs.) [PM10 só no histórico] \\
+        Seq2Seq com atenção por faixas (sem as seis faixas) & design\_ablation & seq2seq\_attention\_new & huber & False & False & clean\_pm10\_decoder\_proxy & Seq2Seq com atenção por faixas (Huber) \\
+        Seq2Seq com atenção por faixas (consulta sem hora prevista e sem variáveis futuras conhecidas) & design\_ablation & seq2seq\_attention\_new & huber & False & False & clean\_pm10\_decoder\_proxy & Seq2Seq com atenção por faixas (Huber) \\
+        LSTM direta (Huber) [PM10 só na janela] & pm10\_ablation & lstm\_direct & huber & False & False & pm10\_history\_no\_decoder\_proxy & LSTM direta (Huber) [PM10 só na janela] \\
+        XGBoost (erro abs.) [PM10 só na janela] & pm10\_ablation & xgboost & absolute & False & False & pm10\_history\_no\_decoder\_proxy & XGBoost (erro abs.) [PM10 só na janela] \\
         LSTM direta (Huber) [só PM2,5 e tempo] & pm10\_ablation & lstm\_direct & huber & False & False & pm25\_time\_only & LSTM direta (Huber) [só PM2,5 e tempo] \\
         XGBoost (erro abs.) [só PM2,5 e tempo] & pm10\_ablation & xgboost & absolute & False & False & pm25\_time\_only & XGBoost (erro abs.) [só PM2,5 e tempo] \\
-        LSTM direta (abs. pond., HPO própria) & hpo\_check & lstm\_direct & weighted\_l1 & False & False & clean\_pm10\_decoder\_proxy & LSTM direta (abs. pond., HPO própria) \\
-        Seq2Seq com atenção por faixas (abs. pond., HPO própria) & hpo\_check & seq2seq\_attention\_new & weighted\_l1 & False & False & clean\_pm10\_decoder\_proxy & Seq2Seq com atenção por faixas (abs. pond., HPO própria) \\
+        LSTM direta (abs. pond., nova busca de hiperparâmetros) & hpo\_check & lstm\_direct & weighted\_l1 & False & False & clean\_pm10\_decoder\_proxy & LSTM direta (abs. pond., nova busca de hiperparâmetros) \\
+        Seq2Seq com atenção por faixas (abs. pond., nova busca de hiperparâmetros) & hpo\_check & seq2seq\_attention\_new & weighted\_l1 & False & False & clean\_pm10\_decoder\_proxy & Seq2Seq com atenção por faixas (abs. pond., nova busca de hiperparâmetros) \\
         LSTM direta (Huber, janela de 24 h) & window & lstm\_direct & huber & False & False & clean\_pm10\_decoder\_proxy & LSTM direta (Huber) \\
         XGBoost (erro abs., janela de 24 h) & window & xgboost & absolute & False & False & clean\_pm10\_decoder\_proxy & XGBoost (erro abs.) \\
         LSTM direta (Huber, janela de 72 h) & window & lstm\_direct & huber & False & False & clean\_pm10\_decoder\_proxy & LSTM direta (Huber) \\

@@ -1,0 +1,30 @@
+\begin{table}[!htbp]
+    \centering
+    \caption{Previsões emitidas 24 horas antes (horizonte 24, média das sementes) no teste final (2021--2023). A coluna de dias conta, entre os 45 dias com máximo diário observado de pelo menos 35 µg/m³, aqueles em que o máximo diário previsto também chega a 35; as três últimas colunas dão o maior valor horário previsto em cada ano, em µg/m³. A primeira linha traz os valores observados. Todos os modelos são avaliados nas mesmas horas (medidas e com previsão de todos os modelos) e nos mesmos dias (com pelo menos 12 dessas horas). O MAE é o da previsão média das sementes; por isso, nas redes e no XGBoost, fica um pouco abaixo do MAE H24 da tabela de métricas de erro, que é a média dos MAE de cada semente}
+    \label{tab:previsao_picos_por_modelo}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.27\textwidth}rrrrr}
+        \toprule
+         &  & Dias com & Máximo & Máximo & Máximo \\
+         & MAE no & máximo $\geq$35 & horário & horário & horário \\
+        Modelo & horizonte 24 & (de 45) & 2021 & 2022 & 2023 \\
+        \midrule
+        Observado & -- & 45 & 101,0 & 73,0 & 43,0 \\
+        \midrule
+        LSTM direta (Huber) & 3,025 & 3 & 44,6 & 41,9 & 20,8 \\
+        LSTM recursiva (Huber) & 3,106 & 11 & 41,0 & 47,0 & 24,5 \\
+        Seq2Seq básico (Huber) & 3,112 & 6 & 40,3 & 39,6 & 23,4 \\
+        Seq2Seq com atenção (Huber) & 2,936 & 10 & 42,5 & 44,8 & 24,9 \\
+        Seq2Seq com atenção por faixas (Huber) & 2,947 & 9 & 42,4 & 47,4 & 25,1 \\
+        XGBoost (erro abs.) & 2,878 & 2 & 34,2 & 35,5 & 25,5 \\
+        Regressão Ridge & 2,940 & 10 & 43,8 & 49,9 & 23,6 \\
+        \midrule
+        Persistência & 3,489 & 21 & 69,0 & 73,0 & 43,0 \\
+        Sazonal de 24 h & 3,489 & 21 & 69,0 & 73,0 & 43,0 \\
+        Sazonal de 48 h & 3,760 & 18 & 101,0 & 73,0 & 43,0 \\
+        Média móvel 6 h & 3,254 & 13 & 59,7 & 72,0 & 28,2 \\
+        Média móvel 24 h & 3,223 & 5 & 56,8 & 59,6 & 20,5 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

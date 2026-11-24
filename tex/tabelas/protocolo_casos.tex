@@ -23,16 +23,16 @@
         LSTM direta (Huber + resíduo) & fatores adicionais & Huber & sim & não & todas & não \\
         Seq2Seq com atenção por faixas (Huber + resíduo) & fatores adicionais & Huber & sim & não & todas & não \\
         Seq2Seq com atenção por faixas (abs. pond. + aux. de pico + resíduo) & fatores adicionais & abs. ponderada & sim & sim & todas & não \\
-        Seq2Seq com atenção por faixas (sem reinício por horizonte) & desenho do Seq2Seq & Huber & não & não & todas & não \\
+        Seq2Seq com atenção por faixas (sem estado inicial comum por hora) & desenho do Seq2Seq & Huber & não & não & todas & não \\
         Seq2Seq com atenção por faixas (com input feeding) & desenho do Seq2Seq & Huber & não & não & todas & não \\
-        Seq2Seq com atenção por faixas (sem faixas de defasagem) & desenho do Seq2Seq & Huber & não & não & todas & não \\
-        Seq2Seq com atenção por faixas (consulta sem horizonte/exógenas) & desenho do Seq2Seq & Huber & não & não & todas & não \\
-        LSTM direta (Huber) [PM10 só no histórico] & variáveis de PM10 & Huber & não & não & PM10 só no histórico & sim \\
-        XGBoost (erro abs.) [PM10 só no histórico] & variáveis de PM10 & erro absoluto & não & não & PM10 só no histórico & sim \\
+        Seq2Seq com atenção por faixas (sem as seis faixas) & desenho do Seq2Seq & Huber & não & não & todas & não \\
+        Seq2Seq com atenção por faixas (consulta sem hora prevista e sem variáveis futuras conhecidas) & desenho do Seq2Seq & Huber & não & não & todas & não \\
+        LSTM direta (Huber) [PM10 só na janela] & variáveis de PM10 & Huber & não & não & PM10 só na janela & sim \\
+        XGBoost (erro abs.) [PM10 só na janela] & variáveis de PM10 & erro absoluto & não & não & PM10 só na janela & sim \\
         LSTM direta (Huber) [só PM2,5 e tempo] & variáveis de PM10 & Huber & não & não & só PM2,5 e tempo & sim \\
         XGBoost (erro abs.) [só PM2,5 e tempo] & variáveis de PM10 & erro absoluto & não & não & só PM2,5 e tempo & sim \\
-        LSTM direta (abs. pond., HPO própria) & verificação da busca & abs. ponderada & não & não & todas & sim \\
-        Seq2Seq com atenção por faixas (abs. pond., HPO própria) & verificação da busca & abs. ponderada & não & não & todas & sim \\
+        LSTM direta (abs. pond., nova busca de hiperparâmetros) & nova busca de hiperparâmetros & abs. ponderada & não & não & todas & sim \\
+        Seq2Seq com atenção por faixas (abs. pond., nova busca de hiperparâmetros) & nova busca de hiperparâmetros & abs. ponderada & não & não & todas & sim \\
         \bottomrule
     \end{tabular}
     \end{adjustbox}

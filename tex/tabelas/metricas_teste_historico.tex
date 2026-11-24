@@ -8,13 +8,13 @@
         \toprule
         Modelo & MAE & RMSE & R$^2$ & MBE & MAE H1 & MAE H24 \\
         \midrule
-        LSTM direta (Huber) & 2,836 & 3,929 & 0,491 & 0,061 & 2,720 & 2,943 \\
+        LSTM direta (Huber) & 2,836 & 3,929 & 0,491 & \textbf{0,061} & 2,720 & 2,943 \\
         LSTM recursiva (Huber) & 2,848 & 3,800 & 0,524 & 0,438 & 2,754 & 3,089 \\
         Seq2Seq básico (Huber) & 2,843 & 3,969 & 0,480 & 0,090 & 2,408 & 3,053 \\
         Seq2Seq com atenção (Huber) & 2,737 & 3,780 & 0,529 & 0,201 & 2,673 & 2,851 \\
-        Seq2Seq com atenção por faixas (Huber) & 2,721 & 3,750 & 0,536 & 0,190 & 2,496 & 2,839 \\
-        XGBoost (erro abs.) & 2,696 & 3,751 & 0,536 & $-$0,348 & 2,350 & 2,832 \\
-        Regressão Ridge & 2,673 & 3,749 & 0,536 & $-$0,064 & 2,358 & 2,828 \\
+        Seq2Seq com atenção por faixas (Huber) & 2,721 & 3,750 & \textbf{0,536} & 0,190 & 2,496 & 2,839 \\
+        XGBoost (erro abs.) & 2,696 & 3,751 & \textbf{0,536} & $-$0,348 & \textbf{2,350} & 2,832 \\
+        Regressão Ridge & \textbf{2,673} & \textbf{3,749} & \textbf{0,536} & $-$0,064 & 2,358 & \textbf{2,828} \\
         \midrule
         Persistência & 3,900 & 5,285 & 0,079 & $-$0,030 & 2,803 & 3,377 \\
         Sazonal de 24 h & 3,377 & 4,719 & 0,266 & $-$0,037 & 3,377 & 3,377 \\

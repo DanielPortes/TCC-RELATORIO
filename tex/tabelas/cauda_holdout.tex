@@ -3,18 +3,19 @@
     \caption{Métricas nas horas de pico e amplitude no teste final (2021--2023) (MAE em µg/m³)}
     \label{tab:cauda_holdout}
     \small
-    \begin{adjustbox}{max width=\textwidth}
+    \setlength{\tabcolsep}{4pt}
     \begin{tabular}{lrrrrrr}
         \toprule
-        Modelo & MAE $\geq$25 & MAE $\geq$35 & MAE $\geq$50 & Subestim. $\geq$35 (\%) & Razão DP & p99 prev. \\
+         & MAE & MAE & MAE & Subestim. & Razão & p99 \\
+        Modelo & $\geq$25 & $\geq$35 & $\geq$50 & $\geq$35 (\%) & DP & prev. \\
         \midrule
         LSTM direta (Huber) & 11,11 & 20,08 & 34,61 & 98,37 & 0,75 & 27,18 \\
         LSTM recursiva (Huber) & 9,95 & 18,55 & 32,69 & 98,64 & 0,79 & 27,86 \\
-        Seq2Seq básico (Huber) & 10,06 & 17,59 & 30,59 & 93,31 & 0,80 & 29,07 \\
-        Seq2Seq com atenção (Huber) & 9,74 & 17,62 & 30,94 & 97,73 & 0,79 & 28,74 \\
+        Seq2Seq básico (Huber) & 10,06 & 17,59 & 30,59 & \textbf{93,31} & 0,80 & 29,07 \\
+        Seq2Seq com atenção (Huber) & \textbf{9,74} & 17,62 & 30,94 & 97,73 & 0,79 & 28,74 \\
         Seq2Seq com atenção por faixas (Huber) & 9,99 & 18,39 & 31,68 & 97,60 & 0,77 & 27,90 \\
         XGBoost (erro abs.) & 10,26 & 18,78 & 31,90 & 97,54 & 0,80 & 27,02 \\
-        Regressão Ridge & 9,95 & 16,98 & 29,87 & 94,65 & 0,83 & 29,92 \\
+        Regressão Ridge & 9,95 & \textbf{16,98} & \textbf{29,87} & 94,65 & \textbf{0,83} & \textbf{29,92} \\
         \midrule
         Persistência & 11,66 & 17,17 & 24,82 & 84,45 & 1,01 & 33,00 \\
         Sazonal de 24 h & 11,38 & 19,49 & 33,37 & 91,26 & 0,99 & 32,00 \\
@@ -23,5 +24,4 @@
         Média móvel 24 h & 11,56 & 18,78 & 30,34 & 93,99 & 0,85 & 30,21 \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}

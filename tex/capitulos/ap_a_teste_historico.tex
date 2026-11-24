@@ -2,37 +2,7 @@
 \chapter{Tabelas Complementares}
 \label{ap:teste_historico}
 
-Este apêndice reúne as tabelas citadas no texto que não couberam no corpo dos capítulos: os hiperparâmetros escolhidos (Capítulo~\ref{chap:materiais_metodos}), as tabelas complementares do teste final (Capítulo~\ref{chap:resultados}) e os resultados do teste preliminar. A leitura das colunas é a mesma do Capítulo~\ref{chap:resultados}.
-
-\section{Busca de Hiperparâmetros}
-
-A Tabela~\ref{tab:hpo_espaco_busca} apresenta o espaço de busca de hiperparâmetros, e as Tabelas~\ref{tab:hpo_melhores} e~\ref{tab:hpo_xgboost}, a configuração escolhida para as redes e para o XGBoost (Seção~\ref{sec:treinamento_hpo}). Na Tabela~\ref{tab:hpo_xgboost}, a busca sem o PM10 chegou aos mesmos valores da comparação principal.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Espaço de busca de hiperparâmetros.}
-    \label{tab:hpo_espaco_busca}
-    \footnotesize
-    \renewcommand{\arraystretch}{1.05}
-    \begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}}
-        \toprule
-        \textbf{Grupo} & \textbf{Hiperparâmetro} & \textbf{Valores avaliados} \\
-        \midrule
-        Redes neurais & Taxa de aprendizado & 0,0004; 0,0008; 0,0012; 0,0018; 0,0025; 0,0035; 0,005; 0,007 \\
-        Redes neurais & Decaimento de pesos & 0; \(10^{-6}\); \(5\times10^{-6}\); \(10^{-5}\); \(5\times10^{-5}\); \(10^{-4}\) \\
-        Redes neurais & \textit{Dropout} e camadas & \textit{dropout} de 0,05 a 0,30 (passo 0,05); 1, 2 ou 3 camadas \\
-        Redes neurais (Huber) & \(\delta\) da perda de Huber & 0,5; 1,0; 1,5; 2,0 \\
-        LSTM direta & Arquitetura & 64 a 320 neurônios no estado oculto; resumo pelo último estado, pela média ou por atenção \\
-        LSTM recursiva & Arquitetura & 64 a 320 neurônios no estado oculto \\
-        Seq2Seq básico & Arquitetura & 64 a 256 neurônios no estado oculto \\
-        Seq2Seq com atenção & Arquitetura & codificador com 64 a 160 neurônios; decodificador com 64 a 192; atenção com 64 a 128; representação do horizonte com 8, 16, 24 ou 32 dimensões \\
-        XGBoost & Árvores e profundidade & 160, 240, 320 ou 480 árvores; profundidade de 2 a 7; \texttt{max\_bin} 64, 128 ou 256 \\
-        XGBoost & Regularização e amostragem & taxa de aprendizado entre 0,015 e 0,12 (escala logarítmica); \textit{subsample} e \textit{colsample} entre 0,60 e 1,0; \(\lambda\), \(\alpha\), \(\gamma\) e peso mínimo do filho; parada antecipada após 10, 15 ou 25 rodadas \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-\inputtabela{hpo_melhores}
+Este apêndice reúne as tabelas que complementam o Capítulo~\ref{chap:resultados} e os resultados do teste preliminar.
 
 \section{Tabelas Complementares do Teste Final}
 
@@ -43,8 +13,6 @@ As tabelas desta seção detalham resultados discutidos no Capítulo~\ref{chap:r
 \inputtabela{fatorial_perda_holdout}
 
 \inputtabela{janela_validacao}
-
-\inputtabela{eventos_holdout}
 
 \inputtabela{dinamica_holdout}
 
@@ -62,8 +30,33 @@ As tabelas desta seção detalham resultados discutidos no Capítulo~\ref{chap:r
 
 \inputtabela{contexto_holdout}
 
+\section{Previsões de Todos os Modelos}
+\label{sec:ap_previsoes_todos}
+
+A Figura~\ref{fig:previsao_todos_treinados} mostra, para cada um dos sete modelos treinados, a previsão no horizonte 24 do teste final inteiro (2021 a 2023), agregada por dia como na Figura~\ref{fig:previsao_por_ano}: à esquerda, a média diária, e, à direita, o máximo diário. A série medida está em preto em todos os painéis. A Figura~\ref{fig:previsao_todos_ingenuos} mostra o mesmo para as cinco previsões ingênuas. Cada dia só aparece se tiver pelo menos 12 horas medidas, e os mesmos dias valem para todos os modelos. As previsões das redes e do XGBoost são a média das quatro sementes; as da regressão Ridge e das previsões ingênuas vêm de uma execução, porque não dependem de semente. O MAE no título de cada painel é o da previsão média das sementes e por isso fica um pouco abaixo do MAE no horizonte 24 da Tabela~\ref{tab:metricas_holdout}, que é a média dos MAE de cada semente.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{previsao_todos_modelos_treinados.pdf}
+    \caption[Previsões dos sete modelos treinados no teste final]{Previsões dos sete modelos treinados no teste final (2021 a 2023), emitidas 24 horas antes (horizonte 24) e agregadas por dia: média diária à esquerda e máximo diário à direita. Em preto, a série medida; em cor, o modelo do painel. A linha pontilhada marca 35~\(\mu\)g/m\(^3\), e as faixas cinza, os dias com menos de 12 horas medidas. As redes usam a perda de Huber, e o XGBoost, o erro absoluto. Elaboração própria.}
+    \label{fig:previsao_todos_treinados}
+\end{figure}
+
+Observe, nos painéis da esquerda, que todos os modelos treinados acompanham o nível da série ao longo dos três anos, inclusive a queda de 2022 para 2023. Nos painéis da direita, nenhum deles alcança os episódios de pico de setembro de 2021 e de 2022 (101 e 73~\(\mu\)g/m\(^3\)): a Tabela~\ref{tab:previsao_picos_por_modelo} mostra que o maior valor previsto por um modelo treinado é de 44,6 em 2021 e de 49,9 em 2022, e que o número de dias em que a previsão chega a 35~\(\mu\)g/m\(^3\) vai de 2 (XGBoost) a 11 (LSTM-R), entre os 45 dias em que a série passa desse valor.
+
+\inputtabela{previsao_picos_por_modelo_holdout}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{previsao_todos_modelos_ingenuos.pdf}
+    \caption[Previsões ingênuas no teste final]{Previsões ingênuas no teste final (2021 a 2023), no horizonte 24 e agregadas por dia, no mesmo formato da Figura~\ref{fig:previsao_todos_treinados}. Elaboração própria.}
+    \label{fig:previsao_todos_ingenuos}
+\end{figure}
+
+As previsões ingênuas chegam a 35~\(\mu\)g/m\(^3\) em mais dias (até 21), porque repetem valores medidos antes: a persistência e a sazonal de 24 horas repetem o valor de 24 horas antes da hora prevista (no horizonte 24, as duas são a mesma previsão), e a sazonal de 48 horas, o de 48 horas antes. Isso reproduz parte dos picos, com atraso, mas erra mais no dia a dia: o MAE delas no horizonte 24 é maior que o de qualquer modelo treinado (Tabela~\ref{tab:previsao_picos_por_modelo}).
+
 \section{Resultados do Teste Preliminar}
 
-A Tabela~\ref{tab:metricas_teste_historico} apresenta as métricas no teste preliminar (27 de maio a 31 de dezembro de 2020). Esse período foi consultado durante o desenvolvimento e, por isso, não serve como teste independente (Seção~\ref{sec:divisao_temporal}); seus resultados são apresentados apenas para mostrar que o quadro é semelhante ao do teste final. Observe que, também nesse período, a regressão Ridge (MAE de 2,673), o XGBoost (2,696) e o Seq2Seq com atenção por faixas (2,721) têm os menores erros, todos os modelos treinados superam as previsões ingênuas, e o erro cresce devagar com o horizonte.
+A Tabela~\ref{tab:metricas_teste_historico} apresenta as métricas no teste preliminar (27 de maio a 31 de dezembro de 2020). Esse período foi o teste dos estudos preliminares: seus resultados foram consultados enquanto as variáveis e os modelos eram definidos, e por isso ele não é usado na comparação (Seção~\ref{sec:divisao_temporal}). Os resultados aparecem aqui como registro. Observe que, também nesse período, a regressão Ridge (MAE de 2,673), o XGBoost (2,696) e o Seq2Seq com atenção por faixas (2,721) têm os menores erros, todos os modelos treinados têm MAE menor que o da melhor previsão ingênua, a média móvel de 24 horas (3,040), e o erro cresce devagar com o horizonte.
 
 \inputtabela{metricas_teste_historico}

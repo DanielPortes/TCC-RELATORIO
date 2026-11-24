@@ -113,9 +113,6 @@
 \input{tex/capitulos/cap_05_resultados.tex}
 \input{tex/capitulos/cap_06_conclusao.tex}
 
-\appendix
-\renewcommand{\appendixname}{Apêndice}
-\input{tex/capitulos/ap_a_teste_historico.tex}
 
 
 % =========================================================================
@@ -127,5 +124,10 @@
 \hbadness=10000
 \bibliography{referencias}
 \endgroup
+
+% Apêndices depois das referências (ABNT NBR 14724)
+\appendix
+\renewcommand{\appendixname}{Apêndice}
+\input{tex/capitulos/ap_a_teste_historico.tex}
 
 \end{document}

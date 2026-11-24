@@ -3,14 +3,15 @@
     \caption{Métricas nas horas de pico e amplitude no teste preliminar (27/05 a 31/12/2020) (MAE em µg/m³)}
     \label{tab:cauda_teste_historico}
     \small
-    \begin{adjustbox}{max width=\textwidth}
+    \setlength{\tabcolsep}{4pt}
     \begin{tabular}{lrrrrrr}
         \toprule
-        Modelo & MAE $\geq$25 & MAE $\geq$35 & MAE $\geq$50 & Subestim. $\geq$35 (\%) & Razão DP & p99 prev. \\
+         & MAE & MAE & MAE & Subestim. & Razão & p99 \\
+        Modelo & $\geq$25 & $\geq$35 & $\geq$50 & $\geq$35 (\%) & DP & prev. \\
         \midrule
         LSTM direta (Huber) & 7,89 & 13,55 & 27,06 & 98,97 & 0,73 & 28,16 \\
-        LSTM recursiva (Huber) & 6,25 & 11,45 & 18,52 & 96,11 & 0,85 & 30,32 \\
-        Seq2Seq básico (Huber) & 6,79 & 10,89 & 21,58 & 68,42 & 0,96 & 34,37 \\
+        LSTM recursiva (Huber) & \textbf{6,25} & 11,45 & \textbf{18,52} & 96,11 & 0,85 & 30,32 \\
+        Seq2Seq básico (Huber) & 6,79 & \textbf{10,89} & 21,58 & \textbf{68,42} & \textbf{0,96} & \textbf{34,37} \\
         Seq2Seq com atenção (Huber) & 6,76 & 11,96 & 22,15 & 96,64 & 0,79 & 29,89 \\
         Seq2Seq com atenção por faixas (Huber) & 6,75 & 12,28 & 24,15 & 98,75 & 0,78 & 29,27 \\
         XGBoost (erro abs.) & 7,28 & 13,40 & 26,08 & 98,57 & 0,77 & 27,93 \\
@@ -23,5 +24,4 @@
         Média móvel 24 h & 7,65 & 12,60 & 27,80 & 99,28 & 0,75 & 31,50 \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}
