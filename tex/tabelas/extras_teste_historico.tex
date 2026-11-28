@@ -1,18 +1,18 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Efeito isolado de cada variação: teste preliminar (27/05 a 31/12/2020)}
+    \caption{Efeito isolado de cada variação: teste preliminar (27/05 a 31/12/2020).}
     \label{tab:extras_teste_historico}
     \small
-    \begin{adjustbox}{max width=\textwidth}
-    \begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}rrrrrl}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}rrrl>{\raggedright\arraybackslash}p{0.12\textwidth}}
         \toprule
-        Caso & Base & MAE caso & MAE base & $\Delta$ MAE & IC inf. & IC sup. & Veredito \\
+         &  & MAE & MAE &  &  &  \\
+        Caso & Base & caso & base & $\Delta$ MAE & IC de 95\% & Veredito \\
         \midrule
-        Seq2Seq com atenção por faixas (abs. pond. + aux. de pico) & Seq2Seq com atenção por faixas (abs. pond.) & 2,713 & 2,695 & 0,018 & $-$0,000 & 0,040 & empate estatístico \\
-        LSTM direta (Huber + resíduo) & LSTM direta (Huber) & 2,903 & 2,829 & 0,074 & 0,004 & 0,144 & pior \\
-        Seq2Seq com atenção por faixas (Huber + resíduo) & Seq2Seq com atenção por faixas (Huber) & 2,812 & 2,722 & 0,089 & 0,035 & 0,146 & pior \\
-        Seq2Seq com atenção por faixas (abs. pond. + aux. de pico + resíduo) & Seq2Seq com atenção por faixas (abs. pond. + aux. de pico) & 2,845 & 2,713 & 0,132 & 0,081 & 0,182 & pior \\
+        Seq2Seq com atenção por faixas (abs. pond. + aux. de pico) & Seq2Seq com atenção por faixas (abs. pond.) & 2,713 & 2,695 & 0,018 & $-$0,000 a 0,040 & empate estatístico \\
+        LSTM direta (Huber + resíduo) & LSTM direta (Huber) & 2,903 & 2,829 & 0,074 & 0,004 a 0,144 & pior \\
+        Seq2Seq com atenção por faixas (Huber + resíduo) & Seq2Seq com atenção por faixas (Huber) & 2,812 & 2,722 & 0,089 & 0,035 a 0,146 & pior \\
+        Seq2Seq com atenção por faixas (abs. pond. + aux. de pico + resíduo) & Seq2Seq com atenção por faixas (abs. pond. + aux. de pico) & 2,845 & 2,713 & 0,132 & 0,081 a 0,182 & pior \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}

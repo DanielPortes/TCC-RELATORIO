@@ -1,9 +1,9 @@
 \begin{table}[!htbp]
     \centering
-    \caption[Verificação com as estações vizinhas e com variáveis meteorológicas]{Verificação com as estações vizinhas e com variáveis meteorológicas: MAE no teste final (2021--2023). A diferença e o IC de 95\% são do XGBoost em relação à primeira linha de cada série. Os valores da primeira linha diferem ligeiramente dos da comparação principal porque esta verificação usa uma montagem simplificada das entradas.}
+    \caption[Verificação com as estações vizinhas e com variáveis meteorológicas]{Verificação com as estações vizinhas e com variáveis meteorológicas: MAE no teste final (2021 a 2023). A diferença e o IC de 95\% são do XGBoost em relação à primeira linha de cada série. Nesta verificação, as entradas foram remontadas de forma simplificada (lacunas imputadas sempre com o último valor medido, sem as variáveis inteiras de calendário e com três sementes); por isso, o MAE do XGBoost só com a própria estação (2,776) difere ligeiramente do da comparação principal (2,767), e as diferenças devem ser lidas dentro desta tabela.}
     \label{tab:contexto_holdout}
     \small
-    \begin{adjustbox}{max width=\textwidth}
+    \setlength{\tabcolsep}{4pt}
     \begin{tabular}{llrrrl}
         \toprule
         Série prevista & Entradas & Ridge & XGBoost & $\Delta$ MAE & IC de 95\% \\
@@ -18,5 +18,4 @@
         Aeroporto & + meteorologia própria & 3,393 & 3,077 & 0,003 & $-$0,028 a 0,037 \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}

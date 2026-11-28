@@ -1,19 +1,19 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Efeito da perda por arquitetura (abs. ponderada $-$ Huber): teste final (2021--2023)}
+    \caption{Efeito da perda por arquitetura (abs. ponderada $-$ Huber): teste final (2021 a 2023).}
     \label{tab:fatorial_perda_holdout}
     \small
-    \begin{adjustbox}{max width=\textwidth}
-    \begin{tabular}{lrrrrrl}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.26\textwidth}rrrll}
         \toprule
-        Arquitetura & MAE Huber & MAE abs. pond. & $\Delta$ MAE & IC inf. & IC sup. & Veredito \\
+         & MAE & MAE &  &  &  \\
+        Arquitetura & Huber & abs. pond. & $\Delta$ MAE & IC de 95\% & Veredito \\
         \midrule
-        LSTM direta & 2,965 & 2,971 & 0,007 & $-$0,008 & 0,022 & empate estatístico \\
-        LSTM recursiva & 2,940 & 2,935 & $-$0,005 & $-$0,024 & 0,013 & empate estatístico \\
-        Seq2Seq básico & 2,968 & 2,953 & $-$0,015 & $-$0,048 & 0,019 & empate estatístico \\
-        Seq2Seq com atenção & 2,877 & 2,879 & 0,002 & $-$0,007 & 0,013 & empate estatístico \\
-        Seq2Seq com atenção por faixas & 2,884 & 2,835 & $-$0,049 & $-$0,063 & $-$0,032 & melhor \\
+        LSTM direta & 2,965 & 2,971 & 0,007 & $-$0,008 a 0,022 & empate estatístico \\
+        LSTM recursiva & 2,940 & 2,935 & $-$0,005 & $-$0,024 a 0,013 & empate estatístico \\
+        Seq2Seq básico & 2,968 & 2,953 & $-$0,015 & $-$0,048 a 0,019 & empate estatístico \\
+        Seq2Seq com atenção & 2,877 & 2,879 & 0,002 & $-$0,007 a 0,013 & empate estatístico \\
+        Seq2Seq com atenção por faixas & 2,884 & 2,835 & $-$0,049 & $-$0,063 a $-$0,032 & melhor \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}

@@ -1,18 +1,18 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Efeito de desfazer cada uma das quatro escolhas do Seq2Seq com atenção por faixas: teste preliminar (27/05 a 31/12/2020)}
+    \caption{Efeito de desfazer cada uma das quatro escolhas do Seq2Seq com atenção por faixas: teste preliminar (27/05 a 31/12/2020).}
     \label{tab:ablacao_desenho_teste_historico}
     \small
-    \begin{adjustbox}{max width=\textwidth}
-    \begin{tabular}{>{\raggedright\arraybackslash}p{0.33\textwidth}lrrrrrl}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}rrrl>{\raggedright\arraybackslash}p{0.12\textwidth}}
         \toprule
-        Caso & Base & MAE caso & MAE base & $\Delta$ MAE & IC inf. & IC sup. & Veredito \\
+         &  & MAE & MAE &  &  &  \\
+        Caso & Base & caso & base & $\Delta$ MAE & IC de 95\% & Veredito \\
         \midrule
-        Seq2Seq com atenção por faixas (sem estado inicial comum por hora) & Seq2Seq com atenção por faixas (Huber) & 2,697 & 2,722 & $-$0,026 & $-$0,050 & $-$0,004 & melhor \\
-        Seq2Seq com atenção por faixas (com input feeding) & Seq2Seq com atenção por faixas (Huber) & 2,705 & 2,722 & $-$0,018 & $-$0,037 & 0,002 & empate estatístico \\
-        Seq2Seq com atenção por faixas (sem as seis faixas) & Seq2Seq com atenção por faixas (Huber) & 2,741 & 2,722 & 0,018 & $-$0,016 & 0,058 & empate estatístico \\
-        Seq2Seq com atenção por faixas (consulta sem hora prevista e sem variáveis futuras conhecidas) & Seq2Seq com atenção por faixas (Huber) & 2,698 & 2,722 & $-$0,025 & $-$0,044 & $-$0,003 & melhor \\
+        Seq2Seq com atenção por faixas (sem estado inicial comum por hora) & Seq2Seq com atenção por faixas (Huber) & 2,697 & 2,722 & $-$0,026 & $-$0,050 a $-$0,004 & melhor \\
+        Seq2Seq com atenção por faixas (com input feeding) & Seq2Seq com atenção por faixas (Huber) & 2,705 & 2,722 & $-$0,018 & $-$0,037 a 0,002 & empate estatístico \\
+        Seq2Seq com atenção por faixas (sem as seis faixas) & Seq2Seq com atenção por faixas (Huber) & 2,741 & 2,722 & 0,018 & $-$0,016 a 0,058 & empate estatístico \\
+        Seq2Seq com atenção por faixas (consulta sem hora prevista e sem variáveis futuras conhecidas) & Seq2Seq com atenção por faixas (Huber) & 2,698 & 2,722 & $-$0,025 & $-$0,044 a $-$0,003 & melhor \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}

@@ -1,12 +1,13 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Dinâmica horária: teste preliminar (27/05 a 31/12/2020)}
+    \caption{Dinâmica horária: teste preliminar (27/05 a 31/12/2020).}
     \label{tab:dinamica_teste_historico}
     \small
-    \begin{adjustbox}{max width=\textwidth}
+    \setlength{\tabcolsep}{4pt}
     \begin{tabular}{lrrrrr}
         \toprule
-        Modelo & Corr. nível & Corr. diferenças & Acerto de direção & DP dif. obs. & DP dif. prev. \\
+         & Corr. & Corr. & Acerto de & DP dif. & DP dif. \\
+        Modelo & nível & diferenças & direção & obs. & prev. \\
         \midrule
         LSTM direta (Huber) & 0,711 & 0,152 & 0,540 & 3,820 & 0,816 \\
         LSTM recursiva (Huber) & 0,750 & 0,196 & 0,561 & 3,820 & 0,975 \\
@@ -23,5 +24,4 @@
         Média móvel 24 h & 0,659 & $-$0,049 & 0,480 & 3,820 & 0,092 \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}

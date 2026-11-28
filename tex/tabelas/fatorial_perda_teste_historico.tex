@@ -1,19 +1,19 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Efeito da perda por arquitetura (abs. ponderada $-$ Huber): teste preliminar (27/05 a 31/12/2020)}
+    \caption{Efeito da perda por arquitetura (abs. ponderada $-$ Huber): teste preliminar (27/05 a 31/12/2020).}
     \label{tab:fatorial_perda_teste_historico}
     \small
-    \begin{adjustbox}{max width=\textwidth}
-    \begin{tabular}{lrrrrrl}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.26\textwidth}rrrll}
         \toprule
-        Arquitetura & MAE Huber & MAE abs. pond. & $\Delta$ MAE & IC inf. & IC sup. & Veredito \\
+         & MAE & MAE &  &  &  \\
+        Arquitetura & Huber & abs. pond. & $\Delta$ MAE & IC de 95\% & Veredito \\
         \midrule
-        LSTM direta & 2,829 & 2,869 & 0,039 & $-$0,002 & 0,078 & empate estatístico \\
-        LSTM recursiva & 2,827 & 2,954 & 0,127 & 0,088 & 0,168 & pior \\
-        Seq2Seq básico & 2,851 & 2,904 & 0,053 & 0,002 & 0,110 & pior \\
-        Seq2Seq com atenção & 2,739 & 2,749 & 0,010 & $-$0,012 & 0,037 & empate estatístico \\
-        Seq2Seq com atenção por faixas & 2,722 & 2,695 & $-$0,027 & $-$0,050 & $-$0,004 & melhor \\
+        LSTM direta & 2,829 & 2,869 & 0,039 & $-$0,002 a 0,078 & empate estatístico \\
+        LSTM recursiva & 2,827 & 2,954 & 0,127 & 0,088 a 0,168 & pior \\
+        Seq2Seq básico & 2,851 & 2,904 & 0,053 & 0,002 a 0,110 & pior \\
+        Seq2Seq com atenção & 2,739 & 2,749 & 0,010 & $-$0,012 a 0,037 & empate estatístico \\
+        Seq2Seq com atenção por faixas & 2,722 & 2,695 & $-$0,027 & $-$0,050 a $-$0,004 & melhor \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}

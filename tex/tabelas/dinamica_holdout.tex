@@ -1,12 +1,13 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Dinâmica horária: teste final (2021--2023)}
+    \caption{Dinâmica horária: teste final (2021 a 2023).}
     \label{tab:dinamica_holdout}
     \small
-    \begin{adjustbox}{max width=\textwidth}
+    \setlength{\tabcolsep}{4pt}
     \begin{tabular}{lrrrrr}
         \toprule
-        Modelo & Corr. nível & Corr. diferenças & Acerto de direção & DP dif. obs. & DP dif. prev. \\
+         & Corr. & Corr. & Acerto de & DP dif. & DP dif. \\
+        Modelo & nível & diferenças & direção & obs. & prev. \\
         \midrule
         LSTM direta (Huber) & 0,778 & 0,131 & 0,545 & 3,695 & 0,814 \\
         LSTM recursiva (Huber) & 0,795 & 0,174 & 0,558 & 3,695 & 0,839 \\
@@ -23,5 +24,4 @@
         Média móvel 24 h & 0,763 & $-$0,052 & 0,474 & 3,695 & 0,109 \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}

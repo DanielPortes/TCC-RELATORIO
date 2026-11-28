@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
     \centering
-    \caption[Hiperparâmetros escolhidos para as redes neurais]{Hiperparâmetros escolhidos para as redes neurais. As cinco primeiras linhas são os modelos da comparação principal; as demais, as variações. A coluna Taxa é a taxa de aprendizado; Decaimento, o decaimento de pesos; $\delta$, o parâmetro da perda de Huber; e Completas, quantas das 24 tentativas da busca foram até o fim. Na parte de baixo estão os hiperparâmetros que só existem em algumas arquiteturas: a forma de resumir os estados, na LSTM direta; os neurônios da seleção de variáveis e as dimensões da representação do número da hora, nos dois Seq2Seq com atenção. O traço indica que o hiperparâmetro não se aplica ao modelo.}
+    \caption[Hiperparâmetros escolhidos para as redes neurais]{Hiperparâmetros escolhidos para as redes neurais. As cinco primeiras linhas são os modelos da comparação principal; as demais, as variações e a verificação com nova busca de hiperparâmetros para a perda ponderada; ``PM10 só na janela'' é a variação sem as duas variáveis futuras do PM10 (Tabela~\ref{tab:variacoes}). A coluna Taxa é a taxa de aprendizado; Decaimento, o decaimento de pesos; $\delta$, o parâmetro da perda de Huber; e Completas, quantas das 24 tentativas da busca de hiperparâmetros foram até o fim. Nos dois Seq2Seq com atenção, a coluna Neurônios traz dois valores: os do codificador e os do decodificador. Na parte de baixo estão os hiperparâmetros que só existem em algumas arquiteturas: a forma de resumir os estados, na LSTM direta; os neurônios da seleção de variáveis e as dimensões da representação do número da hora, nos dois Seq2Seq com atenção. O traço indica que o hiperparâmetro não se aplica ao modelo.}
     \label{tab:hpo_melhores}
     \small
     \setlength{\tabcolsep}{4pt}
@@ -43,7 +43,7 @@
 
 \begin{table}[!htbp]
     \centering
-    \caption[Hiperparâmetros escolhidos para o XGBoost]{Hiperparâmetros escolhidos para o XGBoost na comparação principal e nas duas variações sem o PM10. No XGBoost, as 24 tentativas de cada busca foram até o fim.}
+    \caption[Hiperparâmetros escolhidos para o XGBoost]{Hiperparâmetros escolhidos para o XGBoost na comparação principal e nas duas variações sem o PM10. No XGBoost, as 24 tentativas de cada busca de hiperparâmetros foram até o fim.}
     \label{tab:hpo_xgboost}
     \small
     \begin{tabular}{lrrr}

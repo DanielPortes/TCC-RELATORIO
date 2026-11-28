@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Desempenho por episódio de pico: teste final (2021--2023). Em negrito, o melhor valor de cada coluna entre os modelos treinados, separadamente para cada corte; no viés e no erro na hora de maior concentração, o melhor é o mais próximo de zero}
+    \caption[Desempenho por episódio de pico no teste final]{Desempenho por episódio de pico: teste final (2021 a 2023). Em negrito, o melhor valor de cada coluna entre os modelos treinados, separadamente para cada corte; no viés e no erro na hora de maior concentração, o melhor é o mais próximo de zero.}
     \label{tab:eventos_holdout}
     \small
     \setlength{\tabcolsep}{3pt}
@@ -8,35 +8,35 @@
         \toprule
          &  &  &  &  &  & Erro na hora \\
          & Corte &  & MAE por & Viés no & Subestim. & de maior \\
-        Modelo & (µg/m³) & Episódios & episódio & episódio & (\%) & concentração \\
+        Modelo & (\(\mu\)g/m\(^3\)) & Episódios & episódio & episódio & (\%) & concentração \\
         \midrule
-        LSTM direta (Huber) & 35 & 66 & 17,953 & $-$17,922 & 99,5 & $-$21,322 \\
-        LSTM recursiva (Huber) & 35 & 66 & 16,543 & $-$16,511 & 99,0 & $-$19,714 \\
-        Seq2Seq básico (Huber) & 35 & 66 & \textbf{15,805} & $-$15,639 & \textbf{96,0} & $-$18,941 \\
-        Seq2Seq com atenção (Huber) & 35 & 66 & 16,132 & $-$16,092 & 98,9 & $-$19,346 \\
-        Seq2Seq com atenção por faixas (Huber) & 35 & 66 & 16,712 & $-$16,643 & 98,8 & $-$19,841 \\
-        XGBoost (erro abs.) & 35 & 66 & 17,220 & $-$17,220 & 100,0 & $-$20,590 \\
-        Regressão Ridge & 35 & 66 & 15,991 & \textbf{$-$15,426} & 96,4 & \textbf{$-$18,731} \\
+        LSTM direta (Huber) & 35 & 66 & 17,95 & $-$17,92 & 99,5 & $-$21,32 \\
+        LSTM recursiva (Huber) & 35 & 66 & 16,54 & $-$16,51 & 99,0 & $-$19,71 \\
+        Seq2Seq básico (Huber) & 35 & 66 & \textbf{15,80} & $-$15,64 & \textbf{96,0} & $-$18,94 \\
+        Seq2Seq com atenção (Huber) & 35 & 66 & 16,13 & $-$16,09 & 98,9 & $-$19,35 \\
+        Seq2Seq com atenção por faixas (Huber) & 35 & 66 & 16,71 & $-$16,64 & 98,8 & $-$19,84 \\
+        XGBoost (erro abs.) & 35 & 66 & 17,22 & $-$17,22 & 100,0 & $-$20,59 \\
+        Regressão Ridge & 35 & 66 & 15,99 & \textbf{$-$15,43} & 96,4 & \textbf{$-$18,73} \\
         \midrule
-        Persistência & 35 & 66 & 15,501 & $-$14,435 & 92,8 & $-$17,771 \\
-        Sazonal de 24 h & 35 & 66 & 18,106 & $-$14,517 & 88,3 & $-$17,788 \\
-        Sazonal de 48 h & 35 & 66 & 18,594 & $-$16,473 & 90,2 & $-$19,894 \\
-        Média móvel 6 h & 35 & 66 & 16,335 & $-$15,152 & 93,3 & $-$18,520 \\
-        Média móvel 24 h & 35 & 66 & 17,640 & $-$16,516 & 93,3 & $-$19,929 \\
+        Persistência & 35 & 66 & 15,50 & $-$14,43 & 92,8 & $-$17,77 \\
+        Sazonal de 24 h & 35 & 66 & 18,11 & $-$14,52 & 88,3 & $-$17,79 \\
+        Sazonal de 48 h & 35 & 66 & 18,59 & $-$16,47 & 90,2 & $-$19,89 \\
+        Média móvel 6 h & 35 & 66 & 16,33 & $-$15,15 & 93,3 & $-$18,52 \\
+        Média móvel 24 h & 35 & 66 & 17,64 & $-$16,52 & 93,3 & $-$19,93 \\
         \midrule
-        LSTM direta (Huber) & 25 & 294 & 9,776 & $-$9,245 & 92,9 & $-$11,052 \\
-        LSTM recursiva (Huber) & 25 & 294 & 8,710 & $-$8,143 & 91,0 & $-$9,802 \\
-        Seq2Seq básico (Huber) & 25 & 294 & 8,866 & $-$7,969 & \textbf{89,5} & $-$9,648 \\
-        Seq2Seq com atenção (Huber) & 25 & 294 & \textbf{8,675} & $-$7,884 & 89,7 & $-$9,548 \\
-        Seq2Seq com atenção por faixas (Huber) & 25 & 294 & 8,687 & $-$7,964 & 90,1 & $-$9,619 \\
-        XGBoost (erro abs.) & 25 & 294 & 9,053 & $-$8,598 & 93,1 & $-$10,383 \\
-        Regressão Ridge & 25 & 294 & 9,122 & \textbf{$-$7,665} & 89,8 & \textbf{$-$9,378} \\
+        LSTM direta (Huber) & 25 & 294 & 9,78 & $-$9,24 & 92,9 & $-$11,05 \\
+        LSTM recursiva (Huber) & 25 & 294 & 8,71 & $-$8,14 & 91,0 & $-$9,80 \\
+        Seq2Seq básico (Huber) & 25 & 294 & 8,87 & $-$7,97 & \textbf{89,5} & $-$9,65 \\
+        Seq2Seq com atenção (Huber) & 25 & 294 & \textbf{8,67} & $-$7,88 & 89,7 & $-$9,55 \\
+        Seq2Seq com atenção por faixas (Huber) & 25 & 294 & 8,69 & $-$7,96 & 90,1 & $-$9,62 \\
+        XGBoost (erro abs.) & 25 & 294 & 9,05 & $-$8,60 & 93,1 & $-$10,38 \\
+        Regressão Ridge & 25 & 294 & 9,12 & \textbf{$-$7,67} & 89,8 & \textbf{$-$9,38} \\
         \midrule
-        Persistência & 25 & 294 & 10,190 & $-$8,481 & 88,9 & $-$10,359 \\
-        Sazonal de 24 h & 25 & 294 & 9,718 & $-$6,465 & 80,3 & $-$7,827 \\
-        Sazonal de 48 h & 25 & 294 & 10,253 & $-$7,549 & 80,4 & $-$8,997 \\
-        Média móvel 6 h & 25 & 294 & 10,461 & $-$8,585 & 88,1 & $-$10,457 \\
-        Média móvel 24 h & 25 & 294 & 10,699 & $-$8,942 & 89,3 & $-$10,822 \\
+        Persistência & 25 & 294 & 10,19 & $-$8,48 & 88,9 & $-$10,36 \\
+        Sazonal de 24 h & 25 & 294 & 9,72 & $-$6,46 & 80,3 & $-$7,83 \\
+        Sazonal de 48 h & 25 & 294 & 10,25 & $-$7,55 & 80,4 & $-$9,00 \\
+        Média móvel 6 h & 25 & 294 & 10,46 & $-$8,58 & 88,1 & $-$10,46 \\
+        Média móvel 24 h & 25 & 294 & 10,70 & $-$8,94 & 89,3 & $-$10,82 \\
         \bottomrule
     \end{tabular}
 \end{table}

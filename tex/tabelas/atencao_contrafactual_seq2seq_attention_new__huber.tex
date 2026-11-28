@@ -1,12 +1,14 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Troca dos pesos de atenção do Seq2Seq com atenção por faixas}
+    \caption[Troca dos pesos de atenção do Seq2Seq com atenção por faixas]{Troca dos pesos de atenção do Seq2Seq com atenção por faixas, sem novo treinamento, no teste final (2021 a 2023) e no teste preliminar (27/05 a 31/12/2020). Cada linha usa pesos diferentes no momento da previsão: ``aprendidos'' são os pesos do modelo; ``uniformes'', o mesmo peso para cada uma das 48 horas da janela, ignorando as faixas; ``uniformes por faixa'', o mesmo peso para cada uma das seis faixas; ``só a última hora'', ``só 24 h antes'' e ``só 48 h antes'', todo o peso em uma única hora da janela (a última, ou a que fica 24 h ou 48 h antes da hora prevista); e ``contexto zerado'', o contexto da atenção substituído por zeros. O $\Delta$ MAE é a diferença de MAE em relação aos pesos aprendidos. A mudança média da previsão é a média do valor absoluto da diferença entre a previsão com os pesos trocados e a previsão com os pesos aprendidos, nas mesmas horas. Valores em \(\mu\)g/m\(^3\), médias das quatro sementes.}
     \label{tab:atencao_seq2seq_attention_new__huber}
     \small
-    \begin{adjustbox}{max width=\textwidth}
+    \setlength{\tabcolsep}{4pt}
     \begin{tabular}{llrrrr}
         \toprule
-        Período & Pesos usados & MAE & $\Delta$ MAE vs. aprendida & MAE $\geq$35 & Mudança média da previsão \\
+         &  &  & $\Delta$ MAE em &  & Mudança \\
+         &  &  & relação aos pesos &  & média da \\
+        Período & Pesos usados & MAE & aprendidos & MAE $\geq$35 & previsão \\
         \midrule
         teste final & aprendidos & 2,876 & 0,000 & 18,387 & 0,000 \\
         teste final & uniformes & 3,026 & 0,150 & 18,662 & 0,770 \\
@@ -24,5 +26,4 @@
         teste preliminar & contexto zerado & 4,271 & 1,550 & 26,540 & 3,592 \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}

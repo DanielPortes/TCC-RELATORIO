@@ -1,12 +1,13 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Métricas de erro no teste final (2021--2023)}
+    \caption{Métricas de erro no teste final (2021 a 2023).}
     \label{tab:metricas_holdout}
     \small
-    \begin{adjustbox}{max width=\textwidth}
+    \setlength{\tabcolsep}{4pt}
     \begin{tabular}{lrrrrrr}
         \toprule
-        Modelo & MAE & RMSE & R$^2$ & MBE & MAE H1 & MAE H24 \\
+         &  &  &  &  & MAE & MAE \\
+        Modelo & MAE & RMSE & R$^2$ & MBE & H1 & H24 \\
         \midrule
         LSTM direta (Huber) & 2,979 & 4,324 & 0,594 & $-$0,046 & 2,864 & 3,058 \\
         LSTM recursiva (Huber) & 2,944 & 4,195 & 0,618 & $-$0,079 & 2,824 & 3,152 \\
@@ -23,5 +24,4 @@
         Média móvel 24 h & 3,072 & 4,519 & 0,557 & $-$0,096 & 2,839 & 3,223 \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}

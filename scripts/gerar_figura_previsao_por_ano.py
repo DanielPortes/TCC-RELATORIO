@@ -27,14 +27,17 @@ import gerar_figura_previsoes_teste as base
 
 YEARS = (2021, 2022, 2023)
 MIN_HOURS = 12  # horas medidas mínimas para o dia entrar
-XGB = ("xgboost__absolute", "XGBoost", "#0072B2", 1.0, "-")
-# A regressão Ridge é desenhada como um halo: linha larga e translúcida, por baixo do XGBoost (fino, por cima).
+XGB = ("xgboost__absolute", "XGBoost", "#0072B2", 1.3, "-")
+# Ordem de desenho, de baixo para cima: halo da regressão Ridge, XGBoost (azul) e, por cima, a série observada
+# (preta e fina), para que as previsões não a cubram.
+# A regressão Ridge é desenhada como um halo: linha larga e translúcida, por baixo do XGBoost.
 # Onde as duas previsões coincidem, o halo envolve a linha azul por igual; onde a Ridge difere, o halo se
 # desloca para cima ou para baixo da linha azul. Assim as duas aparecem mesmo quando quase se sobrepõem
 # (diferença média de cerca de 0,7 µg/m³ na média diária, uma espessura de linha).
-RIDGE = ("ridge", "Regressão Ridge", "#882E72", 3.0, "-")
+RIDGE = ("ridge", "Regressão Ridge", "#882E72", 3.6, "-")
 RIDGE_ALPHA = 0.45
 OBS_COLOR = "black"
+OBS_LW = 0.55
 MONTHS = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]
 
 
@@ -70,7 +73,7 @@ def main() -> None:
     preds = {case: base.seed_mean_forecast(case) for case, *_ in (XGB, RIDGE)}
     mean_d, max_d = daily(obs_all, preds)
 
-    fig, axes = plt.subplots(2 * len(YEARS), 1, figsize=(6.3, 9.4), gridspec_kw={"hspace": 0.55})
+    fig, axes = plt.subplots(2 * len(YEARS), 1, figsize=(6.3, 9.4), gridspec_kw={"hspace": 0.62})
     mean_top = float(mean_d["obs"].max())
     max_top = float(max_d["obs"].max())
     for k, year in enumerate(YEARS):
@@ -88,20 +91,20 @@ def main() -> None:
             shade_missing_days(ax, days, d["obs"].dropna().index)
             if kind == "máximo diário":
                 ax.axhline(base.PEAK, color="#555555", lw=0.8, ls=":", zorder=1)
-            ax.plot(days, d["obs"].to_numpy(), color=OBS_COLOR, lw=0.9, label="Observado", zorder=3)
-            for case, label, color, lw, ls in (RIDGE, XGB):  # halo da Ridge por baixo, XGBoost fino por cima
+            for case, label, color, lw, ls in (RIDGE, XGB):  # halo da Ridge por baixo, XGBoost no meio
                 ax.plot(days, d[case].to_numpy(), color=color, lw=lw, ls=ls, label=label, solid_capstyle="butt",
-                        alpha=RIDGE_ALPHA if case == RIDGE[0] else 1.0, zorder=5 if case == XGB[0] else 2)
+                        alpha=RIDGE_ALPHA if case == RIDGE[0] else 1.0, zorder=3 if case == XGB[0] else 2)
+            ax.plot(days, d["obs"].to_numpy(), color=OBS_COLOR, lw=OBS_LW, label="Observado", zorder=5)
             title = f"{year}: {kind}"
             if row == 0:
                 title += f" (MAE horário do XGBoost no horizonte 24: {fmt(mae[XGB[0]])} µg/m³)"
-            ax.set_title(title, loc="left", fontsize=9.2)
+            ax.set_title(title, loc="left", fontsize=9)
             ax.set_xlim(lo, hi)
             ax.set_ylim(0, (mean_top if row == 0 else max_top) * 1.06)
-            ax.set_ylabel("PM2,5 (µg/m³)", fontsize=8.5)
+            ax.set_ylabel("PM2,5 (µg/m³)", fontsize=9)
             ax.xaxis.set_major_locator(mdates.MonthLocator())
             ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: MONTHS[mdates.num2date(v).month - 1]))
-            ax.tick_params(labelsize=8.3)
+            ax.tick_params(labelsize=8.5)
             ax.grid(axis="y", alpha=0.25)
 
             # números para o texto do capítulo
@@ -116,15 +119,17 @@ def main() -> None:
                       f"{int((d[XGB[0]][over] >= base.PEAK).sum())} deles, Ridge em {int((d[RIDGE[0]][over] >= base.PEAK).sum())}; "
                       f"observado máx. = {d['obs'].max():.0f}; XGBoost máx. = {d[XGB[0]].max():.1f}; Ridge máx. = {d[RIDGE[0]].max():.1f}")
 
-    handles = [plt.Line2D([0], [0], color=OBS_COLOR, lw=1.4),
-               plt.Line2D([0], [0], color=XGB[2], lw=1.6),
+    handles = [plt.Line2D([0], [0], color=OBS_COLOR, lw=1.0),
+               plt.Line2D([0], [0], color=XGB[2], lw=1.8),
                plt.Line2D([0], [0], color=RIDGE[2], lw=RIDGE[3] + 1.0, alpha=RIDGE_ALPHA),
                plt.Line2D([0], [0], color="#555555", lw=0.8, ls=":"),
                plt.Rectangle((0, 0), 1, 1, color="#E6E6E6")]
     labels = ["Observado", "XGBoost (horizonte 24)", "Regressão Ridge (horizonte 24)", "35 µg/m³ (só no máximo diário)",
               f"dias com menos de {MIN_HOURS} h medidas"]
-    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, fontsize=8.8, bbox_to_anchor=(0.5, 0.998))
-    fig.subplots_adjust(top=0.915, bottom=0.04, left=0.1, right=0.985)
+    # duas colunas: com três, a legenda ficava mais larga que a figura e o recorte reduzia a fonte no texto
+    fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False, fontsize=9, bbox_to_anchor=(0.5, 0.998),
+               columnspacing=1.5)
+    fig.subplots_adjust(top=0.9, bottom=0.04, left=0.1, right=0.985)
     base.FIG_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(base.FIG_DIR / "previsao_teste_final_por_ano.pdf", bbox_inches="tight", pad_inches=0.05)
     fig.savefig(base.FIG_DIR / "previsao_teste_final_por_ano.png", dpi=200, bbox_inches="tight", pad_inches=0.05)

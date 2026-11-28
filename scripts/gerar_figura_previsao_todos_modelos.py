@@ -52,11 +52,13 @@ TRAINED = [  # caso, nome curto (a legenda da figura diz qual perda cada modelo 
 NAIVE = [("naive_persistence", "Persistência"), ("naive_seasonal_24", "Sazonal de 24 h"),
          ("naive_seasonal_48", "Sazonal de 48 h"), ("naive_ma_6h", "Média móvel de 6 h"),
          ("naive_ma_24h", "Média móvel de 24 h")]
-NAIVE_GRAYS = ["#5F5F5F", "#8A8A8A", "#737373", "#9E9E9E", "#686868"]
+# As previsões ingênuas usam uma só cor, que não é a de nenhum modelo treinado (em cinza, elas se confundiam
+# com a série observada e com as faixas de dias sem medição).
+NAIVE_COLOR = "#999933"
 START, END = pd.Timestamp("2021-01-01"), pd.Timestamp("2024-01-01")
 GAP_COLOR = "#E6E6E6"
 
-plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
+plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8,
                      "axes.spines.top": False, "axes.spines.right": False, "savefig.facecolor": "white",
                      "pdf.fonttype": 42})
 
@@ -72,7 +74,7 @@ def style(case: str) -> tuple[str, float]:
         return "#8C510A", 0.9
     if case in A.MODEL_STYLES:
         return A.MODEL_STYLES[case][0], 0.9
-    return NAIVE_GRAYS[[c for c, _ in NAIVE].index(case)], 0.9
+    return NAIVE_COLOR, 0.9
 
 
 def shade(ax: plt.Axes, days: pd.DatetimeIndex, present: pd.DatetimeIndex) -> None:
@@ -93,7 +95,7 @@ def draw(models: list[tuple[str, str]], mean_d: pd.DataFrame, max_d: pd.DataFram
     # nas previsões ingênuas a média diária prevista passa da observada (cópias defasadas dos picos)
     tops = (float(mean_d.max().max()) * 1.06, float(max_d.max().max()) * 1.06)
     fig, axes = plt.subplots(len(models), 2, figsize=(6.3, height), sharex=True,
-                             gridspec_kw={"hspace": 0.62, "wspace": 0.16})
+                             gridspec_kw={"hspace": 0.62, "wspace": 0.17})
     for row, (case, name) in enumerate(models):
         color, alpha = style(case)
         for col, data in enumerate((mean_d, max_d)):
@@ -102,23 +104,24 @@ def draw(models: list[tuple[str, str]], mean_d: pd.DataFrame, max_d: pd.DataFram
             shade(ax, days, data.index)
             if col == 1:
                 ax.axhline(A.PEAK_THRESHOLD, color="#555555", lw=0.7, ls=":", zorder=1)
-            # observado embaixo, fino; previsão por cima: onde o observado aparece acima da cor, o modelo não alcançou
-            ax.plot(days, d["obs"].to_numpy(), color="black", lw=0.6, zorder=2)
-            ax.plot(days, d[case].to_numpy(), color=color, alpha=alpha, lw=0.95, zorder=3)
+            # previsão em cor, embaixo; observado em preto e fino, por cima, para que a previsão não o cubra
+            ax.plot(days, d[case].to_numpy(), color=color, alpha=alpha, lw=1.9, zorder=2)
+            ax.plot(days, d["obs"].to_numpy(), color="black", lw=0.4, zorder=3)
             ax.set_xlim(START, END)
             ax.set_ylim(0, tops[col])
             ax.grid(axis="y", alpha=0.25)
             ax.set_xticks([pd.Timestamp(f"{y}-01-01") for y in (2021, 2022, 2023, 2024)])
             ax.set_xticklabels(["2021", "2022", "2023", ""])
             if col == 0:
-                ax.set_ylabel("µg/m³", fontsize=7.5)
+                ax.set_ylabel("µg/m³", fontsize=8)
         # o título ocupa a linha inteira, a partir do painel da esquerda
         axes[row, 0].set_title(f"{name} (MAE no horizonte 24 = {fmt(mae[case])} µg/m³)", loc="left", fontsize=8)
     for col, header in enumerate(("Média diária", "Máximo diário")):
         axes[0, col].annotate(header, xy=(0.5, 1.0), xycoords="axes fraction", xytext=(0, 16), textcoords="offset points",
                               ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+    all_naive = all(case.startswith("naive") for case, _ in models)
     handles = [plt.Line2D([0], [0], color="black", lw=0.8),
-               plt.Line2D([0], [0], color="#7F7F7F", lw=1.6),
+               plt.Line2D([0], [0], color=NAIVE_COLOR if all_naive else "#7F7F7F", lw=2.2),
                plt.Line2D([0], [0], color="#555555", lw=0.8, ls=":"),
                plt.Rectangle((0, 0), 1, 1, color=GAP_COLOR)]
     labels = ["Observado", "Previsão do modelo do painel (horizonte 24)", "35 µg/m³",

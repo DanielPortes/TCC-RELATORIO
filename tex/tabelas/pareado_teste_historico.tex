@@ -1,26 +1,25 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Diferença de MAE em relação ao XGBoost, com IC de 95\% (bootstrap em blocos): teste preliminar (27/05 a 31/12/2020)}
+    \caption{Diferença de MAE em relação ao XGBoost, com IC de 95\% (bootstrap em blocos): teste preliminar (27/05 a 31/12/2020).}
     \label{tab:pareado_teste_historico}
     \small
-    \begin{adjustbox}{max width=\textwidth}
-    \begin{tabular}{lrrrl}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth}rll}
         \toprule
-        Modelo & $\Delta$ MAE & IC inf. & IC sup. & Veredito \\
+        Modelo & $\Delta$ MAE & IC de 95\% & Veredito \\
         \midrule
-        LSTM direta (Huber) & 0,140 & 0,076 & 0,211 & pior \\
-        LSTM recursiva (Huber) & 0,152 & 0,045 & 0,259 & pior \\
-        Seq2Seq básico (Huber) & 0,147 & 0,074 & 0,229 & pior \\
-        \textbf{Seq2Seq com atenção (Huber)} & \textbf{0,041} & \textbf{$-$0,009} & \textbf{0,094} & \textbf{empate estatístico} \\
-        \textbf{Seq2Seq com atenção por faixas (Huber)} & \textbf{0,025} & \textbf{$-$0,016} & \textbf{0,065} & \textbf{empate estatístico} \\
-        \textbf{Regressão Ridge} & \textbf{$-$0,023} & \textbf{$-$0,072} & \textbf{0,042} & \textbf{empate estatístico} \\
+        LSTM direta (Huber) & 0,140 & 0,076 a 0,211 & pior \\
+        LSTM recursiva (Huber) & 0,152 & 0,045 a 0,259 & pior \\
+        Seq2Seq básico (Huber) & 0,147 & 0,074 a 0,229 & pior \\
+        \textbf{Seq2Seq com atenção (Huber)} & \textbf{0,041} & \textbf{$-$0,009 a 0,094} & \textbf{empate estatístico} \\
+        \textbf{Seq2Seq com atenção por faixas (Huber)} & \textbf{0,025} & \textbf{$-$0,016 a 0,065} & \textbf{empate estatístico} \\
+        \textbf{Regressão Ridge} & \textbf{$-$0,023} & \textbf{$-$0,072 a 0,042} & \textbf{empate estatístico} \\
         \midrule
-        Persistência & 1,204 & 1,091 & 1,313 & pior \\
-        Sazonal de 24 h & 0,681 & 0,600 & 0,779 & pior \\
-        Sazonal de 48 h & 1,066 & 0,844 & 1,363 & pior \\
-        Média móvel 6 h & 0,655 & 0,551 & 0,755 & pior \\
-        Média móvel 24 h & 0,344 & 0,269 & 0,420 & pior \\
+        Persistência & 1,204 & 1,091 a 1,313 & pior \\
+        Sazonal de 24 h & 0,681 & 0,600 a 0,779 & pior \\
+        Sazonal de 48 h & 1,066 & 0,844 a 1,363 & pior \\
+        Média móvel 6 h & 0,655 & 0,551 a 0,755 & pior \\
+        Média móvel 24 h & 0,344 & 0,269 a 0,420 & pior \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}

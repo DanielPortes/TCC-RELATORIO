@@ -1,18 +1,18 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Efeito isolado de cada variação: teste final (2021--2023)}
+    \caption{Efeito isolado de cada variação: teste final (2021 a 2023).}
     \label{tab:extras_holdout}
     \small
-    \begin{adjustbox}{max width=\textwidth}
-    \begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}rrrrrl}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}rrrl>{\raggedright\arraybackslash}p{0.12\textwidth}}
         \toprule
-        Caso & Base & MAE caso & MAE base & $\Delta$ MAE & IC inf. & IC sup. & Veredito \\
+         &  & MAE & MAE &  &  &  \\
+        Caso & Base & caso & base & $\Delta$ MAE & IC de 95\% & Veredito \\
         \midrule
-        Seq2Seq com atenção por faixas (abs. pond. + aux. de pico) & Seq2Seq com atenção por faixas (abs. pond.) & 2,814 & 2,835 & $-$0,021 & $-$0,032 & $-$0,011 & melhor \\
-        LSTM direta (Huber + resíduo) & LSTM direta (Huber) & 2,969 & 2,965 & 0,004 & $-$0,036 & 0,042 & empate estatístico \\
-        Seq2Seq com atenção por faixas (Huber + resíduo) & Seq2Seq com atenção por faixas (Huber) & 2,946 & 2,884 & 0,063 & 0,018 & 0,110 & pior \\
-        Seq2Seq com atenção por faixas (abs. pond. + aux. de pico + resíduo) & Seq2Seq com atenção por faixas (abs. pond. + aux. de pico) & 2,914 & 2,814 & 0,099 & 0,064 & 0,143 & pior \\
+        Seq2Seq com atenção por faixas (abs. pond. + aux. de pico) & Seq2Seq com atenção por faixas (abs. pond.) & 2,814 & 2,835 & $-$0,021 & $-$0,032 a $-$0,011 & melhor \\
+        LSTM direta (Huber + resíduo) & LSTM direta (Huber) & 2,969 & 2,965 & 0,004 & $-$0,036 a 0,042 & empate estatístico \\
+        Seq2Seq com atenção por faixas (Huber + resíduo) & Seq2Seq com atenção por faixas (Huber) & 2,946 & 2,884 & 0,063 & 0,018 a 0,110 & pior \\
+        Seq2Seq com atenção por faixas (abs. pond. + aux. de pico + resíduo) & Seq2Seq com atenção por faixas (abs. pond. + aux. de pico) & 2,914 & 2,814 & 0,099 & 0,064 a 0,143 & pior \\
         \bottomrule
     \end{tabular}
-    \end{adjustbox}
 \end{table}
