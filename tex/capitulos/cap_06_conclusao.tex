@@ -16,7 +16,7 @@ As etapas previstas nos objetivos foram cumpridas: a preparação da série, a i
 
 Nesta série, modelos mais elaborados não trouxeram ganho sobre os mais simples, e, entre os dois de menor erro, o princípio da parcimônia favorece a regressão Ridge. As variações e verificações (função de perda, aprendizado residual, atenção por faixas, PM10 e janela de entrada) não mudaram quais modelos têm os menores erros, e acrescentar as estações vizinhas ou variáveis meteorológicas de uma estação do mesmo município praticamente não alterou o erro. O resultado reforça a recomendação de incluir previsões ingênuas e uma regressão linear em comparações desse tipo \cite{zeng2023transformers}.
 
-Além da comparação, o trabalho deixa um procedimento reproduzível. Toda a execução segue arquivos de configuração, e cada treinamento grava as sementes, os hiperparâmetros e a versão do código e dos dados. As tabelas e as figuras de resultados são geradas por programa a partir das previsões salvas, sem transcrição manual. O código está disponível em \url{https://github.com/DanielPortes/TCC}, na versão marcada como \texttt{resultados-tcc}, a mesma registrada em cada execução, o que permite repetir a comparação ou aplicá-la a outra estação.
+Além da comparação, o trabalho deixa um procedimento reproduzível. Toda a execução segue arquivos de configuração, e cada treinamento grava as sementes, os hiperparâmetros e a versão do código e dos dados. As tabelas e as figuras de resultados são geradas por programa a partir das previsões salvas, sem transcrição manual. O código está disponível em \url{https://github.com/DanielPortes/TCC}.
 
 \section{Limitações}
 
