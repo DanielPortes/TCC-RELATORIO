@@ -407,6 +407,7 @@
              \membrobanca\@examinadorum\@ttexaminadorum
              %\rule{9.0cm}{0.1mm} \\
              \membrobanca\@examinadordois\@ttexaminadordois
+             \membrobanca\@examinadortres\@ttexaminadortres
  \end{spacing}}
 \def\keywords#1{\gdef\@keywords{#1}}
 
