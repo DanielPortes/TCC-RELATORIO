@@ -36,7 +36,7 @@ Este capítulo descreve o que foi feito: os dados, a preparação da série, os 
         \draw[seta] (a) -- (b); \draw[seta] (b) -- (c); \draw[seta] (c) -- (d);
         \draw[seta] (d) -- (e); \draw[seta] (e) -- (f); \draw[seta] (f) -- (g); \draw[seta] (g) -- (h);
     \end{tikzpicture}
-    \caption{Etapas da metodologia, com as seções em que cada uma é descrita. Elaboração própria.}
+    \caption[Etapas da metodologia]{Etapas da metodologia, com as seções em que cada uma é descrita. Elaboração própria.}
     \label{fig:visao_geral_metodo}
 \end{figure}
 
@@ -45,11 +45,13 @@ Este capítulo descreve o que foi feito: os dados, a preparação da série, os 
 
 Os dados são obtidos da rede de monitoramento contínuo da qualidade do ar disponibilizada pela \citeonline{feam2026dadosmonitoramento}. Cada estação da rede tem um arquivo com medições horárias de poluentes e, em algumas, de variáveis meteorológicas.
 
-Dois conceitos são usados nessa escolha e em todo o restante do texto. Na estação escolhida, Sapo, metade das horas com PM2,5 medido tem concentração de até 11~\(\mu\)g/m\(^3\). Neste trabalho, chama-se de \emph{hora de pico} uma hora com PM2,5 de pelo menos 35~\(\mu\)g/m\(^3\), cerca de três vezes esse valor típico, e de \emph{episódio de pico} uma sequência de horas de pico consecutivas. Por exemplo, se o PM2,5 de quatro horas seguidas é 30, 38, 41 e 33~\(\mu\)g/m\(^3\), há duas horas de pico, que formam um episódio de pico de duas horas. O valor de 35~\(\mu\)g/m\(^3\) é uma escolha deste trabalho, com duas justificativas. Primeiro, ele fica próximo de uma das metas intermediárias definidas pela Organização Mundial da Saúde para a concentração média de 24 horas, de 37,5~\(\mu\)g/m\(^3\) \cite{who2021air}, um nível associado a riscos para a saúde. Segundo, na estação Sapo ele é atingido em cerca de 1\% das horas com PM2,5 medido: as horas de pico são raras, cerca de 594 nos sete anos da série.
+A escolha da estação, descrita nesta seção, usa dois conceitos que aparecem em todo o restante do texto: a hora de pico e o episódio de pico. Na estação Sapo, escolhida ao fim desta seção, metade das horas com PM2,5 medido tem concentração de até 11~\(\mu\)g/m\(^3\). Neste trabalho, chama-se de \emph{hora de pico} uma hora com PM2,5 de pelo menos 35~\(\mu\)g/m\(^3\), cerca de três vezes esse valor típico, e de \emph{episódio de pico} uma sequência de horas de pico consecutivas. Por exemplo, se o PM2,5 de quatro horas seguidas é 30, 38, 41 e 33~\(\mu\)g/m\(^3\), há duas horas de pico, que formam um episódio de pico de duas horas. O valor de 35~\(\mu\)g/m\(^3\) é uma escolha deste trabalho, com duas justificativas. Primeiro, ele fica próximo de uma das metas intermediárias definidas pela Organização Mundial da Saúde para a concentração média de 24 horas, de 37,5~\(\mu\)g/m\(^3\) \cite{who2021air}, um nível associado a riscos para a saúde. Segundo, na estação Sapo ele é atingido em cerca de 1\% das horas com PM2,5 medido: as horas de pico são raras, cerca de 590 nos sete anos da série.
+
+Buscou-se uma série longa, com boa cobertura e com centenas de horas de pico, para que os modelos pudessem ser avaliados nesses momentos. Em uma triagem das 38 estações com medições de PM2,5, pela porcentagem de horas medidas e pelo tamanho das lacunas, as duas mais bem colocadas foram Rio Doce e Sapo. A Tabela~\ref{tab:escolha_estacao} compara as duas. A cobertura é parecida, mas Rio Doce só tem dados a partir de 2020, o que resulta em 29.965 horas com PM2,5 medido, contra 51.205 em Sapo, que tem sete anos de série. Além disso, Rio Doce tem muito poucas horas de pico: apenas 0,19\% das horas com PM2,5 medido, cerca de 57 horas em quatro anos, contra 1,16\%, cerca de 590 horas, em Sapo. Com tão poucas horas de pico, não seria possível avaliar como os modelos se comportam nesses momentos, que são justamente os de maior risco para a saúde. Por isso, a estação Sapo foi escolhida: ela tem a série mais longa das duas e muito mais horas de pico. Nos estudos preliminares, feitos com os dados da estação Sapo só até 2020, ela também teve o menor erro de previsão em comparações com outras sete estações da rede, entre elas Rio Doce. Como cada estação foi avaliada no trecho final da própria série, em períodos diferentes, essa comparação é apenas indicativa.
 
 \begin{table}[!htb]
     \centering
-    \caption{Comparação entre as duas estações mais bem colocadas na triagem, com valores calculados com toda a série de cada estação, até 2023.}
+    \caption{Comparação entre as estações Rio Doce e Sapo, as duas mais bem colocadas entre as 38 estações com medições de PM2,5, com valores calculados com toda a série de cada estação, até 2023.}
     \label{tab:escolha_estacao}
     \small
     \begin{tabular}{lrr}
@@ -67,17 +69,15 @@ Dois conceitos são usados nessa escolha e em todo o restante do texto. Na esta�
     \end{tabular}
 \end{table}
 
-Buscou-se uma série longa, com boa cobertura e com centenas de horas de pico, para que os modelos pudessem ser avaliados nesses momentos. Em uma triagem das 38 estações com medições de PM2,5, pela porcentagem de horas medidas e pelo tamanho das lacunas, as duas mais bem colocadas foram Rio Doce e Sapo. A Tabela~\ref{tab:escolha_estacao} compara as duas. Observe que a cobertura é parecida, mas Rio Doce só tem dados a partir de 2020, o que resulta em 29.965 horas com PM2,5 medido, contra 51.205 em Sapo, que tem sete anos de série. Além disso, Rio Doce tem muito poucas horas de pico: apenas 0,19\% das horas com PM2,5 medido, cerca de 57 horas em quatro anos, contra 1,16\%, cerca de 594 horas, em Sapo. Com tão poucas horas de pico, não seria possível avaliar como os modelos se comportam nesses momentos, que são justamente os de maior risco para a saúde. Por isso, a estação Sapo foi escolhida: ela tem a série mais longa das duas e muito mais horas de pico.
-
 
 \section{A Série da Estação Sapo}
 \label{sec:dados}
 
-A estação Sapo fica em Conceição do Mato Dentro, Minas Gerais. O arquivo da estação tem 61.344 registros horários, um para cada hora de 1º de janeiro de 2017 a 31 de dezembro de 2023, dos quais 51.205 têm PM2,5 medido. Ele tem 33 colunas de medição, apresentadas na Tabela~\ref{tab:colunas_sapo}. Observe que apenas três delas têm medições: o PM2,5, que é a grandeza a ser prevista; o PM10, o material particulado com diâmetro aerodinâmico de até 10 micrômetros; e as partículas totais em suspensão (PTS), que incluem partículas de qualquer tamanho. As outras 30 colunas, de gases (como monóxido de carbono, ozônio e óxidos de nitrogênio) e de variáveis meteorológicas (como temperatura, umidade, vento e precipitação), estão inteiramente vazias para esta estação.
+A estação Sapo fica em Conceição do Mato Dentro, Minas Gerais. O arquivo da estação tem 61.344 registros horários, um para cada hora de 1º de janeiro de 2017 a 31 de dezembro de 2023, dos quais 51.205 têm PM2,5 medido. Ele tem 33 colunas de medição, apresentadas na Tabela~\ref{tab:colunas_sapo}. Apenas três delas têm medições: o PM2,5, que é a grandeza a ser prevista; o PM10, o material particulado com diâmetro aerodinâmico de até 10 micrômetros; e as partículas totais em suspensão (PTS), que incluem partículas de qualquer tamanho. As outras 30 colunas, de gases (como monóxido de carbono, ozônio e óxidos de nitrogênio) e de variáveis meteorológicas (como temperatura, umidade, vento e precipitação), estão inteiramente vazias para esta estação.
 
 \begin{table}[!htb]
     \centering
-    \caption{Colunas de medição do arquivo da estação Sapo (2017 a 2023): porcentagem de horas com medição e média, desvio-padrão, mediana e máximo das horas medidas, em \(\mu\)g/m\(^3\).}
+    \caption[Colunas de medição do arquivo da estação Sapo]{Colunas de medição do arquivo da estação Sapo (2017 a 2023): porcentagem de horas com medição e média, desvio-padrão, mediana e máximo das horas medidas, em \(\mu\)g/m\(^3\).}
     \label{tab:colunas_sapo}
     \small
     \begin{tabular}{>{\raggedright\arraybackslash}p{0.27\textwidth}rrrrrl}
@@ -101,14 +101,16 @@ A Figura~\ref{fig:serie_pm25_sapo} mostra a série completa de PM2,5. Observe tr
     \label{fig:serie_pm25_sapo}
 \end{figure}
 
-Os modelos usam um \emph{conjunto de dados} construído a partir desse arquivo: a tabela horária com as variáveis de entrada e os valores a prever. Ele tem 61.271 registros e começa em 4 de janeiro de 2017, porque os três primeiros dias (72 horas) foram descartados, e a última hora de 2023 não entra no conjunto: \(61.344-72-1=61.271\). As variáveis do PM10 usam valores de até 27 horas antes, que não existem no início da série; o descarte de 72 horas cobre essa necessidade e mantém o mesmo início das versões anteriores do conjunto de dados.
+Os modelos usam um \emph{conjunto de dados} construído a partir desse arquivo: a tabela horária com as variáveis de entrada e os valores a prever. Ele tem 61.271 registros e começa em 4 de janeiro de 2017. Os três primeiros dias (72 horas) foram descartados porque as variáveis do PM10 usam valores de até 27 horas antes, que não existem no início da série. A última hora de 2023 também não entra, porque as medições são registradas no minuto 30 de cada hora e o período foi delimitado até as 23 h de 31 de dezembro de 2023: \(61.344-72-1=61.271\).
 
 \section{Divisão Temporal dos Dados}
 \label{sec:divisao_temporal}
 
 Antes de analisar a série, é preciso dizer como ela é dividida, porque as análises seguintes usam apenas os dados anteriores ao teste final. Seguindo a Seção~\ref{sec:validacao_temporal}, os dados são divididos por datas, em ordem cronológica, como mostra a parte de cima da Figura~\ref{fig:split_datas_sapo}.
 
-Antes do procedimento descrito neste capítulo, houve uma fase de estudos preliminares. Nela, os dados de 2017 a 2020 foram divididos em treino, validação e teste, com 70\%, 15\% e 15\% das horas, e o teste era o período de 27 de maio a 31 de dezembro de 2020. Os resultados nesse período foram consultados várias vezes enquanto as variáveis e os modelos eram definidos, e essas escolhas podem ter se ajustado a ele. Por isso, esse período deixou de cumprir o papel de teste da Seção~\ref{sec:validacao_temporal}, e os três anos seguintes, de 2021 a 2023, foram reservados como \textbf{teste final}, que não foi consultado em nenhuma escolha de variáveis, de modelos ou de hiperparâmetros. As datas de treino e de validação foram mantidas iguais às dos estudos preliminares; por isso, o período de 2020 continuou fora do treino. Os dados ficam, assim, em quatro blocos:
+Antes do procedimento descrito neste capítulo, houve uma fase de estudos preliminares. Nela, os dados de 2017 a 2020 foram divididos em treino, validação e teste, com 70\%, 15\% e 15\% das horas, e o teste era o período de 27 de maio a 31 de dezembro de 2020. Os resultados nesse período foram consultados várias vezes enquanto as variáveis e os modelos eram definidos, e essas escolhas podem ter se ajustado a ele. Por isso, esse período deixou de cumprir o papel de teste da Seção~\ref{sec:validacao_temporal}. Os três anos seguintes, de 2021 a 2023, foram reservados como \textbf{teste final}, que não foi consultado em nenhuma escolha de variáveis, de modelos ou de hiperparâmetros. As datas de treino e de validação dos estudos preliminares foram mantidas. Assim, o período de 27 de maio a 31 de dezembro de 2020 não entra no treino de nenhum modelo, e os resultados obtidos nele podem ser apresentados, como registro, no Apêndice~\ref{ap:teste_historico}.
+
+Os dados ficam, assim, em quatro blocos:
 
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
     \item o \textbf{bloco de treino} (04/01/2017 a 21/10/2019), que ajusta os parâmetros dos modelos;
@@ -117,11 +119,7 @@ Antes do procedimento descrito neste capítulo, houve uma fase de estudos prelim
     \item o \textbf{teste final} (2021 a 2023), usado só para comparar os modelos.
 \end{itemize}
 
-Os três primeiros blocos, de 2017 a 2020, formam o \textbf{período de desenvolvimento}. Os resultados do Capítulo~\ref{chap:resultados} são todos do teste final, porque ele não foi consultado em nenhuma escolha de variáveis, de modelos ou de hiperparâmetros.
-
-Para escolher os hiperparâmetros, usa-se a \textbf{validação cruzada temporal} da Seção~\ref{sec:validacao_temporal}, também chamada de validação por janela expansiva, com três \textbf{partições}. Elas são formadas só com os blocos de treino e de validação, isto é, com as 29.743 horas de 4 de janeiro de 2017 a 27 de maio de 2020. Na primeira partição, o treino ocupa os primeiros 50\% desse período, e a validação, os 15\% seguintes. Em cada partição seguinte, o treino incorpora a validação anterior, e a nova validação ocupa os próximos 15\%. Observe, na parte de baixo da Figura~\ref{fig:split_datas_sapo}, que a validação da terceira partição termina em \(50\% + 3\times 15\% = 95\%\) do período, em 26 de março de 2020. Os 5\% finais, cerca de 62 dias, não entram em nenhuma partição. Eles sobram porque o tamanho do primeiro treino (50\%) e o de cada validação (15\%) são valores fixos, escolhidos neste trabalho, e três validações de 15\% não chegam ao fim do período. Com esses valores, o menor treino vai de 4 de janeiro de 2017 a 15 de setembro de 2018, cerca de 20 meses, e cada validação tem cerca de seis meses (4.461 horas).
-
-Com os hiperparâmetros escolhidos, cada modelo é treinado no bloco de treino, e o bloco de validação é usado para a parada antecipada. Esse treinamento é chamado aqui de \textbf{treino final}, para distingui-lo dos treinamentos feitos durante a busca de hiperparâmetros. A Tabela~\ref{tab:split_temporal_sapo} reúne esses nomes, usados sempre com o mesmo sentido no restante do texto; observe a diferença entre o bloco de validação, fixo, e as validações das partições, que avançam no tempo.
+Os três primeiros blocos, de 2017 a 2020, formam o \textbf{período de desenvolvimento}. Os resultados do Capítulo~\ref{chap:resultados} são todos do teste final.
 
 \begin{figure}[!htb]
     \centering
@@ -143,6 +141,7 @@ Com os hiperparâmetros escolhidos, cada modelo é treinado no bloco de treino, 
         \draw[decorate,decoration={brace,amplitude=4pt}] (0,1.0) -- (7.98,1.0) node[midway,above=4pt,font=\scriptsize] {período de desenvolvimento (2017 a 2020)};
         \draw[decorate,decoration={brace,amplitude=4pt}] (8.02,1.0) -- (14,1.0) node[midway,above=4pt,font=\scriptsize] {teste final (2021 a 2023)};
         % partições da validação cruzada temporal (sobre os blocos de treino e de validação)
+        \begin{scope}[yshift=-0.38cm]
         \foreach \i/\y in {1/-1.05,2/-1.65,3/-2.25}{\node[anchor=east,font=\scriptsize] at (-0.1,\y) {Partição \i};}
         \fill[blue!25,draw=blue!50!black] (0,-1.25) rectangle (3.40,-0.85);
         \fill[cyan!20,draw=cyan!50!black,densely dashed] (3.40,-1.25) rectangle (4.42,-0.85);
@@ -157,16 +156,22 @@ Com os hiperparâmetros escolhidos, cada modelo é treinado no bloco de treino, 
         \node[font=\scriptsize] at (2.72,-2.25) {treino 80\%};
         \node[font=\scriptsize] at (5.95,-2.25) {15\%};
         \fill[gray!45] (6.46,-2.45) rectangle (6.80,-0.85);
-        \draw[densely dashed,gray!60!black] (6.80,0) -- (6.80,-2.6);
-        \node[anchor=west,font=\scriptsize,align=left,inner sep=1pt] at (4.47,-1.02) {treino até\\[-2pt]15/09/2018};
+        \draw[densely dashed,gray!60!black] (6.80,0.38) -- (6.80,-2.6);
+        \draw[gray!40!black] (3.40,-0.85) -- (3.40,-0.74);
+        \node[anchor=south,font=\scriptsize,inner sep=1pt] at (3.40,-0.76) {fim do treino: 15/09/2018};
         \draw[densely dotted,gray!60!black] (6.46,-2.45) -- (6.46,-2.62);
         \draw[-{Latex[length=2mm]},gray!40!black] (7.5,-2.95) node[anchor=west,font=\scriptsize,text=black] {26/03/2020: fim das partições; 5\% finais fora delas} -- (6.63,-2.5);
         \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (0,-2.6) -- (6.80,-2.6) node[midway,below=4pt,font=\scriptsize] {blocos de treino e de validação = 100\%};
         \node[anchor=west,font=\scriptsize,align=left] at (7.5,-1.55) {validação cruzada temporal:\\usada só na busca de hiperparâmetros};
+        \end{scope}
     \end{tikzpicture}
     \caption[Divisão cronológica dos dados e partições da validação cruzada temporal]{Divisão cronológica dos dados (acima) e as três partições da validação cruzada temporal, usadas na busca de hiperparâmetros (abaixo), com o treino de cada partição em azul e a validação da partição em azul-claro tracejado. O bloco de validação (acima) é fixo; as validações das partições (abaixo) avançam no tempo. As porcentagens das partições são do período dos blocos de treino e de validação; em cinza, os 5\% finais desse período, que não entram em nenhuma partição. A escala é aproximada. Elaboração própria.}
     \label{fig:split_datas_sapo}
 \end{figure}
+
+Para escolher os hiperparâmetros, usa-se a \textbf{validação cruzada temporal} da Seção~\ref{sec:validacao_temporal}, também chamada de validação por janela expansiva, com três \textbf{partições}. Elas são formadas só com os blocos de treino e de validação, isto é, com as 29.743 horas de 4 de janeiro de 2017 a 27 de maio de 2020. Na primeira partição, o treino ocupa os primeiros 50\% desse período, e a validação, os 15\% seguintes. Em cada partição seguinte, o treino incorpora a validação anterior, e a nova validação ocupa os próximos 15\%. Observe, na parte de baixo da Figura~\ref{fig:split_datas_sapo}, que a validação da terceira partição termina em \(50\% + 3\times 15\% = 95\%\) do período, em 26 de março de 2020. Os 5\% finais, cerca de 62 dias, de 26 de março a 27 de maio de 2020, não entram em nenhuma partição; eles continuam no bloco de validação, usado no treino final. O tamanho do primeiro treino (50\%), o de cada validação (15\%) e o número de partições (três) são escolhas deste trabalho. Com elas, o menor treino vai de 4 de janeiro de 2017 a 15 de setembro de 2018, cerca de 20 meses, mais de um ano completo, e cada validação tem cerca de seis meses (4.461 horas).
+
+Com os hiperparâmetros escolhidos, cada modelo é treinado no bloco de treino, e o bloco de validação é usado para a parada antecipada. Esse treinamento é chamado aqui de \textbf{treino final}, para distingui-lo dos treinamentos feitos durante a busca de hiperparâmetros. A Tabela~\ref{tab:split_temporal_sapo} reúne esses nomes, usados sempre com o mesmo sentido no restante do texto; observe a diferença entre o bloco de validação, fixo, e as validações das partições, que avançam no tempo.
 
 \begin{table}[!htb]
     \centering
@@ -178,10 +183,15 @@ Com os hiperparâmetros escolhidos, cada modelo é treinado no bloco de treino, 
         \textbf{Nome} & \textbf{Dados usados} & \textbf{Para que serve} \\
         \midrule
         Validação cruzada temporal & blocos de treino e de validação & avalia cada combinação de hiperparâmetros testada, em três partições \\
+        \addlinespace
         Partição & parte dos blocos de treino e de validação & um treino e uma validação; o treino cresce de uma partição para a seguinte \\
+        \addlinespace
         Validação da partição & 15\% dos blocos de treino e de validação & mede o erro de cada combinação testada; avança no tempo \\
+        \addlinespace
         Bloco de validação & 21/10/2019 a 27/05/2020, fixo & parada antecipada no treino final \\
+        \addlinespace
         Busca de hiperparâmetros & blocos de treino e de validação & escolhe os hiperparâmetros de cada modelo pelo MAE médio das três partições \\
+        \addlinespace
         Treino final & bloco de treino, com parada antecipada no bloco de validação & treina cada modelo com os hiperparâmetros escolhidos \\
         \bottomrule
     \end{tabular}
@@ -199,7 +209,7 @@ A Figura~\ref{fig:eda_sapo_cobertura_lacunas} mostra, na parte de cima, a porcen
     \label{fig:eda_sapo_cobertura_lacunas}
 \end{figure}
 
-A Tabela~\ref{tab:splits} resume cada bloco. Observe que o bloco de validação tem a maior proporção de horas sem medição de PM2,5 (31,73\%), por causa da lacuna de 48 dias, e o teste preliminar tem a menor (6,63\%). As colunas ``Média obs.'' e ``DP obs.'' são a média e o desvio-padrão das horas medidas, e ``Horas \(\geq\)35'' conta as horas de pico, que são poucas em todos os blocos.
+A Tabela~\ref{tab:splits} resume cada bloco. O bloco de validação tem a maior proporção de horas sem medição de PM2,5 (31,73\%), por causa da lacuna de 48 dias, e o teste preliminar tem a menor (6,63\%). As colunas ``Média obs.'' e ``DP obs.'' são a média e o desvio-padrão das horas medidas, e ``Horas \(\geq\)35'' conta as horas de pico, que são poucas em todos os blocos.
 
 \inputtabela{splits}
 
@@ -209,8 +219,8 @@ A Tabela~\ref{tab:splits} resume cada bloco. Observe que o bloco de validação 
 O pré-processamento foi executado de forma a evitar o vazamento de dados (Seção~\ref{sec:dados_faltantes_imputacao}): nenhuma etapa usa informação posterior ao fim do treino. Seguindo os trabalhos que indicam métodos univariados simples para séries de qualidade do ar com lacunas \cite{junninen2004methods,moritz2017imputets,hadeed2020imputation}, a imputação de dados segue duas regras, conforme o bloco:
 
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-    \item \textbf{Dentro do treino}, por interpolação linear no tempo entre o último valor medido antes da lacuna e o primeiro depois dela. Como os dois valores pertencem ao próprio treino, nenhuma informação posterior é usada.
-    \item \textbf{Depois do fim do treino}, repetindo o último valor medido até que uma nova medição apareça. A interpolação exigiria conhecer o valor posterior à lacuna, que, no momento da previsão, ainda não existiria.
+    \item \textbf{Dentro do treino}, a lacuna é imputada por interpolação linear no tempo entre o último valor medido antes dela e o primeiro depois dela. Como os dois valores pertencem ao próprio treino, nenhuma informação posterior é usada.
+    \item \textbf{Depois do fim do treino}, a lacuna é imputada repetindo o último valor medido até que uma nova medição apareça. A interpolação exigiria conhecer o valor posterior à lacuna, que, no momento da previsão, ainda não existiria.
 \end{itemize}
 
 Por exemplo, se o bloco de validação tem as medições 15, --, --, 21, os valores imputados são 15 e 15, e não 17 e 19. Para o PM2,5 e para o PM10, mantém-se um indicador de ausência, que vale 1 nas horas com valor imputado e 0 nas horas medidas; no exemplo, o indicador é 0, 1, 1, 0. O indicador entra como variável de entrada em todos os modelos, para que eles possam distinguir valores medidos de valores imputados, como proposto por \citeonline{lipton2016directly} e \citeonline{che2018recurrent} (Seção~\ref{sec:relacionados_imputacao}). Além disso, as horas cujo valor a prever foi imputado ficam fora da perda de treinamento e das métricas de avaliação.
@@ -265,12 +275,14 @@ Depois da imputação, a normalização coloca cada variável em escala compará
 
 Os padrões desta seção foram calculados apenas com as horas medidas do período de desenvolvimento (2017 a 2020), sem usar o teste final. Eles servem para três decisões: o tamanho da janela de entrada, o uso do PM10 como variável exógena e o uso de previsões ingênuas (Seção~\ref{sec:metricas_avaliacao}) como referência.
 
-A Figura~\ref{fig:serie_temporal_componentes_sapo} mostra a decomposição aditiva do PM2,5 (Equação~\ref{eq:decomposicao_aditiva}) em um trecho de quatro meses do treino. A tendência é a média móvel de sete dias, centrada em cada hora; o padrão horário é a média, para cada hora do dia, da série sem a tendência, calculada com todo o período de desenvolvimento; e o resíduo é o que sobra. A decomposição aditiva é adequada quando a amplitude das flutuações não depende do nível da série; quando ela cresce com o nível, usa-se a multiplicativa, ou a aditiva sobre o logaritmo \cite{hyndman2021forecasting}. Como o objetivo aqui é só descrever a série, usou-se a forma aditiva. Observe que a tendência não tem o desenho da série medida: por ser uma média de sete dias, ela acompanha o nível da série ao longo das semanas, e não as oscilações de uma hora para outra. Se a série fosse dominada por ciclos regulares, o resíduo seria pequeno e sem padrão, com média próxima de zero e variância constante. Não é o que acontece: o resíduo conserva os episódios de pico da série. A decomposição aditiva, com uma tendência suave e um padrão horário fixo, não consegue representar episódios curtos, que não se repetem no mesmo horário nem na mesma época. Ela foi usada aqui apenas para descrever a série, e o resíduo com esses episódios é uma pista sobre ela: boa parte da variação não se repete de forma regular.
+A Figura~\ref{fig:serie_temporal_componentes_sapo} mostra a decomposição aditiva do PM2,5 (Equação~\ref{eq:decomposicao_aditiva}) em um trecho de quatro meses do treino. A tendência é a média móvel de sete dias, centrada em cada hora; o padrão horário é a média, para cada hora do dia, da série sem a tendência, calculada com todo o período de desenvolvimento; e o resíduo é o que sobra. A decomposição aditiva é adequada quando a amplitude das flutuações não depende do nível da série; quando ela cresce com o nível, usa-se a multiplicativa, ou a aditiva sobre o logaritmo \cite{hyndman2021forecasting}. 
+
+Observe que a tendência não tem o desenho da série medida: por ser uma média móvel de sete dias, ela acompanha o nível da série ao longo das semanas, e não as oscilações de uma hora para outra. O resíduo não ficou sem padrão, como seria o ideal (média zero e variância constante): ele conserva os episódios de pico, que a tendência de sete dias e o padrão horário fixo não representam. Como a decomposição serve aqui apenas para visualizar a tendência e o ciclo diário, e não entra nos modelos, ela foi mantida na forma aditiva.
 
 \begin{figure}[!htb]
     \centering
     \includegraphics[width=\linewidth]{serie_temporal_componentes_sapo.pdf}
-    \caption[Decomposição aditiva do PM2,5 da estação Sapo, de junho a setembro de 2019]{Decomposição aditiva do PM2,5 da estação Sapo em tendência (média móvel de sete dias), padrão horário e resíduo, mostrada de junho a setembro de 2019. Nas lacunas, a série, a tendência e o resíduo não são desenhados; o padrão horário, que depende só da hora do dia, aparece em todo o trecho. Elaboração própria, com base em \citeonline{hyndman2021forecasting}.}
+    \caption[Decomposição aditiva do PM2,5 da estação Sapo, de junho a setembro de 2019]{Decomposição aditiva do PM2,5 da estação Sapo em tendência (média móvel de sete dias), padrão horário e resíduo, mostrada de junho a setembro de 2019. Nas lacunas, a série, a tendência e o resíduo não são desenhados; o padrão horário, que depende só da hora do dia, é mostrado como um perfil de 24 horas, o mesmo em todos os dias. Elaboração própria, com base em \citeonline{hyndman2021forecasting}.}
     \label{fig:serie_temporal_componentes_sapo}
 \end{figure}
 
@@ -281,11 +293,11 @@ Para medir o peso de cada componente, calculou-se a sua participação na variâ
     \label{eq:participacao_variancia}
 \end{equation}
 
-\noindent onde \(c\) é o componente (tendência, padrão horário ou resíduo), \(y\) é a série medida e as variâncias são calculadas com as horas medidas de todo o período de desenvolvimento. A tendência responde por 53\% da variância da série, o padrão horário por 5\% e o resíduo por 39\%. As três parcelas não somam 100\% porque os componentes não são independentes: o restante corresponde às covariâncias entre eles. A maior parte da variação está, portanto, no nível, que muda devagar, e nos episódios de pico, que não se repetem; é neles que se espera a maior dificuldade dos modelos.
+\noindent onde \(c\) é o componente (tendência, padrão horário ou resíduo), \(y\) é a série medida e as variâncias são calculadas com as horas medidas de todo o período de desenvolvimento. A tendência responde por 53\% da variância da série, o padrão horário por 5\% e o resíduo por 39\%. As três parcelas não somam 100\% porque os componentes não são independentes: o restante corresponde às covariâncias entre eles. A maior parte da variação está, portanto, no nível, que muda devagar, e no resíduo, onde estão os episódios de pico, que não se repetem; é nesses episódios que se espera a maior dificuldade dos modelos.
 
 \begin{table}[!htb]
     \centering
-    \caption{Padrões temporais de PM2,5 e PM10 na estação Sapo, calculados com as horas medidas de 2017 a 2020, o período usado nas decisões deste capítulo. Por isso, a correlação entre PM2,5 e PM10 (0,597) difere da Tabela~\ref{tab:escolha_estacao} (0,58), calculada de 2017 a 2023.}
+    \caption[Padrões temporais de PM2,5 e PM10 na estação Sapo]{Padrões temporais de PM2,5 e PM10 na estação Sapo, calculados com as horas medidas de 2017 a 2020, o período usado nas decisões deste capítulo. Por isso, a correlação entre PM2,5 e PM10 (0,597) difere da Tabela~\ref{tab:escolha_estacao} (0,58), calculada de 2017 a 2023.}
     \label{tab:padroes_temporais_sapo}
     \small
     \begin{tabular}{lrr}
@@ -306,7 +318,7 @@ Para medir o peso de cada componente, calculou-se a sua participação na variâ
     \end{tabular}
 \end{table}
 
-A Tabela~\ref{tab:padroes_temporais_sapo} apresenta as autocorrelações, as amplitudes dos ciclos e a correlação entre o PM2,5 e o PM10. A autocorrelação em \(\tau\) horas é a correlação entre cada valor medido e o valor medido \(\tau\) horas antes, como na Equação~\ref{eq:autocorrelacao}, calculada apenas com os pares de horas em que os dois valores foram medidos, para que as lacunas e os valores imputados não interfiram. A amplitude de um ciclo é a diferença entre a maior e a menor média: por exemplo, calcula-se a média do PM2,5 em cada hora do dia, e a amplitude horária é a diferença entre a hora de maior média e a de menor média. Os resultados levam às três decisões:
+A Tabela~\ref{tab:padroes_temporais_sapo} apresenta as autocorrelações, as amplitudes dos ciclos e a correlação entre o PM2,5 e o PM10. A autocorrelação em \(\tau\) horas é a correlação entre cada valor medido e o valor medido \(\tau\) horas antes, como na Equação~\ref{eq:autocorrelacao}. Ela foi calculada apenas com os pares de horas em que os dois valores foram medidos, para que as lacunas e os valores imputados não interfiram. A amplitude de um ciclo é a diferença entre a maior e a menor média: por exemplo, calcula-se a média do PM2,5 em cada hora do dia, e a amplitude horária é a diferença entre a hora de maior média e a de menor média. Os resultados levam às três decisões:
 
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
     \item A autocorrelação do PM2,5 é 0,813 em 1 hora: o valor de uma hora é muito parecido com o da hora anterior. Por isso, repetir o último valor já é uma previsão razoável para as primeiras horas, e previsões ingênuas como essa são referências necessárias para saber se os modelos acrescentam algo.
@@ -315,14 +327,18 @@ A Tabela~\ref{tab:padroes_temporais_sapo} apresenta as autocorrelações, as amp
 \end{itemize}
 
 
-As amplitudes da Tabela~\ref{tab:padroes_temporais_sapo} mostram que a concentração tem um ciclo diário e uma variação ao longo do ano, e é por isso que os modelos recebem a posição de cada hora nesses ciclos. O perfil horário do PM2,5 tem as menores médias entre a madrugada e o início da tarde (mínimo de cerca de 10,3~\(\mu\)g/m\(^3\) às 13 h) e as maiores no fim da tarde (máximo de cerca de 14,8~\(\mu\)g/m\(^3\) às 18 h). Na média de 2017 a 2020, setembro (14,9~\(\mu\)g/m\(^3\)) e outubro (18,0) são os meses de maior concentração, contra cerca de 10~\(\mu\)g/m\(^3\) nos meses chuvosos, e correspondem ao fim da estação seca na região; a variação entre os dias da semana é pequena.
+As amplitudes da Tabela~\ref{tab:padroes_temporais_sapo} mostram que a concentração tem um ciclo diário e uma variação ao longo do ano, e é por isso que os modelos recebem a posição de cada hora nesses ciclos. O perfil horário do PM2,5 tem as menores médias entre a madrugada e o início da tarde (calculado com a média de cada hora, sem retirar a tendência, e por isso um pouco diferente do painel da Figura~\ref{fig:serie_temporal_componentes_sapo}; mínimo de cerca de 10,3~\(\mu\)g/m\(^3\) às 13 h) e as maiores no fim da tarde (máximo de cerca de 14,8~\(\mu\)g/m\(^3\) às 18 h). Na média de 2017 a 2020, setembro (14,9~\(\mu\)g/m\(^3\)) e outubro (18,0) são os meses de maior concentração, contra cerca de 10~\(\mu\)g/m\(^3\) nos meses chuvosos, e correspondem ao fim da estação seca na região; a variação entre os dias da semana é pequena.
 
 \section{Horizonte de Previsão e Janela de Entrada}
 \label{sec:formulacao_tarefa}
 
 A previsão é multi-horizonte (Seção~\ref{sec:previsao_multi_horizonte}). Para cada instante de emissão \(t\), o modelo recebe as 48 horas anteriores (\(L=48\), de \(t-47\) a \(t\)) e prevê a concentração de PM2,5 para cada uma das 24 horas seguintes (\(H=24\), de \(t+1\) a \(t+24\)), como na janela deslizante da Figura~\ref{fig:janelamento}.
 
-O horizonte de 24 horas é uma escolha deste trabalho e corresponde a prever o dia seguinte. A janela de entrada de 48 horas foi escolhida a partir das autocorrelações da Seção~\ref{sec:padroes_temporais}, que indicam que a informação mais útil está nos últimos dois dias. Com 48 horas, a janela cobre dois ciclos diários completos e contém, para cada uma das 24 horas previstas, o valor medido na mesma hora do dia anterior e de dois dias antes. Janelas mais longas acrescentariam valores pouco relacionados com o futuro e aumentariam o número de entradas dos modelos, aumentando a complexidade. Para verificar a escolha, a janela também foi variada em 24, 72 e 96 horas, comparando apenas o erro no bloco de validação, de modo que o teste final não participou da decisão (Tabela~\ref{tab:janela_validacao}). Na LSTM direta, a janela de 48 horas teve o menor erro, e as demais o aumentaram em até 0,034~\(\mu\)g/m\(^3\). No XGBoost, o erro diminuiu um pouco com janelas maiores, de 2,80 com 48 horas para 2,77 com 96 horas, uma diferença de cerca de 1\% que não afeta a comparação entre os modelos.
+O horizonte de 24 horas foi escolhido por corresponder a prever o dia seguinte.
+
+A janela de entrada de 48 horas foi definida nos estudos preliminares, a partir das autocorrelações da Seção~\ref{sec:padroes_temporais}, que indicam que a informação mais útil está nos últimos dois dias. Com 48 horas, a janela cobre dois ciclos diários completos e contém, para cada uma das 24 horas previstas, o valor medido na mesma hora do dia anterior e de dois dias antes. Janelas mais longas aumentariam o número de entradas e, com ele, a complexidade dos modelos.
+
+Para verificar a escolha, a LSTM direta (LSTM-D) e o XGBoost foram treinados também com janelas de 24, 72 e 96 horas, com os mesmos hiperparâmetros. A comparação usou apenas o erro no bloco de validação; o teste final não participou da decisão (Tabela~\ref{tab:janela_validacao}). Na LSTM-D, a janela de 48 horas teve o menor erro médio, com diferenças de até 0,034~\(\mu\)g/m\(^3\), da ordem da variação entre sementes (0,026). No XGBoost, o erro diminuiu um pouco com janelas maiores, de 2,80 com 48 horas para 2,77 com 96 horas, uma diferença de cerca de 1\%. A verificação não indica vantagem clara de outra janela, e a de 48 horas foi mantida.
 
 \section{Variáveis}
 \label{sec:variaveis}
@@ -339,21 +355,27 @@ O conjunto de variáveis é enxuto, porque a estação só mede PM2,5, PM10 e pa
         \textbf{Grupo} & \textbf{Variáveis} & \textbf{Uso} \\
         \midrule
         Valor a prever & PM2,5 & Entrada histórica e valor a prever \\
+        \addlinespace
         Variável exógena & PM10 & Entrada histórica \\
+        \addlinespace
         Ausência & Indicadores de ausência do PM2,5 e do PM10 & Informar quais valores foram imputados \\
+        \addlinespace
         Calendário & Hora do dia, dia da semana e mês & Posição nos ciclos (valores inteiros), só na janela \\
-        Termos periódicos & Seno e cosseno dos ciclos de 6, 12 e 24 horas, da semana e do ano & Posição nos ciclos (valores contínuos); variável futura conhecida \\
+        \addlinespace
+        Termos periódicos & Seno e cosseno de oito ciclos: 3, 6, 12 e 24 horas, meia semana e semana, meio ano e ano (16 termos) & Posição nos ciclos (valores contínuos); variável futura conhecida \\
+        \addlinespace
         PM10 do dia anterior & PM10 na mesma hora do dia anterior: \(\text{PM10}(t+k-24)\) & Variável futura conhecida \\
+        \addlinespace
         Variação do PM10 & Variação do PM10 nas 3 horas anteriores ao mesmo horário do dia anterior: \(\text{PM10}(t+k-24)-\text{PM10}(t+k-27)\) & Variável futura conhecida \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Os termos periódicos seguem a Equação~\ref{eq:termos_periodicos}: cada par de seno e cosseno indica a posição de uma hora em um ciclo, como um ponto em um círculo. São 16 termos distintos\footnote{Para cada período \(P\), usam-se o ciclo de \(P\) horas e o de \(P/2\) horas (20 colunas); quatro repetem outras, porque a metade do ciclo de 24 h é o de 12 h, e a metade do de 12 h é o de 6 h.}, que descrevem a posição de cada hora nos ciclos de 6, 12 e 24 horas, da semana (168 horas) e do ano (8.760 horas). Os ciclos de 6 e 12 horas são subdivisões do dia, que permitem que o perfil diário tenha uma forma diferente de uma senoide, como o da Seção~\ref{sec:padroes_temporais}, cujo mínimo (13 h) e cujo máximo (18 h) estão a apenas cinco horas de distância.
+Os termos periódicos seguem a Equação~\ref{eq:termos_periodicos}: cada par de seno e cosseno indica a posição de uma hora em um ciclo, como um ponto em um círculo. São usados oito ciclos: os de 3, 6, 12 e 24 horas, o da semana (168 horas) e o de meia semana (84 horas), e o do ano (8.760 horas) e o de meio ano (4.380 horas). Como cada ciclo tem um seno e um cosseno, são 16 termos periódicos. Os ciclos mais curtos que o dia, a semana e o ano são as suas subdivisões; os de 3, 6 e 12 horas, por exemplo, permitem que o perfil diário tenha uma forma diferente de uma senoide, como o da Seção~\ref{sec:padroes_temporais}, cujo mínimo (13 h) e cujo máximo (18 h) estão a apenas cinco horas de distância.
 
-Parte das variáveis é conhecida, no instante de emissão \(t\), também para as horas previstas: são as \emph{variáveis futuras conhecidas} da Seção~\ref{sec:janelas_variaveis_exogenas}. Por exemplo, se a previsão é emitida às 14 h de uma quarta-feira, já se sabe que \(t+5\) serão as 19 h dessa quarta-feira; os termos periódicos que descrevem essa hora são, portanto, conhecidos em \(t\). Pelo mesmo motivo, o PM10 de \(t+5-24\), as 19 h da terça-feira, já foi medido. Neste trabalho, as variáveis futuras conhecidas de cada hora prevista \(t+k\) são os termos periódicos e as duas variáveis do PM10 da Tabela~\ref{tab:variaveis_contrato}; elas formam o vetor \(\mathbf{z}_{t+k}\) da Equação~\ref{eq:janela_supervisionada}. A hora do dia, o dia da semana e o mês entram só na janela; a posição das horas previstas nos ciclos entra pelos termos periódicos.
+Parte das variáveis é conhecida, no instante de emissão \(t\), também para as horas previstas: são as \emph{variáveis futuras conhecidas} da Seção~\ref{sec:janelas_variaveis_exogenas}. Por exemplo, se a previsão é emitida às 14 h de uma quarta-feira, já se sabe que \(t+5\) serão as 19 h dessa quarta-feira; os termos periódicos que descrevem essa hora são, portanto, conhecidos em \(t\). O PM10 de \(t+5-24\), isto é, das 19 h da terça-feira, também é conhecido em \(t\), mas por outra razão: já foi medido. Neste trabalho, as variáveis futuras conhecidas de cada hora prevista \(t+k\) são os termos periódicos e as duas variáveis do PM10 da Tabela~\ref{tab:variaveis_contrato}; elas formam o vetor \(\mathbf{z}_{t+k}\) da Equação~\ref{eq:janela_supervisionada}. A hora do dia, o dia da semana e o mês entram só na janela; a posição das horas previstas nos ciclos entra pelos termos periódicos.
 
-As duas variáveis do PM10 usam a defasagem de 24 horas porque ela é a menor com a qual o valor já foi medido em \(t\) para todas as 24 horas previstas: para \(k=24\), \(t+k-24=t\). A primeira é o valor do PM10 nesse horário. A segunda é a variação do PM10 nas 3 horas anteriores a esse horário: indica se o PM10 subia ou descia naquele horário do dia anterior, informação que o valor isolado não dá. A defasagem de 3 horas foi escolhida sem testar outros valores. O efeito das duas variáveis foi medido retirando-as dos modelos.
+As duas variáveis do PM10 usam a defasagem de 24 horas porque ela é a menor com a qual o valor já foi medido em \(t\) para todas as 24 horas previstas: para \(k=24\), \(t+k-24=t\). A primeira é o valor do PM10 nesse horário. A segunda é a variação do PM10 nas 3 horas anteriores a esse horário: indica se o PM10 subia ou descia naquele horário do dia anterior, informação que o valor isolado não dá. O intervalo de 3 horas é uma escolha deste trabalho; outros valores não foram testados. O efeito das duas variáveis foi medido retirando-as dos modelos (Seção~\ref{sec:fatores}).
 
 Todas as entradas são conhecidas no instante de emissão \(t\): as variáveis da Tabela~\ref{tab:variaveis_contrato} nas 48 horas anteriores, que formam a janela de entrada \(\mathbf{x}_{t-47:t}\), e as variáveis futuras conhecidas de cada hora prevista. As variáveis e a janela de 48 horas são as mesmas para todos os modelos; o que difere é a forma de recebê-las. As redes neurais recebem a janela como sequência, e as variáveis futuras conhecidas separadamente. O XGBoost e a regressão Ridge recebem tudo em uma única linha, com os valores das 48 horas da janela, seguidos dos valores das variáveis futuras conhecidas para as 24 horas previstas.
 
@@ -373,9 +395,9 @@ Foram comparados modelos de quatro famílias: redes LSTM, modelos Seq2Seq, XGBoo
         \midrule
         LSTM & LSTM direta (LSTM-D) & Direta: as 24 horas de uma vez, a partir de um resumo da janela & sim \\
         LSTM & LSTM recursiva (LSTM-R) & Recursiva: prevê uma hora e reinsere a previsão & sim \\
-        Seq2Seq & Seq2Seq básico & Um passo por hora, que recebe a previsão anterior (recursiva) & sim \\
-        Seq2Seq & Seq2Seq com atenção & Um passo por hora, sem reinserir previsões & sim \\
-        Seq2Seq & Seq2Seq com atenção por faixas & Um passo por hora, cada um a partir do mesmo estado & sim \\
+        Seq2Seq & Seq2Seq básico & Codificador-decodificador: um passo por hora, que recebe a previsão anterior & sim \\
+        Seq2Seq & Seq2Seq com atenção & Codificador-decodificador: um passo por hora, que recebe sempre o último valor medido & sim \\
+        Seq2Seq & Seq2Seq com atenção por faixas & Codificador-decodificador: um passo por hora, cada um partindo do estado final do codificador & sim \\
         XGBoost & XGBoost & Direta: um modelo de árvores para cada hora & sim \\
         Regressão linear & Regressão Ridge & Direta: uma regressão para cada hora & sim \\
         Referência & Cinco previsões ingênuas & Repetição ou média de valores passados & não \\
@@ -387,7 +409,7 @@ Cada modelo é descrito a seguir na mesma ordem: o que entra, o que acontece den
 
 \subsection{LSTM Direta (LSTM-D)}
 
-A LSTM direta, chamada aqui de LSTM-D, recebe a janela de 48 horas e as variáveis futuras conhecidas das 24 horas previstas (Figura~\ref{fig:modelo_lstm_d}). Dentro dela, uma LSTM lê a janela hora a hora e produz um estado para cada hora. Esses 48 estados são resumidos em um único vetor, de uma de três formas: o último estado, a média dos estados ou uma atenção sobre eles (Seção~\ref{sec:encoder_decoder_attention}), em que cada estado recebe um peso aprendido. A forma é um hiperparâmetro, escolhido na busca de hiperparâmetros; para a LSTM-D, a escolhida foi a atenção. Por fim, uma camada de saída combina esse resumo com as variáveis futuras conhecidas de cada hora \(t+k\) e produz a previsão daquela hora. A saída são as 24 previsões, obtidas de uma vez.
+A LSTM-D recebe a janela de 48 horas e as variáveis futuras conhecidas das 24 horas previstas (Figura~\ref{fig:modelo_lstm_d}). Dentro dela, uma LSTM lê a janela hora a hora e produz um estado para cada hora. Esses 48 estados são resumidos em um único vetor, de uma de três formas: o último estado, a média dos estados ou uma atenção sobre eles (Seção~\ref{sec:encoder_decoder_attention}), em que cada estado recebe um peso aprendido. A forma é um hiperparâmetro, escolhido na busca de hiperparâmetros; para a LSTM-D, a escolhida foi a atenção. Por fim, uma camada de saída combina esse resumo com as variáveis futuras conhecidas de cada hora \(t+k\) e produz a previsão daquela hora. A saída são as 24 previsões, obtidas de uma vez.
 
 \begin{figure}[!htb]
     \centering
@@ -421,7 +443,7 @@ A LSTM direta, chamada aqui de LSTM-D, recebe a janela de 48 horas e as variáve
 
 \subsection{LSTM Recursiva (LSTM-R)}
 
-A LSTM recursiva, chamada aqui de LSTM-R, segue a estratégia recursiva: aprende a prever só a hora seguinte e aplica esse passo 24 vezes, recebendo em cada um a previsão do passo anterior (Figura~\ref{fig:modelo_lstm_r}). Ela recebe a janela de 48 horas, lê a janela hora a hora e prevê \(\hat{y}_{t+1}\). Para prever \(t+2\), a mesma LSTM dá mais um passo, partindo do estado em que terminou: a entrada desse passo repete a última hora da janela, com a previsão \(\hat{y}_{t+1}\) no lugar do PM2,5 e as variáveis futuras conhecidas de \(t+2\). O processo se repete até \(t+24\). A saída são as 24 previsões, obtidas uma de cada vez.
+A LSTM recursiva, chamada aqui de LSTM-R, segue a estratégia recursiva: produz uma hora por vez e aplica esse passo 24 vezes, recebendo em cada um a previsão do passo anterior (Figura~\ref{fig:modelo_lstm_r}). Ela recebe a janela de 48 horas, lê a janela hora a hora e prevê \(\hat{y}_{t+1}\). Para prever \(t+2\), a mesma LSTM dá mais um passo, partindo do estado em que terminou. A entrada desse passo tem o mesmo formato de uma hora da janela. No lugar do PM2,5 entra a previsão \(\hat{y}_{t+1}\), e as variáveis futuras conhecidas são as de \(t+2\). O PM10 e os indicadores de ausência das horas futuras não são conhecidos em \(t\); por isso, repetem o valor da última hora da janela, assim como os valores inteiros de hora, dia da semana e mês. A posição correta de \(t+2\) nos ciclos é dada pelos termos periódicos. O processo se repete até \(t+24\). A saída são as 24 previsões, obtidas uma de cada vez.
 
 A LSTM-R é treinada em \textit{free running} (Seção~\ref{sec:teacher_forcing}): já no treinamento, ela recebe as próprias previsões ao avançar pelas 24 horas, e a perda é calculada sobre as 24 horas previstas, como no uso real.
 
@@ -461,7 +483,7 @@ A LSTM-R é treinada em \textit{free running} (Seção~\ref{sec:teacher_forcing}
 
 \subsection{Seq2Seq Básico}
 
-O Seq2Seq básico é um codificador-decodificador (Seção~\ref{sec:encoder_decoder_attention}) sem atenção (Figura~\ref{fig:modelo_seq2seq_basico}). Ele recebe a janela de 48 horas no codificador e as variáveis futuras conhecidas no decodificador. Dentro dele, o codificador, uma LSTM, lê a janela e entrega o seu estado final ao decodificador, outra LSTM, que dá um passo para cada hora prevista. O passo \(k\) recebe o PM2,5 da hora anterior, \(\tilde{y}_{t+k-1}\), e as variáveis futuras conhecidas de \(t+k\), e produz \(\hat{y}_{t+k}\); o primeiro passo recebe o último valor medido, \(y_t\). A saída são as 24 previsões, uma por passo.
+O Seq2Seq básico é um codificador-decodificador (Seção~\ref{sec:encoder_decoder_attention}) sem atenção (Figura~\ref{fig:modelo_seq2seq_basico}). Ele recebe a janela de 48 horas no codificador e as variáveis futuras conhecidas no decodificador. Dentro dele, o codificador, uma LSTM, lê a janela e entrega o seu estado final ao decodificador, outra LSTM, que dá um passo para cada hora prevista. O passo \(k\) recebe o PM2,5 da hora anterior, \(\tilde{y}_{t+k-1}\), e as variáveis futuras conhecidas de \(t+k\), e produz \(\hat{y}_{t+k}\); o primeiro passo recebe o último valor medido, \(y_t\). A saída são as 24 previsões, uma por passo. Compare com a Figura~\ref{fig:modelo_lstm_r}: na LSTM-R, a mesma LSTM lê a janela e produz as previsões; aqui há duas, uma para ler a janela (o codificador) e outra para prever (o decodificador). A outra diferença está no treinamento.
 
 O Seq2Seq básico é treinado com \textit{teacher forcing}, a forma original desses modelos \cite{sutskever2014sequence}: no treinamento, \(\tilde{y}_{t+k-1}\) é o valor real da hora anterior; na previsão, é a previsão do próprio modelo (Seção~\ref{sec:teacher_forcing}).
 
@@ -505,10 +527,10 @@ O Seq2Seq básico é treinado com \textit{teacher forcing}, a forma original des
 O Seq2Seq com atenção também é um codificador-decodificador, mas o decodificador consulta, a cada passo, todas as horas da janela por meio da atenção aditiva de \citeonline{bahdanau2014neural} (Equação~\ref{eq:atencao_aditiva}). A Figura~\ref{fig:modelo_seq2seq_atencao} mostra o codificador com a atenção e um passo do decodificador. O modelo recebe a janela de 48 horas no codificador e, no decodificador, as variáveis futuras conhecidas de cada hora prevista. Dentro dele há quatro partes:
 
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-    \item \textbf{Seleção de variáveis.} Antes de entrar no codificador, cada variável de cada hora da janela é multiplicada por um peso entre 0 e 1, calculado a partir do estado do codificador, na linha da atenção sobre as entradas do modelo DA-RNN (\textit{Dual-stage Attention-based Recurrent Neural Network}) \cite{qin2017darnn}. Assim, o modelo pode dar mais peso, em cada hora, às variáveis mais úteis.
+    \item \textbf{Seleção de variáveis.} Antes de entrar no codificador, cada variável de cada hora da janela é multiplicada por um peso entre 0 e 1. O peso é calculado a partir do valor da própria variável nessa hora e do estado do codificador ao fim da hora anterior, na linha da atenção sobre as entradas do modelo DA-RNN (\textit{Dual-stage Attention-based Recurrent Neural Network}) \cite{qin2017darnn}. Assim, o modelo pode dar mais peso, em cada hora, às variáveis mais úteis.
     \item \textbf{Codificador.} Uma LSTM lê a janela e guarda os 48 estados, um por hora.
-    \item \textbf{Decodificador.} Outra LSTM dá um passo para cada hora prevista. O passo \(k\) recebe sempre o último valor medido, \(y_t\), as variáveis futuras conhecidas de \(t+k\) e uma representação aprendida do número \(k\) da hora prevista (um vetor de 8 a 32 valores aprendido para cada \(k\), como uma tabela com 24 vetores); o decodificador não reutiliza previsões, como na terceira linha da Figura~\ref{fig:teacher_forcing}. O estado do decodificador consulta a atenção, que devolve o contexto \(\mathbf{c}_k\), uma média dos 48 estados do codificador ponderada pelos pesos de atenção. O estado e o contexto são combinados em um vetor que produz a previsão \(\hat{y}_{t+k}\). O estado do decodificador passa de um passo ao seguinte; no primeiro passo, ele vem do codificador.
-    \item \textbf{Input feeding e ligação direta.} O vetor que combina estado e contexto no passo \(k\) também entra como entrada do passo \(k+1\). Esse recurso, chamado de \textit{input feeding} \cite{luong2015effective}, informa ao decodificador o que a atenção usou no passo anterior. Além disso, uma ligação linear leva o último valor medido e as variáveis futuras conhecidas de cada passo diretamente à saída, somando-se à previsão \cite{cheng2016wide}.
+    \item \textbf{Decodificador.} Outra LSTM dá um passo para cada hora prevista. O passo \(k\) recebe três entradas: o último valor medido, \(y_t\), o mesmo em todos os passos, pois o decodificador não reutiliza previsões (terceira linha da Figura~\ref{fig:teacher_forcing}); as variáveis futuras conhecidas de \(t+k\); e um vetor que identifica a hora prevista \(k\). Esse vetor é aprendido no treinamento, um para cada uma das 24 horas, e o seu tamanho (8, 16, 24 ou 32 valores) é um hiperparâmetro (Tabela~\ref{tab:hpo_espaco_busca}). Em seguida, o estado do decodificador consulta a atenção, que devolve o contexto \(\mathbf{c}_k\), uma média dos 48 estados do codificador ponderada pelos pesos de atenção. O estado e o contexto são combinados em um vetor que produz a previsão \(\hat{y}_{t+k}\). O estado do decodificador passa de um passo ao seguinte; no primeiro passo, ele vem do codificador.
+    \item \textbf{\textit{Input feeding} e ligação direta.} O vetor que combina estado e contexto no passo \(k\) também entra como entrada do passo \(k+1\). Esse recurso, chamado de \textit{input feeding} \cite{luong2015effective}, informa ao decodificador o que a atenção usou no passo anterior. Além disso, uma ligação linear leva o último valor medido e as variáveis futuras conhecidas de cada passo diretamente à saída, somando-se à previsão \cite{cheng2016wide}.
 \end{itemize}
 
 \noindent A saída são as 24 previsões, uma por passo.
@@ -549,21 +571,13 @@ O Seq2Seq com atenção também é um codificador-decodificador, mas o decodific
         \draw[m4estado] (9.6,1.3) node[anchor=east,font=\scriptsize,text=black,align=right] {estado do\\passo \(k-1\)} -- ([yshift=-0.2cm]d.west);
         \draw[m4volta] (9.6,2.0) node[anchor=east,font=\scriptsize,text=black,align=right] {vetor combinado\\do passo \(k-1\)} -- ([yshift=0.2cm]d.west);
     \end{tikzpicture}
-    \caption[Seq2Seq com atenção]{Seq2Seq com atenção. (a) O codificador lê a janela depois da seleção de variáveis, e a atenção usa os 48 estados para formar o contexto \(\mathbf{c}_k\) de cada passo. (b) Um passo do decodificador, que recebe o último valor medido, as variáveis futuras conhecidas, o número \(k\) da hora prevista, o estado do passo anterior (no primeiro passo, o estado final do codificador) e o vetor combinado do passo anterior (\textit{input feeding}, seta tracejada). Elaboração própria.}
+    \caption[Seq2Seq com atenção]{Seq2Seq com atenção. (a) O codificador lê a janela depois da seleção de variáveis, e a atenção usa os 48 estados para formar o contexto \(\mathbf{c}_k\) de cada passo. (b) Um passo do decodificador, que recebe o último valor medido, as variáveis futuras conhecidas, o número \(k\) da hora prevista, o estado do passo anterior (no primeiro passo, o estado final do codificador) e o vetor combinado do passo anterior (\textit{input feeding}, seta tracejada). A ligação linear direta à saída não está desenhada. Elaboração própria.}
     \label{fig:modelo_seq2seq_atencao}
 \end{figure}
 
 \subsection{Seq2Seq com Atenção por Faixas}
 
-O Seq2Seq com atenção por faixas recebe as mesmas entradas do modelo anterior e tem a mesma seleção de variáveis, o mesmo codificador e a mesma ligação linear direta. O que o define é a forma de atender à janela e de percorrer o horizonte (Figura~\ref{fig:modelo_seq2seq_faixas}):
-
-\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-    \item \textbf{Atenção sobre seis faixas.} Em vez de atribuir um peso a cada uma das 48 horas da janela, a atenção atribui um peso a cada uma de seis faixas, e cada faixa é representada pela média dos estados do codificador nas suas horas. As faixas foram escolhidas a partir das autocorrelações da Tabela~\ref{tab:padroes_temporais_sapo}: a última hora e as últimas 6 horas, porque a autocorrelação em 1 hora é 0,813; as últimas 24 horas, um ciclo diário completo; as horas em torno do mesmo horário do dia anterior (até duas horas antes e duas depois), porque a autocorrelação em 24 horas ainda é 0,681; as horas em torno do mesmo horário de dois dias antes, porque a autocorrelação em 48 horas é 0,598; e as 24 horas mais antigas da janela, para que nenhuma parte dela fique de fora. As faixas podem se sobrepor. Como as duas faixas do mesmo horário acompanham a hora prevista, elas mudam a cada passo: para \(t+5\), por exemplo, vão de \(t-21\) a \(t-17\) (em torno de \(t+5-24\)) e de \(t-45\) a \(t-41\) (em torno de \(t+5-48\)). Essa escolha segue a observação de \citeonline{cinar2017position} de que a atenção original não leva em conta a sazonalidade da série.
-    \item \textbf{Consulta da atenção.} Para calcular os pesos das faixas, a atenção recebe o estado do decodificador, o número \(k\) da hora prevista e as variáveis futuras conhecidas de \(t+k\).
-    \item \textbf{Cada hora parte do mesmo estado inicial.} Cada passo do decodificador começa do estado final do codificador, e não do estado deixado pelo passo anterior, e o modelo não usa \textit{input feeding}. Assim, o cálculo de cada hora não depende do que o decodificador calculou para as horas anteriores.
-\end{itemize}
-
-\noindent A saída são as 24 previsões, uma por passo. As faixas, a consulta com o número da hora, o estado inicial comum e a ausência de \textit{input feeding} são escolhas deste trabalho, e por isso o efeito de cada uma foi medido separadamente.
+O Seq2Seq com atenção por faixas recebe as mesmas entradas do modelo anterior e tem a mesma seleção de variáveis, o mesmo codificador e a mesma ligação linear direta. O que o define é a forma de aplicar a atenção à janela e de percorrer o horizonte (Figura~\ref{fig:modelo_seq2seq_faixas}):
 
 \begin{figure}[!htb]
     \centering
@@ -578,7 +592,7 @@ O Seq2Seq com atenção por faixas recebe as mesmas entradas do modelo anterior 
         \draw[decorate,decoration={brace,amplitude=3pt}] (26,3.75) -- (31,3.75) node[midway,above=2pt,font=\scriptsize] {4: ontem, \(t-21\) a \(t-17\)};
         \draw[decorate,decoration={brace,amplitude=3pt}] (42,4.5) -- (48,4.5) node[midway,above=2pt,font=\scriptsize] {2: últimas 6 h};
         \draw[decorate,decoration={brace,amplitude=3pt}] (47,3.75) -- (48,3.75);
-        \node[font=\scriptsize,anchor=south] at (47.5,3.95) {1};
+        \node[font=\scriptsize,anchor=south east] at (48.2,3.95) {1: última hora};
         % faixas abaixo
         \draw[decorate,decoration={brace,amplitude=3pt,mirror}] (0,3.1) -- (23.95,3.1) node[midway,below=2pt,font=\scriptsize] {6: 24 h mais antigas};
         \draw[decorate,decoration={brace,amplitude=3pt,mirror}] (24.05,3.1) -- (48,3.1) node[midway,below=2pt,font=\scriptsize] {3: 24 h mais recentes};
@@ -606,6 +620,23 @@ O Seq2Seq com atenção por faixas recebe as mesmas entradas do modelo anterior 
     \caption[Seq2Seq com atenção por faixas]{Seq2Seq com atenção por faixas. (a) A atenção atribui um peso a cada uma de seis faixas da janela, cada uma representada pela média dos estados do codificador nas suas horas; a faixa 1 é a última hora, e as faixas 4 e 5 acompanham a hora prevista e estão mostradas para \(t+5\). (b) Cada passo do decodificador parte do mesmo estado inicial, o estado final do codificador (setas cinza), e recebe o último valor medido, as variáveis futuras conhecidas e o número da hora prevista; o contexto da atenção, calculado em cada passo, foi omitido. Elaboração própria.}
     \label{fig:modelo_seq2seq_faixas}
 \end{figure}
+
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+    \item \textbf{Atenção sobre seis faixas.} Em vez de atribuir um peso a cada uma das 48 horas da janela, a atenção atribui um peso a cada uma de seis faixas, e cada faixa é representada pela média dos estados do codificador nas suas horas. As faixas foram escolhidas a partir das autocorrelações da Tabela~\ref{tab:padroes_temporais_sapo}:
+    \begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+        \item a última hora;
+        \item as últimas 6 horas (estas duas, porque a autocorrelação em 1 hora é 0,813);
+        \item as últimas 24 horas, um ciclo diário completo;
+        \item as horas em torno do mesmo horário do dia anterior (até duas horas antes e duas depois), porque a autocorrelação em 24 horas ainda é 0,681;
+        \item as horas em torno do mesmo horário de dois dias antes, porque a autocorrelação em 48 horas é 0,598;
+        \item as 24 horas mais antigas da janela, para que nenhuma parte dela fique de fora.
+    \end{enumerate}
+    As faixas podem se sobrepor. Como as faixas 4 e 5 acompanham a hora prevista, elas mudam a cada passo: para \(t+5\), por exemplo, vão de \(t-21\) a \(t-17\) (em torno de \(t+5-24\)) e de \(t-45\) a \(t-41\) (em torno de \(t+5-48\)). Essa escolha segue a observação de \citeonline{cinar2017position} de que a atenção original não leva em conta a sazonalidade da série.
+    \item \textbf{Consulta da atenção.} Para calcular os pesos das faixas, a atenção recebe o estado do decodificador, o número \(k\) da hora prevista e as variáveis futuras conhecidas de \(t+k\).
+    \item \textbf{Cada hora parte do mesmo estado inicial.} Cada passo do decodificador começa do estado final do codificador, e não do estado deixado pelo passo anterior, e o modelo não usa \textit{input feeding}. Assim, o cálculo de cada hora não depende do que o decodificador calculou para as horas anteriores.
+\end{itemize}
+
+\noindent A saída são as 24 previsões, uma por passo. As faixas, a consulta com o número da hora, o estado inicial comum e a ausência de \textit{input feeding} são escolhas deste trabalho, e por isso o efeito de cada uma foi medido separadamente.
 
 \subsection{XGBoost e Regressão Ridge}
 
@@ -635,44 +666,29 @@ O XGBoost (Seção~\ref{sec:xgboost}) e a regressão Ridge seguem a estratégia 
     \label{fig:modelo_direto}
 \end{figure}
 
-No XGBoost, o objetivo de treinamento é o erro absoluto, coerente com o MAE \cite{gneiting2011making}. A regressão Ridge \cite{hoerl1970ridge} é a regressão linear da Seção~\ref{sec:regressao_linear}, com penalização dos coeficientes, e mostra quanto do desempenho pode ser obtido com uma relação apenas linear entre as entradas e a previsão. Ela recebe os mesmos atributos do XGBoost, normalizados com a média e o desvio-padrão do bloco de treino. Seu único hiperparâmetro, o coeficiente de penalização, é escolhido pelo MAE no bloco de validação, entre seis valores de 0,1 a \(10^4\), sem a validação cruzada temporal usada nos demais modelos, porque há um único hiperparâmetro. O valor escolhido foi \(10^4\).
+No XGBoost, o objetivo de treinamento é o erro absoluto, coerente com o MAE \cite{gneiting2011making}. A regressão Ridge \cite{hoerl1970ridge} é a regressão linear da Seção~\ref{sec:regressao_linear}, com penalização dos coeficientes, e mostra quanto do desempenho pode ser obtido com uma relação apenas linear entre as entradas e a previsão. Ela recebe os mesmos atributos do XGBoost, normalizados com a média e o desvio-padrão do bloco de treino. Seu único hiperparâmetro, o coeficiente de penalização, é escolhido entre seis valores, de 0,1 a \(10^4\), pelo MAE no bloco de validação. Por haver um só hiperparâmetro, não se usa a validação cruzada temporal dos demais modelos. O valor escolhido foi \(10^4\).
 
 \subsection{Previsões Ingênuas}
 \label{sec:referencias_comparacao}
 
-As previsões ingênuas (Seção~\ref{sec:metricas_avaliacao}) servem de referência: sem elas, um erro isolado não indica se o modelo acrescenta algo \cite{hyndman2021forecasting,zeng2023transformers}. Foram usadas cinco previsões ingênuas clássicas \cite{hyndman2021forecasting}, que não têm parâmetros a treinar. Seja \(y(t)\) o valor mais recente da série no instante de emissão \(t\) e \(\hat{y}(t+k)\) a previsão para o horizonte \(k=1,\ldots,24\):
+As previsões ingênuas (Seção~\ref{sec:metricas_avaliacao}) servem de referência: sem elas, um erro isolado não indica se o modelo acrescenta algo \cite{hyndman2021forecasting,zeng2023transformers}. Foram usadas cinco previsões ingênuas clássicas \cite{hyndman2021forecasting}, que não têm parâmetros a treinar. Seja \(y_t\) o valor mais recente da série no instante de emissão \(t\) e \(\hat{y}_{t+k}\) a previsão para o horizonte \(k=1,\ldots,24\):
 
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-    \item \textbf{Persistência:} \(\hat{y}(t+k)=y(t)\), isto é, repete o último valor;
-    \item \textbf{Sazonal de 24 horas:} \(\hat{y}(t+k)=y(t+k-24)\), o valor da mesma hora no dia anterior;
-    \item \textbf{Sazonal de 48 horas:} \(\hat{y}(t+k)=y(t+k-48)\), o valor da mesma hora dois dias antes;
-    \item \textbf{Média móvel de 6 horas:} \(\hat{y}(t+k)=\frac{1}{6}\sum_{j=0}^{5} y(t-j)\);
-    \item \textbf{Média móvel de 24 horas:} \(\hat{y}(t+k)=\frac{1}{24}\sum_{j=0}^{23} y(t-j)\).
+    \item \textbf{Persistência:} \(\hat{y}_{t+k}=y_t\), isto é, repete o último valor;
+    \item \textbf{Sazonal de 24 horas:} \(\hat{y}_{t+k}=y_{t+k-24}\), o valor da mesma hora no dia anterior;
+    \item \textbf{Sazonal de 48 horas:} \(\hat{y}_{t+k}=y_{t+k-48}\), o valor da mesma hora dois dias antes;
+    \item \textbf{Média móvel de 6 horas:} \(\hat{y}_{t+k}=\frac{1}{6}\sum_{j=0}^{5} y_{t-j}\);
+    \item \textbf{Média móvel de 24 horas:} \(\hat{y}_{t+k}=\frac{1}{24}\sum_{j=0}^{23} y_{t-j}\).
 \end{itemize}
 
-As previsões sazonais e a média de 24 horas acompanham o ciclo diário da Seção~\ref{sec:padroes_temporais}. A média móvel de 6 horas foi escolhida como meio-termo entre a persistência, que usa só a última hora, e a média de 24 horas: suaviza as oscilações de uma hora para outra sem perder o nível das últimas horas. A duração de 6 horas é uma escolha deste trabalho. Os valores \(y(\cdot)\) vêm da série com os valores imputados, como as entradas dos modelos.
+As previsões sazonais e a média de 24 horas acompanham o ciclo diário da Seção~\ref{sec:padroes_temporais}. A média móvel de 6 horas foi escolhida como meio-termo entre a persistência, que usa só a última hora, e a média de 24 horas: suaviza as oscilações de uma hora para outra sem perder o nível das últimas horas. Os valores de \(y\) vêm da série com os valores imputados, como as entradas dos modelos.
 
 \section{Caso Base e Variações}
 \label{sec:fatores}
 
 Cada modelo treinado tem um \emph{caso base}: a configuração comparada entre os modelos no Capítulo~\ref{chap:resultados}. Nas cinco redes, o caso base usa a perda de Huber (Equação~\ref{eq:huber}) e os hiperparâmetros escolhidos pela busca de hiperparâmetros de cada rede; no XGBoost, usa o erro absoluto como objetivo; a regressão Ridge tem uma única configuração. A comparação entre os casos base dos modelos e as previsões ingênuas é chamada aqui de \emph{comparação principal}.
 
-A Tabela~\ref{tab:variacoes} lista as variações. Cada uma muda um elemento do modelo e é comparada com o mesmo modelo sem essa mudança, com os mesmos hiperparâmetros, salvo onde a tabela indica outra coisa. Assim, a diferença de erro pode ser atribuída à mudança. O modelo de comparação é o caso base, exceto na perda auxiliar, que foi testada somada à perda ponderada e é comparada com a perda ponderada sem ela.
-
-A perda absoluta ponderada é definida pela Equação~\ref{eq:perda_ponderada}.
-
-\begin{equation}
-    \mathcal{J}_{w}
-    =
-    \frac{1}{|\mathcal{O}|}\sum_{(i,k)\in\mathcal{O}}w_{i,k}\,|y_{i,k}-\hat{y}_{i,k}|
-    \label{eq:perda_ponderada}
-\end{equation}
-
-\noindent onde \(\mathcal{O}\) é o conjunto de pares (exemplo \(i\), horizonte \(k\)) cujo valor foi medido, \(|\mathcal{O}|\) é o número desses pares, \(y_{i,k}\) é o valor observado, em \(\mu\)g/m\(^3\), \(\hat{y}_{i,k}\) é a previsão e \(w_{i,k}\) é o peso do par. O peso vale 1 quando \(y_{i,k}<15~\mu\)g/m\(^3\), 1,05 quando \(15\leq y_{i,k}<35\) e 1,10 nas horas de pico (\(y_{i,k}\geq 35\)); nas horas de pico em que a previsão fica abaixo do observado, ele é ainda multiplicado por 1,5, o que pesa mais a subestimação. Por exemplo, se o valor observado é 40~\(\mu\)g/m\(^3\) e a previsão é 30, o erro absoluto é 10; como 40 é uma hora de pico e a previsão ficou abaixo, o erro conta como \(10\times 1{,}10\times 1{,}5=16{,}5\). Se o valor observado é 20 e a previsão é 25, o erro de 5 conta como \(5\times 1{,}05=5{,}25\); e, se o observado é 10, o erro conta sem peso (o mesmo vale na escala normalizada, em que todos os erros são divididos pelo mesmo \(\sigma\)). O limite de 15~\(\mu\)g/m\(^3\) é o nível-guia da Organização Mundial da Saúde para a média de 24 horas \cite{who2021air}; de 2017 a 2020, 26\% das horas medidas ficaram a partir dele. Os pesos 1,05, 1,10 e 1,5 são escolhas deste trabalho, motivados pelo aprendizado sensível ao custo \cite{elkan2001foundations} e pela ideia de penalizar mais os erros de subestimação, como nas perdas quantílicas \cite{koenker1978regression}.
-
-A perda de Huber do caso base faz outra coisa. Ela não dá peso maior a nenhuma hora: trata da mesma forma qualquer erro de mesmo tamanho, mas de modo quadrático quando ele é pequeno e linear quando é grande, com o limite \(\delta\) (Equação~\ref{eq:huber}). Com \(\delta=1\), por exemplo, um erro de 0,4, na escala normalizada da Equação~\ref{eq:normalizacao}, conta como \(\frac{1}{2}\times 0{,}4^2=0{,}08\), de forma quadrática, e um erro de 3 conta como \(1\times(3-\frac{1}{2}\times 1)=2{,}5\), de forma linear. A perda ponderada, ao contrário, é sempre absoluta e pesa mais as horas a partir de 15~\(\mu\)g/m\(^3\).
-
-No aprendizado residual, a previsão de base é a média de três valores conhecidos em \(t\): o último medido, o da mesma hora do dia anterior e o de dois dias antes. Para \(t+5\), se esses valores são 15, 12 e 18, a previsão de base é \((15+12+18)/3=15\), e a rede aprende só a correção: se ela prevê \(+2\), a previsão final é 17. Na perda auxiliar, a rede tem uma saída extra, usada só no treinamento, que indica se o maior valor medido das 24 horas seguintes passará de 25 e de 35~\(\mu\)g/m\(^3\): se o maior valor foi 30, os alvos são 1 e 0; se foi 38, são 1 e 1.
+A Tabela~\ref{tab:variacoes} lista as variações. Cada uma muda um elemento do modelo e é comparada com o mesmo modelo sem essa mudança, com os mesmos hiperparâmetros, salvo onde a tabela indica outra coisa. Assim, a diferença de erro pode ser atribuída à mudança. As três primeiras variações são explicadas logo depois da tabela.
 
 \begin{table}[!htb]
     \centering
@@ -684,24 +700,48 @@ No aprendizado residual, a previsão de base é a média de três valores conhec
         \textbf{Variação} & \textbf{O que muda} & \textbf{Em quais modelos} & \textbf{Pergunta que responde} \\
         \midrule
         Perda absoluta ponderada & A perda de Huber é trocada por uma perda absoluta com pesos maiores nas horas com PM2,5 a partir de 15~\(\mu\)g/m\(^3\), e maiores ainda nas horas de pico (Equação~\ref{eq:perda_ponderada}) & As cinco redes & Pesar mais esses erros melhora a previsão nessas horas? \\
+        \addlinespace
         Aprendizado residual & A rede prevê uma correção sobre uma previsão de base, a média de \(y_t\), \(y_{t+k-24}\) e \(y_{t+k-48}\) & LSTM-D e Seq2Seq com atenção por faixas (neste, também com a perda ponderada e a perda auxiliar) & Partir de uma combinação de previsões ingênuas ajuda? \\
+        \addlinespace
         Perda auxiliar de pico & Somada à perda ponderada, uma saída extra prevê, só no treinamento, se o maior valor das 24 horas seguintes passará de 25 e de 35~\(\mu\)g/m\(^3\) & Seq2Seq com atenção por faixas & Aprender a reconhecer a chegada de valores altos melhora a previsão? \\
+        \addlinespace
         Escolhas da atenção por faixas & Cada uma das quatro escolhas desse modelo é desfeita, uma de cada vez & Seq2Seq com atenção por faixas & Qual das quatro escolhas faz diferença? \\
+        \addlinespace
         Variáveis do PM10 & Retiram-se as duas variáveis futuras do PM10; ou retira-se todo o PM10 & LSTM-D e XGBoost, com nova busca de hiperparâmetros & Quanto o PM10 ajuda? \\
         \bottomrule
     \end{tabular}
 \end{table}
+
+A perda absoluta ponderada é definida pela Equação~\ref{eq:perda_ponderada}.
+
+\begin{equation}
+    \mathcal{J}_{w}
+    =
+    \frac{1}{|\mathcal{O}|}\sum_{(i,k)\in\mathcal{O}}w_{i,k}\,|y_{i,k}-\hat{y}_{i,k}|
+    \label{eq:perda_ponderada}
+\end{equation}
+
+\noindent onde \(\mathcal{O}\) é o conjunto de pares (exemplo \(i\), horizonte \(k\)) cujo valor foi medido, \(|\mathcal{O}|\) é o número desses pares, \(y_{i,k}\) é o valor observado, em \(\mu\)g/m\(^3\), \(\hat{y}_{i,k}\) é a previsão e \(w_{i,k}\) é o peso do par. O peso vale 1 quando \(y_{i,k}<15~\mu\)g/m\(^3\), 1,05 quando \(15\leq y_{i,k}<35\) e 1,10 nas horas de pico (\(y_{i,k}\geq 35\)); nas horas de pico em que a previsão fica abaixo do observado, ele é ainda multiplicado por 1,5, o que pesa mais a subestimação. Por exemplo, se o valor observado é 40~\(\mu\)g/m\(^3\) e a previsão é 30, o erro absoluto é 10; como a hora é de pico (40 está acima de 35) e a previsão ficou abaixo, o erro conta como \(10\times 1{,}10\times 1{,}5=16{,}5\). Se o valor observado é 20 e a previsão é 25, o erro de 5 conta como \(5\times 1{,}05=5{,}25\); e, se o observado é 10, o erro conta sem peso. O limite de 15~\(\mu\)g/m\(^3\) é o nível-guia da Organização Mundial da Saúde para a média de 24 horas \cite{who2021air}; de 2017 a 2020, 26\% das horas medidas tiveram PM2,5 igual ou superior a ele. Os pesos 1,05, 1,10 e 1,5 são escolhas deste trabalho, motivadas pelo aprendizado sensível ao custo \cite{elkan2001foundations} e pela ideia de penalizar mais os erros de subestimação, como nas perdas quantílicas \cite{koenker1978regression}.
+
+A perda de Huber do caso base faz outra coisa. Ela não dá peso maior a nenhuma hora: trata da mesma forma qualquer erro de mesmo tamanho, mas de modo quadrático quando ele é pequeno e linear quando é grande, com o limite \(\delta\) (Equação~\ref{eq:huber}). Com \(\delta=1\), por exemplo, um erro de 0,4, na escala normalizada da Equação~\ref{eq:normalizacao}, conta como \(\frac{1}{2}\times 0{,}4^2=0{,}08\), de forma quadrática, e um erro de 3 conta como \(1\times(3-\frac{1}{2}\times 1)=2{,}5\), de forma linear. A perda ponderada, ao contrário, é sempre absoluta e pesa mais as horas a partir de 15~\(\mu\)g/m\(^3\).
+
+No aprendizado residual, a rede não prevê o PM2,5 diretamente: prevê uma correção, que é somada a uma previsão de base. A previsão de base é a média de três valores conhecidos em \(t\): o último medido, o da mesma hora do dia anterior e o de dois dias antes. Para \(t+5\), se esses valores são 15, 12 e 18, a previsão de base é \((15+12+18)/3=15\), e a rede aprende só a correção: se ela prevê \(+2\), a previsão final é 17.
+
+Na perda auxiliar de pico, a rede tem uma saída extra, usada só no treinamento, que indica se o maior valor medido das 24 horas seguintes passará de dois valores: 35~\(\mu\)g/m\(^3\), que define a hora de pico, e 25~\(\mu\)g/m\(^3\), a meta intermediária da Organização Mundial da Saúde imediatamente abaixo da de 37,5 \cite{who2021air}. Se o maior valor foi 30, os alvos são 1 e 0; se foi 38, são 1 e 1.
+
+O modelo de comparação de cada variação é o caso base, exceto na perda auxiliar de pico, que foi testada somada à perda ponderada e é comparada com a perda ponderada sem ela.
+
 
 \section{Treinamento e Busca de Hiperparâmetros}
 \label{sec:treinamento_hpo}
 
 Esta seção descreve as etapas 5 e 6 da Figura~\ref{fig:caminho_dados}: a busca de hiperparâmetros e o treino final.
 
-\paragraph{Busca de hiperparâmetros.} Para cada modelo treinado, exceto a regressão Ridge, a busca de hiperparâmetros testa 24 combinações de valores, as \emph{tentativas}, escolhidas pelo amostrador TPE do Optuna (Seção~\ref{sec:otimizacao_hpo}) \cite{akiba2019optuna}. Em cada tentativa, o modelo é treinado no treino de cada partição e avaliado na validação da mesma partição; o critério de escolha é o MAE médio das três partições, calculado apenas em valores medidos. Nas redes, cada tentativa treina por até 18 épocas, e a poda \textit{Hyperband} interrompe as tentativas pouco promissoras, mantendo, a cada etapa, cerca de um terço delas \cite{li2018hyperband}. A poda só ocorre depois de quatro épocas, porque as três primeiras são de aquecimento (\textit{warm-up}) da taxa de aprendizado (Seção~\ref{sec:otimizacao_hpo}), quando o erro ainda não é representativo. No XGBoost, a busca de hiperparâmetros usa o mesmo amostrador e o mesmo número de tentativas, sem poda \cite{chen2016xgboost}. O número de tentativas é o mesmo para todos os modelos, para que nenhum tenha uma busca maior que os outros; o valor 24 é uma escolha deste trabalho.
+\paragraph{Busca de hiperparâmetros.} Para cada modelo treinado, exceto a regressão Ridge, a busca de hiperparâmetros testa 24 combinações de valores, as \emph{tentativas}, escolhidas pelo amostrador TPE do Optuna (Seção~\ref{sec:otimizacao_hpo}) \cite{akiba2019optuna}. Em cada tentativa, o modelo é treinado no treino de cada partição e avaliado na validação da mesma partição; o critério de escolha é o MAE médio das três partições, calculado apenas em valores medidos. Nas redes, cada tentativa treina por até 18 épocas, e a poda \textit{Hyperband} interrompe as tentativas pouco promissoras, mantendo, a cada etapa, cerca de um terço delas \cite{li2018hyperband}. A poda só ocorre depois de quatro épocas, porque as três primeiras são de aquecimento (\textit{warm-up}) da taxa de aprendizado (Seção~\ref{sec:otimizacao_hpo}), quando o erro ainda não é representativo. No XGBoost, a busca de hiperparâmetros usa o mesmo amostrador e o mesmo número de tentativas, sem poda \cite{chen2016xgboost}. O número de tentativas é o mesmo para todos os modelos, para que nenhum tenha uma busca de hiperparâmetros maior que a dos outros; o valor 24 é uma escolha deste trabalho.
 
-Durante a busca de hiperparâmetros, cria-se um exemplo de treino a cada 4 horas, em vez de um por hora: as janelas de treino são emitidas em \(t\), \(t+4\), \(t+8\) e assim por diante. Isso reduz o número de exemplos a um quarto e, com ele, o tempo de cada tentativa. Janelas emitidas em horas vizinhas são quase iguais, pois compartilham 47 das 48 horas de entrada, e por isso pouco se perde. No treino final, cria-se um exemplo a cada 2 horas. Na avaliação, todas as horas são instantes de emissão, para todos os modelos.
+Durante a busca de hiperparâmetros, cria-se um exemplo de treino a cada 4 horas, em vez de um por hora: as janelas de treino são emitidas em \(t\), \(t+4\), \(t+8\) e assim por diante. Isso reduz o número de exemplos a um quarto e, com ele, o tempo de cada tentativa. Janelas emitidas em horas vizinhas são quase iguais, pois compartilham 47 das 48 horas de entrada, e por isso pouco se perde. No treino final, cria-se um exemplo a cada 2 horas, valor mantido dos estudos preliminares. Na avaliação, todas as horas são instantes de emissão, para todos os modelos.
 
-A Tabela~\ref{tab:hpo_espaco_busca} mostra os valores testados na busca de hiperparâmetros, e as Tabelas~\ref{tab:hpo_melhores} e~\ref{tab:hpo_xgboost}, os valores escolhidos. Observe que não há uma configuração comum às redes: a taxa de aprendizado escolhida vai de 0,0018 a 0,007, e a LSTM-D, a LSTM-R e o Seq2Seq básico ficaram com duas ou três camadas, enquanto os dois Seq2Seq com atenção ficaram com uma. No Seq2Seq com atenção por faixas, a busca de hiperparâmetros escolheu o maior valor testado da taxa de aprendizado (0,007) e do \textit{dropout} (0,3). A coluna ``Completas'' mostra que de 7 a 12 das 24 tentativas de cada rede da comparação principal foram até o fim; as demais foram interrompidas pela poda. No XGBoost, ela escolheu árvores rasas, de profundidade 2, e, sem o PM10, chegou aos mesmos valores da comparação principal.
+A Tabela~\ref{tab:hpo_espaco_busca} mostra os valores testados na busca de hiperparâmetros, e as Tabelas~\ref{tab:hpo_melhores} e~\ref{tab:hpo_xgboost}, os valores escolhidos. Não há uma configuração comum às redes: a taxa de aprendizado escolhida vai de 0,0018 a 0,007, e a LSTM-D, a LSTM-R e o Seq2Seq básico ficaram com duas ou três camadas, enquanto os dois Seq2Seq com atenção ficaram com uma. No Seq2Seq com atenção por faixas, a busca de hiperparâmetros escolheu o maior valor testado da taxa de aprendizado (0,007) e do \textit{dropout} (0,3). A coluna ``Completas'' mostra que de 7 a 12 das 24 tentativas de cada rede da comparação principal foram até o fim; as demais foram interrompidas pela poda. No XGBoost, a busca de hiperparâmetros escolheu árvores rasas, de profundidade 2, e, sem o PM10, a configuração escolhida foi a mesma da comparação principal.
 
 \begin{table}[!htb]
     \centering
@@ -722,7 +762,7 @@ A Tabela~\ref{tab:hpo_espaco_busca} mostra os valores testados na busca de hiper
         Seq2Seq básico & Arquitetura & 64, 96, 128, 160, 192 ou 256 neurônios no estado oculto \\
         Seq2Seq com atenção e com atenção por faixas & Arquitetura & codificador com 64 a 160 neurônios; decodificador com 64 a 192; seleção de variáveis com 64 a 128; representação do número da hora com 8, 16, 24 ou 32 dimensões \\
         XGBoost & Árvores e profundidade & 160, 240, 320 ou 480 árvores; profundidade máxima de 2 a 7; \texttt{max\_bin} 64, 128 ou 256 \\
-        XGBoost & Regularização e amostragem & taxa de aprendizado entre 0,015 e 0,12 (escala logarítmica); fração das janelas por árvore e fração dos atributos por árvore entre 0,60 e 1,0; penalizações \(\lambda\) e \(\alpha\), ganho mínimo por divisão (\(\gamma\)) e peso mínimo por folha; parada antecipada após 10, 15 ou 25 rodadas \\
+        XGBoost & Regularização e amostragem & taxa de aprendizado entre 0,015 e 0,12 (escala logarítmica); fração das janelas por árvore e fração dos atributos por árvore entre 0,60 e 1,0; penalizações \(\lambda\) e \(\alpha\), ganho mínimo por divisão (\(\gamma\)) e peso mínimo por folha; parada antecipada após 10, 15 ou 25 iterações \\
         Regressão Ridge & Coeficiente de penalização & 0,1; 1; 10; \(10^2\); \(10^3\); \(10^4\), escolhido pelo MAE no bloco de validação \\
         \bottomrule
     \end{tabular}
@@ -735,18 +775,18 @@ A Tabela~\ref{tab:hpo_espaco_busca} mostra os valores testados na busca de hiper
 
 \inputtabela{hpo_melhores}
 
-\paragraph{Treino final.} O treino final das redes usa o otimizador AdamW \cite{loshchilov2019decoupled}, com lotes de 2.048 janelas (grupos de janelas processadas juntas, Seção~\ref{sec:otimizacao_hpo}), por até 40 épocas. A taxa de aprendizado segue um escalonamento (Seção~\ref{sec:otimizacao_hpo}) \cite{goyal2017accurate,loshchilov2017sgdr}: nas três primeiras épocas (aquecimento), cresce linearmente de \(10^{-5}\eta_{\max}\) até \(\eta_{\max}\), a taxa escolhida na busca de hiperparâmetros; depois, diminui em forma de cosseno até \(0{,}01\,\eta_{\max}\) no fim das 40 épocas. Na LSTM-D, por exemplo, \(\eta_{\max}=0{,}0025\): a taxa começa em \(2{,}5\times10^{-8}\), chega a 0,0025 no fim da terceira época e termina em \(2{,}5\times10^{-5}\). Ao fim de cada época, mede-se o MAE no bloco de validação; o treinamento para quando esse MAE não melhora por 8 épocas (parada antecipada), e guardam-se os pesos da época de menor MAE. O tamanho do lote, os limites de 18 e de 40 épocas e a paciência de 8 épocas são escolhas deste trabalho, iguais para todas as redes.
+\paragraph{Treino final.} O treino final das redes usa o otimizador AdamW \cite{loshchilov2019decoupled}, com lotes de 2.048 janelas (grupos de janelas processadas juntas, Seção~\ref{sec:otimizacao_hpo}), por até 40 épocas. A taxa de aprendizado segue um escalonamento (Seção~\ref{sec:otimizacao_hpo}) \cite{goyal2017accurate,loshchilov2017sgdr}: nas três primeiras épocas (aquecimento), cresce linearmente de \(10^{-5}\eta_{\max}\) até \(\eta_{\max}\), a taxa escolhida na busca de hiperparâmetros; depois, diminui em forma de cosseno até \(0{,}01\,\eta_{\max}\) no fim das 40 épocas. Na LSTM-D, por exemplo, \(\eta_{\max}=0{,}0025\): a taxa começa em \(2{,}5\times10^{-8}\), chega a 0,0025 no fim da terceira época e termina em \(2{,}5\times10^{-5}\). Ao fim de cada época, mede-se o MAE no bloco de validação; Ao fim de cada época, mede-se o MAE no bloco de validação. A parada antecipada interrompe o treinamento quando esse MAE não melhora por 8 épocas seguidas, número chamado de paciência, e guardam-se os pesos da época de menor MAE. O tamanho do lote, os limites de 18 e de 40 épocas e a paciência de 8 épocas foram fixados neste trabalho e são iguais para todas as redes.
 
-O XGBoost não tem épocas nem escalonamento da taxa de aprendizado. A sua parada antecipada interrompe a adição de árvores quando o erro no bloco de validação deixa de cair por 10, 15 ou 25 rodadas, valor escolhido na busca de hiperparâmetros.
+O XGBoost não tem épocas nem escalonamento da taxa de aprendizado. A sua parada antecipada interrompe a adição de árvores quando o erro no bloco de validação deixa de cair por 10, 15 ou 25 iterações, valor escolhido na busca de hiperparâmetros.
 
-As redes e o XGBoost são treinados com várias \emph{sementes}, isto é, várias inicializações aleatórias: quatro na comparação principal e três nas variações e verificações.
+O resultado de um treinamento depende da inicialização aleatória dos pesos. Por isso, as redes e o XGBoost são treinados com várias \emph{sementes}, isto é, várias inicializações aleatórias, e os resultados são médias entre elas: quatro sementes na comparação principal e três nas variações e verificações.
 
 \section{Avaliação}
 \label{sec:metricas}
 
-As métricas de avaliação são o MAE, o RMSE, o \(R^2\) e o MBE (Seção~\ref{sec:metricas_avaliacao}); o MAE é o critério de escolha na busca de hiperparâmetros. Também se reporta o MAE na primeira e na última hora do horizonte (Equação~\ref{eq:mae_horizonte}).
+As métricas de avaliação são o MAE, o RMSE, o \(R^2\) e o MBE (Seção~\ref{sec:metricas_avaliacao}); o MAE é o critério de escolha na busca de hiperparâmetros. Também se apresenta o MAE na primeira e na última hora do horizonte (Equação~\ref{eq:mae_horizonte}).
 
-Para as horas de pico e para a forma da série prevista, usam-se as medidas da Tabela~\ref{tab:metricas_pico}. Como o valor de 35~\(\mu\)g/m\(^3\) é uma escolha, o MAE nas horas de pico é repetido para 25 e 50~\(\mu\)g/m\(^3\), que correspondem às metas intermediárias da Organização Mundial da Saúde vizinhas à de 37,5~\(\mu\)g/m\(^3\) \cite{who2021air}. Os resultados estão no Capítulo~\ref{chap:resultados}.
+Para as horas de pico e para a forma da série prevista, usam-se as medidas da Tabela~\ref{tab:metricas_pico}. Como o valor de 35~\(\mu\)g/m\(^3\) é uma escolha, o MAE nas horas de pico é repetido para 25 e 50~\(\mu\)g/m\(^3\), que correspondem às metas intermediárias da Organização Mundial da Saúde vizinhas à de 37,5~\(\mu\)g/m\(^3\) \cite{who2021air}.
 
 \begin{table}[!htb]
     \centering
@@ -758,10 +798,15 @@ Para as horas de pico e para a forma da série prevista, usam-se as medidas da T
         \textbf{Medida} & \textbf{O que mede} & \textbf{Como ler} & \textbf{Exemplo} \\
         \midrule
         MAE nas horas de pico & o MAE só nas horas com PM2,5 \(\geq 35\)~\(\mu\)g/m\(^3\) & menor é melhor & medido 40, previsto 30: 10 \\
+        \addlinespace
         Taxa de subestimação & a fração das horas de pico em que a previsão fica abaixo do medido & perto de 1: quase sempre abaixo & 19 de 20 horas abaixo: 0,95 \\
+        \addlinespace
         Razão entre desvios-padrão & o desvio-padrão da previsão dividido pelo da série medida & abaixo de 1: a previsão varia menos & 0,75: varia 75\% do medido \\
+        \addlinespace
         Percentil 99 da previsão & o valor abaixo do qual ficam 99\% das previsões & comparar com o da série medida & 30 contra 40: raramente prevê valores altos \\
+        \addlinespace
         Erro por episódio de pico & o MAE nas horas de cada episódio e o erro na sua hora de maior concentração & menor é melhor & medido 38, 45, 40, previsto 30, 32, 31: MAE 10; erro 13 na hora de 45 \\
+        \addlinespace
         Acerto da direção & a fração das horas em que a previsão sobe ou desce no mesmo sentido que a série medida & 0,5 equivale ao acaso & medido de 12 para 15, previsto de 13 para 14: acerto \\
         \bottomrule
     \end{tabular}
@@ -772,7 +817,7 @@ Para as horas de pico e para a forma da série prevista, usam-se as medidas da T
 \subsection{Verificações}
 \label{sec:sensibilidades}
 
-Ao contrário das variações da Seção~\ref{sec:fatores}, as verificações mantêm os modelos e testam o procedimento (Tabela~\ref{tab:verificacoes}); a troca por pesos iguais testa se os pesos de atenção aprendidos importam \cite{jain2019attention,serrano2019attention,wiegreffe2019attention}.
+Ao contrário das variações da Seção~\ref{sec:fatores}, as verificações testam se as conclusões dependem de escolhas do procedimento (Tabela~\ref{tab:verificacoes}). Duas delas precisam de explicação. Na primeira, os pesos de atenção aprendidos pelo Seq2Seq com atenção por faixas são trocados por pesos iguais, sem treinar o modelo de novo, para testar se os pesos aprendidos importam \cite{jain2019attention,serrano2019attention,wiegreffe2019attention}. Na segunda, o XGBoost e a regressão Ridge são treinados novamente recebendo também dados das outras duas estações do mesmo município, Aeroporto e Córregos: o PM2,5 e o PM10 das duas e as variáveis meteorológicas medidas na estação Aeroporto (temperatura, umidade, vento, precipitação, radiação solar e pressão), sempre nas 48 horas anteriores e com os hiperparâmetros da comparação principal; em outra variante, o treino reúne as janelas das três estações. Essa segunda verificação foi feita depois de conhecidos os resultados da comparação principal, para examinar uma explicação possível para eles.
 
 \begin{table}[!htb]
     \centering
@@ -784,10 +829,10 @@ Ao contrário das variações da Seção~\ref{sec:fatores}, as verificações ma
         \textbf{Verificação} & \textbf{Pergunta} & \textbf{Resultado} \\
         \midrule
         Janela de 24, 72 e 96 horas (Seção~\ref{sec:formulacao_tarefa}) & 48 horas é adequada? & Tab.~\ref{tab:janela_validacao} \\
-        Nova busca de hiperparâmetros para a perda ponderada (LSTM-D e Seq2Seq com atenção por faixas) & Reaproveitar prejudica? & Tab.~\ref{tab:verificacao_hpo_holdout} \\
+        Nova busca de hiperparâmetros para a perda ponderada (LSTM-D e Seq2Seq com atenção por faixas) & Usar os hiperparâmetros da perda de Huber prejudica a perda ponderada? & Tab.~\ref{tab:verificacao_hpo_holdout} \\
         MAE recalculado incluindo os valores imputados & Excluí-los muda algo? & Tab.~\ref{tab:sensibilidade_imputados_holdout} \\
         Pesos iguais para as seis faixas do Seq2Seq com atenção por faixas, sem novo treino & Os pesos importam? & Tab.~\ref{tab:atencao_seq2seq_attention_new__huber} \\
-        PM2,5 e PM10 das estações Aeroporto e Córregos e meteorologia do Aeroporto (XGBoost e Ridge) & Mais informação ajuda? & Tab.~\ref{tab:contexto_holdout} \\
+        PM2,5 e PM10 das estações Aeroporto e Córregos e meteorologia do Aeroporto (XGBoost e regressão Ridge) & Dados de outras estações e meteorologia reduzem o erro? & Tab.~\ref{tab:contexto_holdout} \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -795,4 +840,4 @@ Ao contrário das variações da Seção~\ref{sec:fatores}, as verificações ma
 \subsection{Comparação Estatística}
 \label{sec:inferencia_estatistica}
 
-Como os erros de horas vizinhas são parecidos, tratá-los como independentes superestimaria a precisão (Seção~\ref{sec:comparacao_estatistica}). Por isso, a diferença de MAE entre dois modelos é avaliada pelo bootstrap em blocos: sorteiam-se 2.000 vezes blocos de 168 horas consecutivas (uma semana), os mesmos para os dois modelos \cite{politis1992circular,kunsch1989jackknife}, como na Figura~\ref{fig:bootstrap_blocos}, e obtém-se o intervalo de confiança de 95\% da diferença; se ele contém o zero, há empate estatístico. Cada modelo é comparado com o de menor MAE, e, nas redes e no XGBoost, usa-se a média entre as sementes.
+Como os erros de horas vizinhas são parecidos, tratá-los como independentes superestimaria a precisão (Seção~\ref{sec:comparacao_estatistica}). Por isso, a diferença de MAE entre dois modelos é avaliada pelo bootstrap em blocos \cite{politis1992circular,kunsch1989jackknife}, como na Figura~\ref{fig:bootstrap_blocos}. Sorteiam-se 2.000 vezes, com reposição, blocos de 168 instantes de emissão consecutivos (uma semana), cada instante com os erros das suas 24 horas previstas, os mesmos blocos para os dois modelos, e obtém-se o intervalo de confiança de 95\% da diferença. Se ele contém o zero, há empate estatístico. Cada modelo é comparado com o de menor MAE, e, nas redes e no XGBoost, usa-se a média entre as sementes. O intervalo mede a incerteza ligada ao período de teste; a variação entre sementes não entra nele. Por isso, diferenças muito pequenas, sobretudo nas variações, que usam três sementes, devem ser lidas com cautela mesmo quando o IC exclui o zero. Os resultados estão no Capítulo~\ref{chap:resultados}.

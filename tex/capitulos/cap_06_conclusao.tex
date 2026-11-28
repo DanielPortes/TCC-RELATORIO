@@ -9,7 +9,7 @@ As etapas previstas nos objetivos foram cumpridas: a preparação da série, a i
 \section{Principais Resultados}
 
 \begin{itemize}
-    \item \textbf{Erro médio.} O XGBoost (MAE de 2,77~\(\mu\)g/m\(^3\)) e a regressão Ridge (2,79) tiveram os menores erros, em empate estatístico. Todas as redes neurais erraram mais que o XGBoost, e todos os modelos treinados têm MAE menor que o da melhor previsão ingênua.
+    \item \textbf{Erro médio.} O XGBoost (MAE de 2,77~\(\mu\)g/m\(^3\)) e a regressão Ridge (2,79) tiveram os menores erros, em empate estatístico. Todas as redes neurais erraram mais que o XGBoost, e todos os modelos treinados tiveram MAE menor que o da melhor previsão ingênua.
     \item \textbf{Horizonte.} O erro cresceu devagar ao longo das 24 horas previstas, e o XGBoost e a regressão Ridge tiveram os menores erros em todos os horizontes.
     \item \textbf{Horas de pico.} Todos os modelos subestimaram as horas de pico e achataram os episódios de pico, e nenhum mostrou vantagem clara, nessas horas, sobre repetir o último valor medido.
 \end{itemize}
@@ -21,15 +21,15 @@ Além da comparação, o trabalho deixa um procedimento reproduzível. Toda a ex
 \section{Limitações}
 
 \begin{itemize}
-    \item O estudo usa uma única estação, escolhida por ter a série mais longa e mais horas de pico entre as duas melhores da triagem (Seção~\ref{sec:escolha_estacao}) e, em testes iniciais com outras estações da rede, também por ter o menor erro de previsão; os resultados não se generalizam diretamente para outras localidades, e os erros tendem a ser menores do que seriam em outras estações da rede.
+    \item O estudo usa uma única estação, escolhida pelos critérios da Seção~\ref{sec:escolha_estacao}; os resultados não se generalizam diretamente para outras localidades, e os erros tendem a ser menores do que seriam em outras estações da rede.
     \item Os modelos são treinados com dados até outubro de 2019, mantendo as datas dos estudos preliminares, e avaliados de 2021 a 2023 sem novo ajuste; o bloco de validação e o teste preliminar, de outubro de 2019 a dezembro de 2020, não entraram no treino final.
     \item O nível médio do PM2,5 muda bastante de um ano para outro (Seção~\ref{sec:dados}); a causa dessas mudanças não foi investigada, e nenhum dos modelos tem informação para antecipá-las.
     \item O teste final cobre três anos e tem poucas horas de pico (183), de modo que as conclusões sobre as horas de pico são menos precisas do que as relativas ao erro médio.
     \item O bloco de validação tem cerca de 32\% de horas sem medição, por causa de uma lacuna de 48 dias, o que pode ter prejudicado a parada antecipada das redes.
     \item O valor de 35~\(\mu\)g/m\(^3\) que define uma hora de pico, os pesos da perda ponderada e as alterações do Seq2Seq com atenção por faixas são escolhas deste trabalho, sem referência direta na literatura.
-    \item A busca de hiperparâmetros teve orçamento limitado (24 tentativas por modelo, parte delas interrompida cedo nas redes), e a regressão Ridge ficou fora dessa busca; o coeficiente de penalização escolhido para ela foi o maior da grade testada, e valores maiores não foram avaliados.
+    \item A busca de hiperparâmetros teve orçamento limitado (24 tentativas por modelo, parte delas interrompida cedo nas redes), e a regressão Ridge ficou fora dela; o coeficiente de penalização escolhido para ela foi o maior dos seis valores testados, e valores maiores não foram avaliados.
     \item A capacidade de antecipar o início de um episódio de pico não foi medida separadamente.
-    \item A LSTM-R foi treinada em \textit{free running} e o Seq2Seq básico em \textit{teacher forcing}, cada um na forma usual da literatura; por isso, parte da diferença entre eles pode vir da forma de treinamento, e não só da arquitetura.
+    \item A LSTM-R foi treinada em \textit{free running}, e o Seq2Seq básico, em \textit{teacher forcing}, cada um na forma usual da literatura; por isso, parte da diferença entre eles pode vir da forma de treinamento, e não só da arquitetura.
     \item A verificação com as estações vizinhas e com as variáveis meteorológicas foi feita apenas com o XGBoost e a regressão Ridge, com as 48 horas anteriores dessas variáveis.
 \end{itemize}
 
@@ -37,8 +37,10 @@ Além da comparação, o trabalho deixa um procedimento reproduzível. Toda a ex
 
 Uma primeira sugestão é o aprendizado multitarefa (\textit{multitask learning}), em que um único modelo aprende várias tarefas relacionadas ao mesmo tempo, e o que ele aprende em uma ajuda nas outras \cite{caruana1997multitask}. Aqui, cada tarefa seria prever o PM2,5 de uma estação de Minas Gerais, e todas seriam aprendidas juntas, para ver se uma estação ajuda na previsão da outra, como fazem as abordagens que aprendem sobre muitas séries \cite{salinas2020deepar}. Trabalhos do Capítulo~\ref{chap:trabalhos_relacionados} já usam medições de outras estações na previsão de cada uma \cite{li2020urban,chen2024lstcn_pm25}. Este trabalho testou só duas estações do mesmo município, que reduziram o erro em no máximo 0,5\% (Seção~\ref{sec:limites}); a sugestão é usar todas as estações da rede.
 
-Outra sugestão é a transferência de aprendizado (\textit{transfer learning}), que consiste em treinar um modelo com muitos dados e usá-lo em outro problema. Um modelo seria treinado em uma base de dados completa de outro lugar, por exemplo da China, que tenha variáveis meteorológicas parecidas com as de Minas Gerais, e depois ajustado e usado aqui. A ideia é aproveitar uma base maior, com variáveis que a estação Sapo não mede.
+Outra sugestão é a transferência de aprendizado (\textit{transfer learning}), que consiste em treinar um modelo com muitos dados e usá-lo em outro problema. Um modelo seria treinado em uma base de dados completa de outro lugar, por exemplo, da China, que tenha variáveis meteorológicas parecidas com as de Minas Gerais, e depois ajustado e usado aqui. A ideia é aproveitar uma base maior, com variáveis que a estação Sapo não mede.
 
 A transferência de aprendizado também abriria espaço para modelos mais robustos, que precisam de uma quantidade maior de dados. É o caso dos Transformers para séries temporais, como o \textit{Temporal Fusion Transformer}, o Informer, o Autoformer e o PatchTST \cite{lim2021tft,zhou2021informer,wu2021autoformer,nie2023patchtst}, que não foram avaliados neste trabalho; a literatura, porém, não indica que eles superem automaticamente modelos mais simples \cite{zeng2023transformers}.
 
-Por fim, como nenhum modelo previu bem as horas de pico, uma extensão natural é prever uma faixa de valores em vez de um único número, por meio de quantis: os quantis superiores indicam o risco de uma hora de pico mesmo quando o valor mais provável é baixo \cite{wen2017mqrnn,koenker1978regression}. Também vale testar variáveis que não estavam disponíveis, como a altura da camada limite planetária e dados de queimadas.
+Também vale testar variáveis que não estavam disponíveis, como a altura da camada limite planetária e dados de queimadas.
+
+Por fim, como nenhum modelo previu bem as horas de pico, uma extensão natural é prever uma faixa de valores em vez de um único número, por meio de quantis: os quantis superiores indicam o risco de uma hora de pico mesmo quando o valor mais provável é baixo \cite{wen2017mqrnn,koenker1978regression}.

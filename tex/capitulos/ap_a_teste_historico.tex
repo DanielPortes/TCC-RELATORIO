@@ -1,8 +1,8 @@
 % ap_a_teste_historico.tex
-\chapter{Tabelas Complementares}
+\chapter{Tabelas e Figuras Complementares}
 \label{ap:teste_historico}
 
-Este apêndice reúne as tabelas que complementam o Capítulo~\ref{chap:resultados} e os resultados do teste preliminar.
+Este apêndice reúne as tabelas e as figuras que complementam o Capítulo~\ref{chap:resultados} e os resultados do teste preliminar.
 
 \section{Tabelas Complementares do Teste Final}
 
@@ -42,7 +42,7 @@ A Figura~\ref{fig:previsao_todos_treinados} mostra, para cada um dos sete modelo
     \label{fig:previsao_todos_treinados}
 \end{figure}
 
-Observe, nos painéis da esquerda, que todos os modelos treinados acompanham o nível da série ao longo dos três anos, inclusive a queda de 2022 para 2023. Nos painéis da direita, nenhum deles alcança os episódios de pico de setembro de 2021 e de 2022 (101 e 73~\(\mu\)g/m\(^3\)): a Tabela~\ref{tab:previsao_picos_por_modelo} mostra que o maior valor previsto por um modelo treinado é de 44,6 em 2021 e de 49,9 em 2022, e que o número de dias em que a previsão chega a 35~\(\mu\)g/m\(^3\) vai de 2 (XGBoost) a 11 (LSTM-R), entre os 45 dias em que a série passa desse valor.
+Observe, nos painéis da esquerda, que todos os modelos treinados acompanham o nível da série ao longo dos três anos, inclusive a queda de 2022 para 2023. Nos painéis da direita, nenhum deles alcança os episódios de pico de setembro de 2021 e de 2022 (101 e 73~\(\mu\)g/m\(^3\)): a Tabela~\ref{tab:previsao_picos_por_modelo} mostra que o maior valor previsto por um modelo treinado é de 44,6 em 2021 e de 49,9 em 2022, e que o número de dias em que a previsão chega a 35~\(\mu\)g/m\(^3\) vai de 2 (XGBoost) a 11 (LSTM-R), entre os 45 dias em que a série chega a esse valor.
 
 \inputtabela{previsao_picos_por_modelo_holdout}
 
@@ -53,7 +53,7 @@ Observe, nos painéis da esquerda, que todos os modelos treinados acompanham o n
     \label{fig:previsao_todos_ingenuos}
 \end{figure}
 
-As previsões ingênuas chegam a 35~\(\mu\)g/m\(^3\) em mais dias (até 21), porque repetem valores medidos antes: a persistência e a sazonal de 24 horas repetem o valor de 24 horas antes da hora prevista (no horizonte 24, as duas são a mesma previsão), e a sazonal de 48 horas, o de 48 horas antes. Isso reproduz parte dos picos, com atraso, mas erra mais no dia a dia: o MAE delas no horizonte 24 é maior que o de qualquer modelo treinado (Tabela~\ref{tab:previsao_picos_por_modelo}).
+As previsões ingênuas chegam a 35~\(\mu\)g/m\(^3\) em mais dias (até 21), porque repetem valores medidos antes: a persistência e a sazonal de 24 horas repetem o valor de 24 horas antes da hora prevista (no horizonte 24, as duas são a mesma previsão), e a sazonal de 48 horas, o de 48 horas antes. Isso reproduz parte dos episódios de pico, com atraso, mas erra mais no dia a dia: o MAE delas no horizonte 24 é maior que o de qualquer modelo treinado (Tabela~\ref{tab:previsao_picos_por_modelo}).
 
 \section{Resultados do Teste Preliminar}
 
