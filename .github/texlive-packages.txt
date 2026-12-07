@@ -24,3 +24,4 @@ tools
 url
 varwidth
 xkeyval
+babel-english
