@@ -40,7 +40,7 @@ A Figura~\ref{fig:previsao_todos_treinados} mostra, para cada um dos sete modelo
     \label{fig:previsao_todos_treinados}
 \end{figure}
 
-Observe, nos painéis da esquerda, que todos os modelos treinados acompanham o nível da série ao longo dos três anos, inclusive a queda de 2022 para 2023. Nos painéis da direita, nenhum deles alcança os episódios de pico de setembro de 2021 e de 2022 (101 e 73~\(\mu\)g/m\(^3\)): a Tabela~\ref{tab:previsao_picos_por_modelo} mostra que o maior valor previsto por um modelo treinado é de 44,6 em 2021 e de 49,9 em 2022, e que o número de dias em que a previsão chega a 35~\(\mu\)g/m\(^3\) vai de 2 (XGBoost) a 11 (LSTM-R), entre os 45 dias, com pelo menos 12 horas medidas, em que a série chega a esse valor.
+Observe, nos painéis da esquerda, que todos os modelos treinados acompanham o nível da série ao longo dos três anos, inclusive a queda de 2022 para 2023. Nos painéis da direita, nenhum deles alcança os episódios de pico de setembro de 2021 e de 2022 (101 e 73~\(\mu\)g/m\(^3\)). A Tabela~\ref{tab:previsao_picos_por_modelo} mostra que o maior valor previsto por um modelo treinado é de 44,6 em 2021 e de 49,9 em 2022. O número de dias em que a previsão chega a 35~\(\mu\)g/m\(^3\) vai de 2 (XGBoost) a 11 (LSTM-R), entre os 45 dias, com pelo menos 12 horas medidas, em que a série chega a esse valor.
 
 \inputtabela{previsao_picos_por_modelo_holdout}
 
@@ -55,7 +55,7 @@ As previsões ingênuas que repetem valores medidos chegam a 35~\(\mu\)g/m\(^3\)
 
 \section{Resultados do Teste Preliminar}
 
-A Tabela~\ref{tab:metricas_teste_historico} apresenta as métricas no teste preliminar (27 de maio a 31 de dezembro de 2020). Esse período foi o teste dos estudos preliminares: seus resultados foram consultados enquanto as variáveis e os modelos eram definidos, e por isso ele não é usado na comparação (Seção~\ref{sec:divisao_temporal}). Os resultados aparecem aqui como registro. Observe que, também nesse período, a regressão Ridge (MAE de 2,673), o XGBoost (2,696), o Seq2Seq com atenção por faixas (2,721) e o Seq2Seq com atenção (2,737) têm os menores erros; a regressão Ridge e os dois Seq2Seq com atenção ficam em empate estatístico com o XGBoost (Tabela~\ref{tab:pareado_teste_historico}); todos os modelos treinados têm MAE menor que o da melhor previsão ingênua, a média móvel de 24 horas (3,040), e o erro cresce devagar com o horizonte.
+A Tabela~\ref{tab:metricas_teste_historico} apresenta as métricas no teste preliminar (27 de maio a 31 de dezembro de 2020). Esse período foi o teste dos estudos preliminares: seus resultados foram consultados enquanto as variáveis e os modelos eram definidos, e por isso ele não é usado na comparação (Seção~\ref{sec:divisao_temporal}). Os resultados aparecem aqui como registro. Observe que, também nesse período, a regressão Ridge (MAE de 2,673), o XGBoost (2,696), o Seq2Seq com atenção por faixas (2,721) e o Seq2Seq com atenção (2,737) têm os menores erros. A regressão Ridge e os dois Seq2Seq com atenção ficam em empate estatístico com o XGBoost (Tabela~\ref{tab:pareado_teste_historico}), e todos os modelos treinados têm MAE menor que o da melhor previsão ingênua, a média móvel de 24 horas (3,040), e o erro cresce devagar com o horizonte. O negrito tem o mesmo significado das Tabelas~\ref{tab:metricas_holdout} e~\ref{tab:pareado_holdout}.
 
 \inputtabela{metricas_teste_historico}
 

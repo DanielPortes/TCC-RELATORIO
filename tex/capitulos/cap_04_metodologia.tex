@@ -51,7 +51,7 @@ Buscou-se uma série longa, com boa cobertura e com centenas de horas de pico, p
 
 \begin{table}[!htb]
     \centering
-    \caption{Comparação entre as estações Rio Doce e Sapo, as duas mais bem colocadas entre as 38 estações com medições de PM2,5, com valores calculados com toda a série de cada estação, até 2023.}
+    \caption[Comparação entre as estações Rio Doce e Sapo]{Comparação entre as estações Rio Doce e Sapo, as duas mais bem colocadas entre as 38 estações com medições de PM2,5, com valores calculados com toda a série de cada estação, até 2023.}
     \label{tab:escolha_estacao}
     \small
     \begin{tabular}{lrr}
@@ -77,7 +77,7 @@ A estação Sapo fica em Conceição do Mato Dentro, Minas Gerais. O arquivo da 
 
 \begin{table}[!htb]
     \centering
-    \caption[Colunas de medição do arquivo da estação Sapo]{Colunas de medição do arquivo da estação Sapo (2017 a 2023): porcentagem de horas com medição e média, desvio-padrão, mediana e máximo das horas medidas, em \(\mu\)g/m\(^3\).}
+    \caption[Colunas de medição do arquivo da estação Sapo]{Colunas de medição do arquivo da estação Sapo (2017 a 2023): porcentagem de horas com medição e média, desvio-padrão (DP), mediana e máximo (Máx.) das horas medidas, em \(\mu\)g/m\(^3\).}
     \label{tab:colunas_sapo}
     \small
     \setlength{\tabcolsep}{4pt}
@@ -360,11 +360,11 @@ O conjunto de variáveis é enxuto, porque a estação só mede PM2,5, PM10 e pa
         \addlinespace
         Calendário & Hora do dia, dia da semana e mês & Posição nos ciclos (valores inteiros), só na janela \\
         \addlinespace
-        Termos periódicos & Seno e cosseno de oito ciclos: 3, 6, 12 e 24 horas, meia semana e semana, meio ano e ano (16 termos) & Posição nos ciclos (valores contínuos); variável futura conhecida \\
+        Termos periódicos & Seno e cosseno de oito ciclos: 3, 6, 12 e 24 horas, meia semana e semana, meio ano e ano (16 termos) & Posição nos ciclos (valores contínuos); entrada histórica e variável futura conhecida \\
         \addlinespace
-        PM10 do dia anterior & PM10 na mesma hora do dia anterior: \(\text{PM10}(t+k-24)\) & Variável futura conhecida \\
+        PM10 do dia anterior & PM10 na mesma hora do dia anterior: \(\text{PM10}(t+k-24)\) & Entrada histórica e variável futura conhecida \\
         \addlinespace
-        Variação do PM10 & Variação do PM10 nas 3 horas anteriores ao mesmo horário do dia anterior: \(\text{PM10}(t+k-24)-\text{PM10}(t+k-27)\) & Variável futura conhecida \\
+        Variação do PM10 & Variação do PM10 nas 3 horas anteriores ao mesmo horário do dia anterior: \(\text{PM10}(t+k-24)-\text{PM10}(t+k-27)\) & Entrada histórica e variável futura conhecida \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -825,7 +825,7 @@ Esta seção descreve as etapas 5 e 6 da Figura~\ref{fig:caminho_dados}: a busca
 
 Durante a busca de hiperparâmetros, cria-se um exemplo de treino a cada 4 horas, em vez de um por hora: as janelas de treino são emitidas em \(t\), \(t+4\), \(t+8\) e assim por diante. Isso reduz o número de exemplos a um quarto e, com ele, o tempo de cada tentativa. Janelas emitidas em horas vizinhas são quase iguais, pois compartilham 47 das 48 horas de entrada, e por isso pouco se perde. No treino final, cria-se um exemplo a cada 2 horas, valor mantido dos estudos preliminares. Na avaliação, todas as horas são instantes de emissão, para todos os modelos.
 
-A Tabela~\ref{tab:hpo_espaco_busca} mostra os valores testados na busca de hiperparâmetros, e as Tabelas~\ref{tab:hpo_melhores} e~\ref{tab:hpo_xgboost}, os valores escolhidos. Não há uma configuração comum às redes: a taxa de aprendizado escolhida vai de 0,0018 a 0,007, e a LSTM-D, a LSTM-R e o Seq2Seq básico ficaram com duas ou três camadas, enquanto os dois Seq2Seq com atenção ficaram com uma. No Seq2Seq com atenção por faixas, a busca de hiperparâmetros escolheu o maior valor testado da taxa de aprendizado (0,007) e do \textit{dropout} (0,3). A coluna ``Completas'' mostra que de 7 a 12 das 24 tentativas de cada rede da comparação principal foram até o fim; as demais foram interrompidas pela poda. No XGBoost, a busca de hiperparâmetros escolheu árvores rasas, de profundidade 2, e, sem o PM10, a configuração escolhida foi a mesma da comparação principal.
+A Tabela~\ref{tab:hpo_espaco_busca} mostra os valores testados na busca de hiperparâmetros, e as Tabelas~\ref{tab:hpo_melhores} e~\ref{tab:hpo_xgboost}, os valores escolhidos. Não há uma configuração comum às redes da comparação principal: a taxa de aprendizado escolhida vai de 0,0018 a 0,007, e a LSTM-D, a LSTM-R e o Seq2Seq básico ficaram com duas ou três camadas, enquanto os dois Seq2Seq com atenção ficaram com uma. No Seq2Seq com atenção por faixas, a busca de hiperparâmetros escolheu o maior valor testado da taxa de aprendizado (0,007) e do \textit{dropout} (0,3). A coluna ``Completas'' mostra que de 7 a 12 das 24 tentativas de cada rede da comparação principal foram até o fim; as demais foram interrompidas pela poda. No XGBoost, a busca de hiperparâmetros escolheu árvores rasas, de profundidade 2, e, sem o PM10, a configuração escolhida foi a mesma da comparação principal.
 
 \begin{table}[!htb]
     \centering
@@ -844,9 +844,9 @@ A Tabela~\ref{tab:hpo_espaco_busca} mostra os valores testados na busca de hiper
         LSTM-D & Arquitetura & 64, 96, 128, 192, 256 ou 320 neurônios no estado oculto; resumo pelo último estado, pela média ou por atenção \\
         LSTM-R & Arquitetura & 64, 96, 128, 192, 256 ou 320 neurônios no estado oculto \\
         Seq2Seq básico & Arquitetura & 64, 96, 128, 160, 192 ou 256 neurônios no estado oculto \\
-        Seq2Seq com atenção e com atenção por faixas & Arquitetura & codificador com 64 a 160 neurônios; decodificador com 64 a 192; seleção de variáveis com 64 a 128; representação do número da hora com 8, 16, 24 ou 32 dimensões \\
+        Seq2Seq com atenção e com atenção por faixas & Arquitetura & codificador com 64, 96, 128 ou 160 neurônios; decodificador com 64, 96, 128, 160 ou 192; seleção de variáveis com 64, 96 ou 128; representação do número da hora com 8, 16, 24 ou 32 dimensões \\
         XGBoost & Árvores e profundidade & 160, 240, 320 ou 480 árvores; profundidade máxima de 2 a 7; \texttt{max\_bin} 64, 128 ou 256 \\
-        XGBoost & Regularização e amostragem & taxa de aprendizado entre 0,015 e 0,12 (escala logarítmica); fração das janelas por árvore e fração dos atributos por árvore entre 0,60 e 1,0; penalizações \(\lambda\) e \(\alpha\), ganho mínimo por divisão (\(\gamma\)) e peso mínimo por folha; parada antecipada após 10, 15 ou 25 iterações \\
+        XGBoost & Regularização e amostragem & taxa de aprendizado entre 0,015 e 0,12; peso mínimo por folha entre 0,5 e 8; penalização \(\lambda\) entre 0,25 e 8; penalização \(\alpha\) entre \(10^{-8}\) e \(10^{-2}\); ganho mínimo por divisão (\(\gamma\)) entre \(10^{-8}\) e 0,5 (estes cinco em escala logarítmica); fração das janelas por árvore e fração dos atributos por árvore entre 0,60 e 1,0; parada antecipada após 10, 15 ou 25 iterações \\
         Regressão Ridge & Coeficiente de penalização & 0,1; 1; 10; \(10^2\); \(10^3\); \(10^4\), escolhido pelo MAE no bloco de validação \\
         \bottomrule
     \end{tabular}
@@ -868,7 +868,7 @@ O resultado de um treinamento depende dos sorteios aleatórios, como o dos pesos
 \section{Avaliação}
 \label{sec:metricas}
 
-As métricas de avaliação são o MAE, o RMSE, o \(R^2\) e o MBE (Seção~\ref{sec:metricas_avaliacao}); o MAE é o critério de escolha na busca de hiperparâmetros. Também se apresenta o MAE em cada hora do horizonte, pela Equação~\ref{eq:mae_horizonte} da Seção~\ref{sec:metricas_avaliacao}, repetida aqui como Equação~\ref{eq:mae_horizonte_trabalho}.
+Antes do cálculo das métricas, as previsões negativas são trocadas por zero, porque a concentração de PM2,5 não pode ser negativa. As métricas de avaliação são o MAE, o RMSE, o \(R^2\) e o MBE (Seção~\ref{sec:metricas_avaliacao}); o MAE é o critério de escolha na busca de hiperparâmetros. Também se apresenta o MAE em cada hora do horizonte, pela Equação~\ref{eq:mae_horizonte} da Seção~\ref{sec:metricas_avaliacao}, repetida aqui como Equação~\ref{eq:mae_horizonte_trabalho}.
 
 \begin{equation}
     \text{MAE}_{k} =
@@ -909,22 +909,22 @@ Para as horas de pico e para a forma da série prevista, usam-se as medidas da T
 \subsection{Verificações}
 \label{sec:sensibilidades}
 
-Ao contrário das variações da Seção~\ref{sec:fatores}, as verificações testam se as conclusões dependem de escolhas do procedimento (Tabela~\ref{tab:verificacoes}). Duas delas precisam de explicação. Na primeira, os pesos de atenção aprendidos pelo Seq2Seq com atenção por faixas são trocados por pesos iguais, sem treinar o modelo de novo, para testar se os pesos aprendidos importam. Testes parecidos alteram os pesos de atenção de modelos já treinados, permutando-os \cite{jain2019attention} ou zerando parte deles \cite{serrano2019attention}; \citeonline{wiegreffe2019attention} também usaram pesos iguais, mas treinaram o modelo com esses pesos fixos. Na segunda, o XGBoost e a regressão Ridge são treinados novamente recebendo também dados das outras duas estações do mesmo município, Aeroporto e Córregos: o PM2,5 e o PM10 das duas e as variáveis meteorológicas medidas na estação Aeroporto (temperatura, umidade, vento, precipitação, radiação solar e pressão), sempre nas 48 horas anteriores, com os hiperparâmetros do XGBoost da comparação principal (na regressão Ridge, o coeficiente de penalização é escolhido de novo no bloco de validação, entre seis valores, de 1 a \(10^5\)); em outra variante, o treino reúne as janelas das três estações. Nessa verificação, as entradas foram montadas de forma mais simples que na comparação principal (todas as lacunas são imputadas com o último valor medido, as variáveis inteiras de calendário não entram), e o XGBoost é treinado com três sementes. Por isso, os seus resultados são comparados apenas entre as variantes dessa verificação. Essa segunda verificação foi feita depois de conhecidos os resultados da comparação principal, para examinar uma explicação possível para eles.
+Ao contrário das variações da Seção~\ref{sec:fatores}, as verificações testam se as conclusões dependem de escolhas do procedimento (Tabela~\ref{tab:verificacoes}). Duas delas precisam de explicação. Na primeira, os pesos de atenção aprendidos pelo Seq2Seq com atenção por faixas são trocados por pesos iguais, sem treinar o modelo de novo, para testar se os pesos aprendidos importam. Testes parecidos alteram os pesos de atenção de modelos já treinados, permutando-os \cite{jain2019attention} ou zerando parte deles \cite{serrano2019attention}; \citeonline{wiegreffe2019attention} também usaram pesos iguais, mas treinaram o modelo com esses pesos fixos. Na segunda, o XGBoost e a regressão Ridge são treinados novamente recebendo também dados das outras duas estações do mesmo município, Aeroporto e Córregos. Entram o PM2,5 e o PM10 das duas e as variáveis meteorológicas medidas na estação Aeroporto (temperatura, umidade, vento, precipitação, radiação solar e pressão), sempre nas 48 horas anteriores. O XGBoost usa os hiperparâmetros da comparação principal; na regressão Ridge, o coeficiente de penalização é escolhido de novo no bloco de validação, entre seis valores, de 1 a \(10^5\). Em outra variante, o treino reúne as janelas das três estações. Nessa verificação, as entradas foram montadas de forma mais simples que na comparação principal (todas as lacunas são imputadas com o último valor medido, as variáveis inteiras de calendário não entram e as previsões negativas não são trocadas por zero), e o XGBoost é treinado com três sementes. Por isso, os seus resultados são comparados apenas entre as variantes dessa verificação. Essa segunda verificação foi feita depois de conhecidos os resultados da comparação principal, para examinar uma explicação possível para eles.
 
 \begin{table}[!htb]
     \centering
-    \caption{Verificações e onde estão os seus resultados.}
+    \caption{Verificações e a pergunta que cada uma responde.}
     \label{tab:verificacoes}
     \footnotesize
-    \begin{tabular}{>{\raggedright\arraybackslash}p{0.56\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{0.6\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}}
         \toprule
-        \textbf{Verificação} & \textbf{Pergunta} & \textbf{Resultado} \\
+        \textbf{Verificação} & \textbf{Pergunta} \\
         \midrule
-        Janela de 24, 72 e 96 horas (Seção~\ref{sec:formulacao_tarefa}) & 48 horas é adequada? & Tab.~\ref{tab:janela_validacao} \\
-        Nova busca de hiperparâmetros para a perda ponderada (LSTM-D e Seq2Seq com atenção por faixas) & Usar os hiperparâmetros da perda de Huber prejudica a perda ponderada? & Tab.~\ref{tab:verificacao_hpo_holdout} \\
-        MAE recalculado incluindo os valores imputados & Excluí-los muda algo? & Tab.~\ref{tab:sensibilidade_imputados_holdout} \\
-        Pesos iguais para as seis faixas do Seq2Seq com atenção por faixas, sem novo treino & Os pesos importam? & Tab.~\ref{tab:atencao_seq2seq_attention_new__huber} \\
-        PM2,5 e PM10 das estações Aeroporto e Córregos e meteorologia do Aeroporto (XGBoost e regressão Ridge) & Dados de outras estações e meteorologia reduzem o erro? & Tab.~\ref{tab:contexto_holdout} \\
+        Janela de 24, 72 e 96 horas (Seção~\ref{sec:formulacao_tarefa}, Tabela~\ref{tab:janela_validacao}) & 48 horas é adequada? \\
+        Nova busca de hiperparâmetros para a perda ponderada (LSTM-D e Seq2Seq com atenção por faixas) & Usar os hiperparâmetros da perda de Huber prejudica a perda ponderada? \\
+        MAE recalculado incluindo os valores imputados & Excluí-los muda algo? \\
+        Pesos iguais para as seis faixas do Seq2Seq com atenção por faixas, sem novo treino & Os pesos importam? \\
+        PM2,5 e PM10 das estações Aeroporto e Córregos e meteorologia do Aeroporto (XGBoost e regressão Ridge) & Dados de outras estações e meteorologia reduzem o erro? \\
         \bottomrule
     \end{tabular}
 \end{table}

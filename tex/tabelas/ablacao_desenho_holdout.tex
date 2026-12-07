@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
     \centering
-    \caption{Efeito de desfazer cada uma das escolhas do Seq2Seq com atenção por faixas: teste final (2021 a 2023). A linha ``com \textit{input feeding}'' não testa uma escolha: nela, o vetor do passo anterior foi substituído por zeros, que não trazem informação.}
+    \caption[Efeito de desfazer as escolhas do Seq2Seq com atenção por faixas]{Efeito de desfazer cada uma das escolhas do Seq2Seq com atenção por faixas: teste final (2021 a 2023). $\Delta$ MAE é o MAE do caso menos o da base, em \(\mu\)g/m\(^3\). A linha ``com \textit{input feeding}'' não testa uma escolha: nela, o vetor do passo anterior foi substituído por zeros, que não trazem informação.}
     \label{tab:ablacao_desenho_holdout}
     \small
     \setlength{\tabcolsep}{3pt}
@@ -10,7 +10,7 @@
         Caso & Base & caso & base & $\Delta$ MAE & IC de 95\% & Veredito \\
         \midrule
         Seq2Seq com atenção por faixas (sem estado inicial comum por hora) & Seq2Seq com atenção por faixas (Huber) & 2,877 & 2,884 & $-$0,006 & $-$0,021 a 0,009 & empate estatístico \\
-        Seq2Seq com atenção por faixas (com input feeding) & Seq2Seq com atenção por faixas (Huber) & 2,884 & 2,884 & 0,000 & $-$0,012 a 0,012 & empate estatístico \\
+        Seq2Seq com atenção por faixas (com \textit{input feeding}) & Seq2Seq com atenção por faixas (Huber) & 2,884 & 2,884 & 0,000 & $-$0,012 a 0,012 & empate estatístico \\
         Seq2Seq com atenção por faixas (sem as seis faixas) & Seq2Seq com atenção por faixas (Huber) & 2,898 & 2,884 & 0,014 & 0,001 a 0,028 & pior \\
         Seq2Seq com atenção por faixas (consulta sem hora prevista e sem variáveis futuras conhecidas) & Seq2Seq com atenção por faixas (Huber) & 2,883 & 2,884 & $-$0,001 & $-$0,015 a 0,013 & empate estatístico \\
         \bottomrule
