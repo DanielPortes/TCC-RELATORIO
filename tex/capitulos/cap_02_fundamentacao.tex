@@ -85,7 +85,7 @@ Há ainda informações que dependem apenas do relógio e do calendário: a hora
 
 Com essas definições, seja \(\mathbf{x}_t\) o vetor de entrada no instante \(t\), com o valor da série, as variáveis exógenas, os atributos de calendário e as demais informações conhecidas nesse instante.
 
-Algumas informações sobre o futuro já são conhecidas no instante \(t\). A mais simples é o calendário: em \(t\), já se sabe, por exemplo, que daqui a 5 horas serão 18 h de uma terça-feira de setembro. Os atributos de calendário e os termos periódicos do instante \(t+5\) podem, portanto, ser dados ao modelo, pois não dependem de nenhuma medição futura. O mesmo vale para o valor de uma variável exógena 24 horas antes de um instante previsto \(t+k\), isto é, no instante \(t+k-24\): para \(k\leq 24\), esse instante é igual ou anterior a \(t\), e o valor já foi medido. Neste texto, as informações desse tipo são chamadas de \emph{variáveis futuras conhecidas}, as ``entradas futuras conhecidas'' do \textit{Temporal Fusion Transformer} \cite{lim2021tft}: são variáveis cujo valor no instante \(t+k\) já é determinado no instante \(t\). Elas são reunidas no vetor \(\mathbf{z}_{t+k}\), com \(k=1,\ldots,H\). Todas as entradas do modelo são conhecidas no instante \(t\).
+Algumas informações sobre o futuro já são conhecidas no instante \(t\). A mais simples é o calendário: em \(t\), já se sabe, por exemplo, que daqui a 5 horas serão 18 h de uma terça-feira de setembro. Os atributos de calendário e os termos periódicos do instante \(t+5\) podem, portanto, ser dados ao modelo, pois não dependem de nenhuma medição futura. O mesmo vale para o valor de uma variável exógena 24 horas antes de um instante previsto \(t+k\), isto é, no instante \(t+k-24\): para \(k\leq 24\), esse instante é igual ou anterior a \(t\), e o valor já foi medido. Neste texto, as informações desse tipo são chamadas de \emph{variáveis futuras conhecidas}, as ``entradas futuras conhecidas'' do \textit{Temporal Fusion Transformer}, um modelo de redes neurais para previsão de séries temporais \cite{lim2021tft}: são variáveis cujo valor no instante \(t+k\) já é determinado no instante \(t\). Elas são reunidas no vetor \(\mathbf{z}_{t+k}\), com \(k=1,\ldots,H\). Todas as entradas do modelo são conhecidas no instante \(t\).
 
 Um modelo \(f_{\theta}\), cujos parâmetros são reunidos em \(\theta\), transforma uma janela de entrada em uma previsão, conforme a Equação~\ref{eq:janela_supervisionada}.
 
@@ -107,18 +107,18 @@ Um modelo \(f_{\theta}\), cujos parâmetros são reunidos em \(\theta\), transfo
 Quando \(H=1\), o modelo prevê apenas o instante seguinte. Quando \(H>1\), como na Equação~\ref{eq:janela_supervisionada}, ele precisa estimar vários instantes futuros a partir do mesmo instante de emissão \(t\); é a previsão multi-horizonte \cite{lim2021survey,benidis2022deep}. Entre as estratégias para obter os \(H\) valores \cite{taieb2012review}, três são as mais usuais:
 
 \begin{itemize}
-    \item \textbf{Recursiva:} treina-se um modelo com \(H=1\), \(\hat{y}_{t+1}=g_{\theta}(\mathbf{x}_{t-L+1:t})\), e ele é aplicado repetidas vezes: a previsão \(\hat{y}_{t+1}\) é colocada no fim da janela, no lugar do valor que ainda não foi medido, para se obter \(\hat{y}_{t+2}\), e assim por diante até \(\hat{y}_{t+H}\). Essa estratégia é usada, por exemplo, pelo DeepAR \cite{salinas2020deepar}. Sua desvantagem é que o erro de uma previsão entra na entrada das seguintes e se acumula.
-    \item \textbf{Direta:} o modelo produz cada um dos \(H\) valores sem reutilizar as próprias previsões, como na Equação~\ref{eq:janela_supervisionada}. Isso pode ser feito com um modelo para cada horizonte, \(\hat{y}_{t+k}=g_{\theta}^{(k)}(\mathbf{x}_{t-L+1:t})\), ou com um único modelo de \(H\) saídas. Um exemplo é o MQ-RNN (\textit{Multi-horizon Quantile Recurrent Neural Network}) \cite{wen2017mqrnn}, que produz os vários horizontes de uma só vez.
-    \item \textbf{Codificador-decodificador:} o modelo é dividido em duas partes. A primeira, o \emph{codificador}, lê a janela de entrada e a resume em um vetor de tamanho fixo, como quem lê um parágrafo e guarda a ideia principal. A segunda, o \emph{decodificador}, parte desse resumo e gera a sequência prevista um instante de cada vez: primeiro \(\hat{y}_{t+1}\), depois \(\hat{y}_{t+2}\), e assim por diante até \(\hat{y}_{t+H}\). Cada passo do decodificador leva ao passo seguinte o que já foi gerado, de modo que os \(H\) valores de uma mesma previsão são produzidos em sequência. A diferença em relação à estratégia recursiva é que a janela de entrada é lida uma única vez, pelo codificador: nenhuma janela nova é montada a cada passo. Como o resumo tem tamanho fixo, a sequência prevista pode ter comprimento diferente da janela de entrada: o modelo pode ler 48 instantes e prever apenas 24. O \textit{Temporal Fusion Transformer} \cite{lim2021tft}, por exemplo, contém uma estrutura desse tipo.
+    \item \textbf{Recursiva:} treina-se um modelo com \(H=1\), \(\hat{y}_{t+1}=g_{\theta}(\mathbf{x}_{t-L+1:t})\), e ele é aplicado repetidas vezes: a previsão \(\hat{y}_{t+1}\) é colocada no fim da janela, no lugar do valor que ainda não foi medido, para se obter \(\hat{y}_{t+2}\), e assim por diante até \(\hat{y}_{t+H}\). Essa estratégia é usada, por exemplo, pelo modelo DeepAR \cite{salinas2020deepar}. Sua desvantagem é que o erro de uma previsão entra na entrada das seguintes e se acumula.
+    \item \textbf{Direta:} o modelo produz cada um dos \(H\) valores sem reutilizar as próprias previsões, como na Equação~\ref{eq:janela_supervisionada}. Isso pode ser feito com um modelo para cada horizonte, \(\hat{y}_{t+k}=g_{\theta}^{(k)}(\mathbf{x}_{t-L+1:t})\), ou com um único modelo de \(H\) saídas. Um exemplo é a \textit{Multi-horizon Quantile Recurrent Neural Network} (MQ-RNN) \cite{wen2017mqrnn}, que produz os vários horizontes de uma só vez.
+    \item \textbf{Codificador-decodificador:} o modelo é dividido em duas partes. A primeira, o \emph{codificador}, lê a janela de entrada e a resume em um vetor de tamanho fixo, como quem lê um parágrafo e guarda a ideia principal. A segunda, o \emph{decodificador}, parte desse resumo e gera a sequência prevista um instante de cada vez: primeiro \(\hat{y}_{t+1}\), depois \(\hat{y}_{t+2}\), e assim por diante até \(\hat{y}_{t+H}\). Cada passo do decodificador leva ao passo seguinte o que já foi gerado, de modo que os \(H\) valores de uma mesma previsão são produzidos em sequência. A diferença em relação à estratégia recursiva é que a janela de entrada é lida uma única vez, pelo codificador: nenhuma janela nova é montada a cada passo. Como o resumo tem tamanho fixo, a sequência prevista pode ter comprimento diferente da janela de entrada: o modelo pode ler 48 instantes e prever apenas 24. O \textit{Temporal Fusion Transformer} \cite{lim2021tft}, por exemplo, contém um codificador e um decodificador, mas o seu decodificador recebe as variáveis futuras conhecidas, e não as próprias previsões.
 \end{itemize}
 
-A Figura~\ref{fig:estrategias_multi_horizonte} mostra as três estratégias aplicadas à amostra 1 da Figura~\ref{fig:janelamento}: a entrada é formada por \(y_1\), \(y_2\) e \(y_3\) (\(L=3\)), e deseja-se prever \(y_4\) e \(y_5\) (\(H=2\)). Observe que, na estratégia recursiva, o mesmo modelo \(g_{\theta}\) é usado duas vezes: a previsão \(\hat{y}_4\) volta para a janela, no lugar de \(y_4\), que ainda não foi medido, e a nova janela produz \(\hat{y}_5\). Na estratégia direta, um único modelo \(g_{\theta}\) recebe a janela e produz \(\hat{y}_4\) e \(\hat{y}_5\) de uma só vez, e nenhuma previsão volta como entrada. No codificador-decodificador, o codificador resume a janela em um único vetor, e o decodificador produz \(\hat{y}_4\) no passo 1 e \(\hat{y}_5\) no passo 2, levando de um passo ao outro o que já gerou (seta entre os passos). Diferentemente da Figura~\ref{fig:janelamento}, em que as caixas laranja são valores observados (a saída desejada), aqui as caixas laranja de borda tracejada são previsões do modelo. Nenhuma das três estratégias é superior em todos os casos \cite{taieb2012review}.
+A Figura~\ref{fig:estrategias_multi_horizonte} mostra as três estratégias aplicadas à amostra 1 da Figura~\ref{fig:janelamento}: a entrada é formada por \(y_1\), \(y_2\) e \(y_3\) (\(L=3\)), e deseja-se prever \(y_4\) e \(y_5\) (\(H=2\)). Observe que, na estratégia recursiva, o mesmo modelo \(g_{\theta}\) é usado duas vezes: a previsão \(\hat{y}_4\) volta para a janela, no lugar de \(y_4\), que ainda não foi medido, e a nova janela produz \(\hat{y}_5\). Na estratégia direta, um único modelo \(g_{\theta}\) recebe a janela e produz \(\hat{y}_4\) e \(\hat{y}_5\) de uma só vez, e nenhuma previsão volta como entrada. No codificador-decodificador, o codificador resume a janela em um único vetor, e o decodificador produz \(\hat{y}_4\) no passo 1 e \(\hat{y}_5\) no passo 2, levando de um passo ao outro o que já gerou (seta entre os passos). Diferentemente da Figura~\ref{fig:janelamento}, em que as caixas laranja são valores observados (a saída desejada), aqui as caixas laranja de borda tracejada são previsões do modelo. \citeonline{taieb2012review} compararam estratégias recursivas, diretas (com um modelo para cada horizonte) e de múltiplas saídas (com um único modelo de \(H\) saídas) em uma competição de previsão; as de múltiplas saídas tiveram o melhor desempenho nessa competição, mas não há estratégia superior em todos os casos.
 
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[x=0.95cm,y=0.95cm,
         box/.style={draw,minimum size=0.8cm,inner sep=0,font=\small},
-        mod/.style={draw,rounded corners,fill=gray!15,minimum height=0.8cm,minimum width=1.6cm,inner sep=2pt,font=\small},
+        mod/.style={draw,rounded corners,fill=gray!15,minimum height=0.8cm,minimum width=1.6cm,inner xsep=5pt,inner ysep=2pt,font=\small},
         pred/.style={box,fill=orange!25,draw=orange!70!black,dashed,thick},
         seta/.style={-{Latex[length=2.2mm]}}]
         % recursiva
@@ -148,16 +148,16 @@ A Figura~\ref{fig:estrategias_multi_horizonte} mostra as três estratégias apli
         \node[anchor=west,font=\small\bfseries] at (0.5,-6.85) {Codificador-decodificador};
         \foreach \i in {1,2,3}{\node[box,fill=blue!30] at (\i,-9.0) {$y_{\i}$};}
         \node[mod] (enc) at (5.0,-9.0) {codificador};
-        \node[mod,minimum width=1.3cm] (p1) at (8.0,-9.0) {passo 1};
-        \node[mod,minimum width=1.3cm] (p2) at (10.3,-9.0) {passo 2};
-        \node[pred] (ea) at (8.0,-7.7) {$\hat{y}_{4}$};
-        \node[pred] (eb) at (10.3,-7.7) {$\hat{y}_{5}$};
+        \node[mod,minimum width=1.3cm] (p1) at (8.4,-9.0) {passo 1};
+        \node[mod,minimum width=1.3cm] (p2) at (10.6,-9.0) {passo 2};
+        \node[pred] (ea) at (8.4,-7.7) {$\hat{y}_{4}$};
+        \node[pred] (eb) at (10.6,-7.7) {$\hat{y}_{5}$};
         \draw[seta] (3.45,-9.0) -- (enc);
         \draw[seta] (enc) -- node[above,font=\scriptsize] {resumo} (p1);
         \draw[seta] (p1) -- (p2);
         \draw[seta] (p1) -- (ea);
         \draw[seta] (p2) -- (eb);
-        \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (7.25,-9.55) -- (11.05,-9.55) node[midway,below=4pt,font=\scriptsize] {decodificador};
+        \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (7.6,-9.55) -- (11.4,-9.55) node[midway,below=4pt,font=\scriptsize] {decodificador};
         % legenda
         \node[box,fill=blue!30] at (1,-10.9) {};
         \node[anchor=west,font=\small] at (1.5,-10.9) {valor observado};
@@ -173,7 +173,7 @@ A Figura~\ref{fig:estrategias_multi_horizonte} mostra as três estratégias apli
 
 Para saber se um modelo prevê bem, é preciso avaliá-lo em dados que ele não viu durante o treinamento. Por isso, os dados são divididos em três conjuntos. O conjunto de \emph{treino} é usado para ajustar os parâmetros do modelo. O conjunto de \emph{validação}, que não é usado para ajustar os parâmetros, avalia a capacidade de generalização do modelo durante o desenvolvimento: quando o erro de validação começa a subir enquanto o de treino continua caindo, o modelo está memorizando o treino. Por isso, a validação orienta escolhas como o momento de interromper o treinamento e a configuração do modelo. O conjunto de \emph{teste} é separado desde o início e usado apenas no final, para comparar modelos diferentes em dados que não influenciaram nenhuma dessas escolhas.
 
-Em séries temporais, essa divisão deve respeitar a ordem cronológica: o treino vem antes da validação, e esta, antes do teste. Uma divisão aleatória misturaria instantes de períodos diferentes, e o modelo poderia aprender com valores posteriores aos que precisa prever, o que dá uma estimativa otimista demais da qualidade \cite{hyndman2021forecasting,tashman2000out,bergmeir2012crossvalidation}.
+Em séries temporais, essa divisão deve respeitar a ordem cronológica: o treino vem antes da validação, e esta, antes do teste. Uma divisão aleatória misturaria instantes de períodos diferentes, e o modelo poderia aprender com valores posteriores aos que precisa prever, o que dá uma estimativa otimista demais da qualidade \cite{hyndman2021forecasting,tashman2000out}.
 
 A validação cruzada tradicional repete a avaliação em várias divisões dos dados e faz a média dos resultados, mas supõe exemplos independentes entre si, o que não vale para observações vizinhas de uma série. Uma adaptação usual é a \emph{validação cruzada temporal}, também chamada de validação por janela expansiva (\textit{walk-forward}). A Figura~\ref{fig:validacao_walk_forward} ilustra o procedimento com três partições. Observe que, na partição 1, o treino ocupa o bloco 1 e a validação ocupa o bloco 2. Na partição 2, o treino passa a ocupar os blocos 1 e 2, e a validação, o bloco 3. Na partição 3, o treino ocupa os blocos 1 a 3, e a validação, o bloco 4. Em todas as partições, a validação vem depois do treino, e o bloco final, em verde, permanece separado como conjunto de teste, sem participar de nenhuma escolha.
 
@@ -199,30 +199,30 @@ A validação cruzada tradicional repete a avaliação em várias divisões dos 
     \label{fig:validacao_walk_forward}
 \end{figure}
 
-Para \(P\) partições, o resultado usado para comparar configurações é a média dos erros obtidos na validação de cada partição, como mostra a Equação~\ref{eq:cv_temporal}.
+Para \(M\) partições, o resultado usado para comparar configurações é a média dos erros obtidos na validação de cada partição, como mostra a Equação~\ref{eq:cv_temporal}.
 
 \begin{equation}
     \mathcal{L}_{\mathrm{CV}}
     =
-    \frac{1}{P}\sum_{p=1}^{P}
+    \frac{1}{M}\sum_{p=1}^{M}
     \mathcal{L}_{\mathrm{val}}^{(p)}
     \label{eq:cv_temporal}
 \end{equation}
 
-\noindent onde \(\mathcal{L}\) designa uma medida de erro (também chamada de perda), como o erro médio absoluto, a média das diferenças absolutas entre os valores previstos e os observados; \(\mathcal{L}_{\mathrm{val}}^{(p)}\) é o erro obtido na validação da partição \(p\); e \(\mathcal{L}_{\mathrm{CV}}\) é a média entre as \(P\) partições (o índice CV vem de \textit{cross-validation}, validação cruzada).
+\noindent onde \(\mathcal{L}\) designa uma medida de erro (também chamada de perda), como o erro médio absoluto, a média das diferenças absolutas entre os valores previstos e os observados; \(\mathcal{L}_{\mathrm{val}}^{(p)}\) é o erro obtido na validação da partição \(p\); e \(\mathcal{L}_{\mathrm{CV}}\) é a média entre as \(M\) partições (o índice CV vem de \textit{cross-validation}, validação cruzada).
 
 \subsection{Dados Faltantes, Imputação de Dados e Vazamento de Dados}
 \label{sec:dados_faltantes_imputacao}
 
-Dados ambientais reais frequentemente apresentam lacunas, isto é, instantes em que a medição esperada não foi registrada. As causas incluem falhas do sensor, manutenção, problemas de comunicação e descarte de leituras inconsistentes. \citeonline{littlerubin2019statistical} distinguem os casos conforme o motivo da ausência: ela pode ser independente dos valores (por exemplo, uma queda de energia), depender de outras variáveis observadas, ou depender do próprio valor que deixou de ser medido (por exemplo, um sensor que falha justamente quando a concentração é alta). No último caso, a ausência carrega informação sobre o valor perdido e é mais difícil de tratar.
+Dados ambientais reais frequentemente apresentam lacunas, isto é, instantes em que a medição esperada não foi registrada. As causas incluem falhas do sensor, manutenção, problemas de comunicação e descarte de leituras inconsistentes. \citeonline{littlerubin2019statistical} distinguem os casos conforme o motivo da ausência: ela pode ser independente dos valores (por exemplo, uma queda de energia), depender de outras variáveis observadas ou depender do próprio valor que deixou de ser medido (por exemplo, um sensor que falha justamente quando a concentração é alta). No último caso, a ausência carrega informação sobre o valor perdido e é mais difícil de tratar.
 
-Quando há dados faltantes, usam-se técnicas de \emph{imputação de dados}, que preenchem as lacunas, isto é, os valores ausentes, com valores estimados, o que permite formar séries completas para o modelo. Os métodos mais simples repetem o último valor observado ou fazem uma interpolação linear entre o valor anterior e o posterior à lacuna. Outros métodos estimam o valor faltante a partir das demais variáveis medidas no mesmo instante, como a imputação por equações encadeadas (\textit{Multivariate Imputation by Chained Equations}, MICE) e o MissForest \cite{vanbuuren2011mice,stekhoven2012missforest}.
+Quando há dados faltantes, usam-se técnicas de \emph{imputação de dados}, que preenchem as lacunas, isto é, os valores ausentes, com valores estimados, o que permite formar séries completas para o modelo. Os métodos mais simples repetem o último valor observado ou fazem uma interpolação linear entre o valor anterior e o posterior à lacuna. Outros métodos estimam o valor faltante a partir das demais variáveis medidas no mesmo instante, como a imputação por equações encadeadas (\textit{Multivariate Imputation by Chained Equations}, MICE) e o método MissForest \cite{vanbuuren2011mice,stekhoven2012missforest}.
 
 Um valor imputado é uma estimativa e não uma medição. Uma forma de informar essa diferença ao modelo é acrescentar um \emph{indicador de ausência}, uma variável que vale 1 quando o valor original estava faltando e 0 quando foi medido. \citeonline{lipton2016directly} e \citeonline{che2018recurrent} mostraram, em séries clínicas com muitas lacunas, que redes recorrentes que recebem esse indicador junto com os valores imputados têm desempenho melhor do que as que recebem apenas os valores imputados, porque o padrão de ausência também carrega informação. Considere uma série com os valores medidos 12, 14, --, --, 20, em que os traços são lacunas. A interpolação linear preenche as lacunas com 16 e 18, e o indicador de ausência correspondente é 0, 0, 1, 1, 0. O modelo recebe as duas colunas, \((12, 14, 16, 18, 20)\) e \((0, 0, 1, 1, 0)\), e pode aprender a confiar menos nos instantes marcados com 1.
 
 Mesmo com as séries completas, a preparação dos dados exige cuidado. O \emph{vazamento de dados} (\textit{data leakage}) ocorre quando uma etapa de preparação dos dados usa informação que não estaria disponível no instante real da previsão. Três exemplos ilustram o problema. No primeiro, a média e o desvio-padrão usados para normalizar a série (colocar as variáveis em escala comparável) são calculados com todos os dados, inclusive os de validação e de teste, de modo que estatísticas do futuro influenciam o treinamento. No segundo, uma lacuna na validação é imputada por interpolação linear usando uma medição posterior ao instante de emissão. No terceiro, um atributo como a média das últimas 24 horas é calculado incluindo horas posteriores ao instante de emissão.
 
-Para evitar o vazamento de dados, a normalização, a imputação e a criação de atributos devem ser ajustadas apenas com dados anteriores ao período que será avaliado. Em uma validação por janela expansiva, por exemplo, a média e o desvio-padrão são calculados no bloco de treino de cada partição e depois aplicados ao bloco de validação; e as lacunas da validação não podem ser imputadas com medições posteriores ao instante em que a previsão seria feita.
+Para evitar o vazamento de dados, a normalização, a imputação e a criação de atributos devem ser ajustadas apenas com dados anteriores ao período que será avaliado. Em uma validação por janela expansiva, por exemplo, a média e o desvio-padrão são calculados nos dados de treino de cada partição e depois aplicados aos dados de validação dessa partição; e as lacunas da validação não podem ser imputadas com medições posteriores ao instante em que a previsão seria feita.
 
 \section{Redes Neurais}
 \label{sec:redes_neurais_deep_learning}
@@ -233,7 +233,7 @@ Redes neurais artificiais são modelos formados por unidades simples, chamadas n
     \centering
     \begin{subfigure}[t]{0.42\linewidth}
         \centering
-        \includegraphics[width=\linewidth,trim=100 500 320 520,clip]{neuronio-biologico-wikimedia-ptbr.png}
+        \includegraphics[width=\linewidth,trim=100 500 285 520,clip]{neuronio-biologico-wikimedia-ptbr.png}
         \caption{Neurônio biológico.}
         \label{fig:neuronio_biologico}
     \end{subfigure}
@@ -248,23 +248,23 @@ Redes neurais artificiais são modelos formados por unidades simples, chamadas n
     \label{fig:neuronio_biologico_artificial}
 \end{figure}
 
-Na Figura~\ref{fig:neuronio_artificial_perceptron}, observe que cada entrada \(x_j\) é multiplicada por um peso \(w_j\), que os produtos são somados junto com o viés \(b\) (um valor constante que desloca o resultado) e que a soma passa por uma função de ativação \(\phi\), que produz a saída \(\hat{y}\). A Equação~\ref{eq:neuronio_artificial} expressa exatamente essas operações.
+Na Figura~\ref{fig:neuronio_artificial_perceptron}, observe que cada entrada \(x_j\) é multiplicada por um peso \(w_j\), que os produtos são somados junto com o viés \(b\) (um valor constante que desloca o resultado) e que a soma passa por uma função de ativação \(\varphi\), que produz a saída \(\hat{y}\). A Equação~\ref{eq:neuronio_artificial} expressa exatamente essas operações.
 
 \begin{equation}
     a = \sum_{j=1}^{d} w_jx_j + b,
     \qquad
-    \hat{y} = \phi(a)
+    \hat{y} = \varphi(a)
     \label{eq:neuronio_artificial}
 \end{equation}
 
-\noindent onde \(d\) é o número de entradas, \(a\) é a soma ponderada e \(\phi\) é a função de ativação, que introduz não linearidade à rede neural. Exemplos de função de ativação são a sigmoide, \(\sigma(a)=1/(1+e^{-a})\), que devolve valores entre 0 e 1, e a tangente hiperbólica, \(\tanh(a)\), que devolve valores entre \(-1\) e 1. Neste texto, \(\hat{y}\) é sempre a previsão produzida pela camada final da rede, e \(\mathbf{h}\) é o vetor de saídas de uma camada intermediária.
+\noindent onde \(d\) é o número de entradas, \(a\) é a soma ponderada e \(\varphi\) é a função de ativação, que introduz não linearidade na rede neural. Exemplos de função de ativação são a sigmoide, \(\sigma(a)=1/(1+e^{-a})\), que devolve valores entre 0 e 1, e a tangente hiperbólica, \(\tanh(a)\), que devolve valores entre \(-1\) e 1.
 
 Uma rede neural organiza vários neurônios em camadas: as saídas de uma camada são as entradas da camada seguinte. A camada de índice \(\ell\) é descrita pela Equação~\ref{eq:camada_neural}.
 
 \begin{equation}
     \mathbf{h}^{(\ell)}
     =
-    \phi\left(
+    \varphi\left(
         W^{(\ell)}\mathbf{h}^{(\ell-1)}
         +
         \mathbf{b}^{(\ell)}
@@ -272,7 +272,7 @@ Uma rede neural organiza vários neurônios em camadas: as saídas de uma camada
     \label{eq:camada_neural}
 \end{equation}
 
-\noindent onde \(\mathbf{h}^{(\ell-1)}\) é o vetor de saídas da camada anterior (na primeira camada, é a própria entrada), \(W^{(\ell)}\) é a matriz cujos elementos são os pesos da camada \(\ell\), \(\mathbf{b}^{(\ell)}\) é o vetor de vieses e \(\mathbf{h}^{(\ell)}\) é a saída da camada. Em problemas de regressão, a última camada usa a função de ativação linear, que não altera o valor recebido, e a sua saída é a previsão \(\hat{y}\). O treinamento ajusta pesos e vieses para reduzir a \emph{perda}, um número que mede a distância entre as previsões e os valores observados. Para isso, calcula-se o gradiente da perda, isto é, a derivada da perda em relação a cada parâmetro, que indica em que direção e com que intensidade alterá-lo para reduzir a perda; a retropropagação é o procedimento que calcula esses gradientes camada por camada, da saída para a entrada \cite{goodfellow2016deep}.
+\noindent onde \(\mathbf{h}^{(\ell-1)}\) é o vetor de saídas da camada anterior (na primeira camada, é a própria entrada), \(W^{(\ell)}\) é a matriz cujos elementos são os pesos da camada \(\ell\), \(\mathbf{b}^{(\ell)}\) é o vetor de vieses e \(\mathbf{h}^{(\ell)}\) é a saída da camada. Em problemas de regressão, a última camada usa a função de ativação linear, que não altera o valor recebido, e a sua saída é a previsão \(\hat{y}\). Neste texto, \(\hat{y}\) é sempre a previsão produzida pela camada final da rede, e \(\mathbf{h}\) é o vetor de saídas de uma camada intermediária. O treinamento ajusta pesos e vieses para reduzir a \emph{perda}, um número que mede a distância entre as previsões e os valores observados. Para isso, calcula-se o gradiente da perda, isto é, a derivada da perda em relação a cada parâmetro, que indica em que direção e com que intensidade alterá-lo para reduzir a perda; a retropropagação é o procedimento que calcula esses gradientes camada por camada, da saída para a entrada \cite{goodfellow2016deep}.
 
 Aprendizado profundo (\textit{deep learning}) é o treinamento de redes neurais com várias camadas, em que cada camada produz uma representação mais elaborada dos dados \cite{goodfellow2016deep,lecun2015deep}. Ele é um caso particular do aprendizado de máquina.
 
@@ -284,7 +284,7 @@ Redes neurais recorrentes (\textit{Recurrent Neural Networks}, RNNs) são projet
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{rnn_desdobrada_fdeloche_wikimedia.png}
-    \caption[Rede recorrente e seu desdobramento no tempo]{Rede recorrente (à esquerda) e a mesma rede desdobrada no tempo (à direita). As matrizes \(U\), \(V\) e \(W\) são as mesmas em todos os instantes. Fonte: \citeonline{fdeloche2017rnnUnfold}.}
+    \caption[Rede recorrente e seu desdobramento no tempo]{Rede recorrente (à esquerda) e a mesma rede desdobrada no tempo (à direita). As matrizes \(U\), \(V\) e \(W\) são as mesmas em todos os instantes. O rótulo \textit{Unfold} significa ``desdobrar''. Fonte: \citeonline{fdeloche2017rnnUnfold}.}
     \label{fig:rnn_desdobrada}
 \end{figure}
 
@@ -297,7 +297,7 @@ Redes neurais recorrentes (\textit{Recurrent Neural Networks}, RNNs) são projet
     \label{eq:rnn}
 \end{equation}
 
-\noindent onde \(U\), \(V\) e \(W\) são as matrizes de pesos, \(\mathbf{b}\) e \(\mathbf{b}_y\) são vetores de vieses e \(\mathbf{o}_t\) é a saída da rede no instante \(t\), que corresponde à previsão \(\hat{y}_t\) quando a rede é usada para prever. No primeiro instante, \(t=1\), não há estado anterior; usa-se um estado inicial \(\mathbf{h}_0\), normalmente igual ao vetor nulo \cite{goodfellow2016deep}. A partir daí, a informação dos primeiros instantes chega aos últimos pela cadeia de estados.
+\noindent onde \(U\), \(V\) e \(W\) são as matrizes de pesos, \(\mathbf{b}\) e \(\mathbf{b}_y\) são vetores de vieses e \(\mathbf{o}_t\) é a saída da rede no instante \(t\), que corresponde à previsão do instante seguinte, \(\hat{y}_{t+1}\), quando a rede é usada para prever. No primeiro instante, \(t=1\), não há estado anterior; usa-se um estado inicial \(\mathbf{h}_0\), normalmente igual ao vetor nulo \cite{goodfellow2016deep}. A partir daí, a informação dos primeiros instantes chega aos últimos pela cadeia de estados.
 
 Essa cadeia também explica a principal dificuldade das RNNs simples. Para ajustar os pesos, é preciso saber como o estado de um instante antigo \(\tau\) influencia a perda \(\mathcal{L}_t\) em um instante posterior \(t\). Pela regra da cadeia, essa influência é um produto de derivadas, uma por passo de tempo, como mostra a Equação~\ref{eq:gradiente_rnn} \cite{bengio1994learning,pascanu2013difficulty}.
 
@@ -315,12 +315,12 @@ Essa cadeia também explica a principal dificuldade das RNNs simples. Para ajust
 
 \noindent onde \(\operatorname{diag}(1-\mathbf{h}_j^{2})\) é a derivada da tangente hiperbólica, cujos valores estão entre 0 e 1, e \(V\) é a matriz recorrente da Equação~\ref{eq:rnn}. O produto tem \(t-\tau\) fatores. Quando esses fatores, em geral, reduzem o sinal (têm norma menor que 1), o produto diminui exponencialmente com a distância \(t-\tau\) e o gradiente desaparece: os instantes antigos praticamente não contribuem para o ajuste dos pesos, e a rede não aprende dependências longas. Quando o ampliam, o produto cresce exponencialmente e o gradiente explode: as atualizações dos pesos ficam enormes e instáveis, e o treinamento pode divergir. A explosão costuma ser contornada limitando o tamanho do gradiente \cite{pascanu2013difficulty}; o desaparecimento exige mudar a própria estrutura da rede.
 
-A rede de memória de curto e longo prazo (\textit{Long Short-Term Memory}, LSTM) foi proposta para reduzir o desaparecimento do gradiente \cite{hochreiter1997long}. Na forma usada hoje, que inclui o portão de esquecimento acrescentado por \citeonline{gers2000learning}, ela tem uma \emph{célula de memória} \(\mathbf{c}_t\), atualizada por somas em vez de multiplicações sucessivas, e três \emph{portões} (\textit{gates}) que controlam o que entra, o que permanece e o que sai dessa memória. Cada portão é um vetor de valores entre 0 e 1, obtido com a função sigmoide, que multiplica outro vetor elemento a elemento: valores próximos de 0 bloqueiam a informação, e valores próximos de 1 a deixam passar. A Figura~\ref{fig:lstm_cell} mostra a célula, e a Equação~\ref{eq:lstm} dá as operações correspondentes.
+A rede de memória de curto e longo prazo (\textit{Long Short-Term Memory}, LSTM) foi proposta para reduzir o desaparecimento do gradiente \cite{hochreiter1997long}. Na forma usada hoje, que inclui o portão de esquecimento acrescentado por \citeonline{gers2000learning}, ela tem uma \emph{célula de memória} \(\mathbf{c}_t\), atualizada por somas em vez de multiplicações sucessivas pela matriz recorrente \(V\), e três \emph{portões} (\textit{gates}) que controlam o que entra, o que permanece e o que sai dessa memória. Cada portão é um vetor de valores entre 0 e 1, obtido com a função sigmoide, que multiplica outro vetor elemento a elemento: valores próximos de 0 bloqueiam a informação, e valores próximos de 1 a deixam passar. A Figura~\ref{fig:lstm_cell} mostra a célula, e a Equação~\ref{eq:lstm} dá as operações correspondentes.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{lstm_fdeloche_wikimedia.png}
-    \caption[Estrutura interna de uma célula LSTM]{Estrutura interna de uma célula LSTM no instante \(t\), com a memória \(c\), o estado oculto \(h\), os portões \(F_t\), \(I_t\) e \(O_t\) e as operações elemento a elemento. Fonte: \citeonline{fdeloche2017lstmCell}.}
+    \caption[Estrutura interna de uma célula LSTM]{Estrutura interna de uma célula LSTM no instante \(t\), com a memória \(c\), o estado oculto \(h\), os portões \(F_t\), \(I_t\) e \(O_t\) e as operações elemento a elemento. O rótulo \textit{LSTM unit} significa ``unidade LSTM''. Fonte: \citeonline{fdeloche2017lstmCell}.}
     \label{fig:lstm_cell}
 \end{figure}
 
@@ -352,7 +352,7 @@ A quinta linha é o que reduz o desaparecimento do gradiente: de um instante par
 
 Os modelos sequência-para-sequência (\textit{Sequence-to-Sequence}, Seq2Seq) foram propostos para transformar uma sequência de entrada em uma sequência de saída, que pode ter outro comprimento \cite{sutskever2014sequence}. Esse tipo de modelo é composto por duas redes recorrentes. O \emph{codificador} lê a sequência de entrada, um instante de cada vez, e a resume em seus estados. O \emph{decodificador} parte desse resumo e gera a sequência de saída também um instante de cada vez: no passo \(k\), ele produz o \(k\)-ésimo valor da saída, e esse valor é usado no passo seguinte. Na previsão de séries temporais, a sequência de entrada é a janela com os \(L\) valores observados, e a sequência de saída são os \(H\) valores previstos.
 
-A Figura~\ref{fig:seq2seq_sutskever} reproduz a figura original de \citeonline{sutskever2014sequence}, em que o modelo traduz a frase ``ABC'' na frase ``WXYZ''. Observe que cada retângulo é um passo de uma rede recorrente, e que a seta horizontal leva o estado de um passo ao seguinte, como na Figura~\ref{fig:rnn_desdobrada}; os três primeiros retângulos são o codificador e os demais, o decodificador. Nos três primeiros passos, o codificador lê A, B e C, sem produzir saída. No quarto passo, a entrada é o símbolo \texttt{<EOS>} (\textit{end of sequence}), que marca o fim da frase de entrada; a partir dele, o decodificador produz um elemento por passo (W, X, Y e Z), e cada elemento produzido é a entrada do passo seguinte (o W que sai do quarto passo entra, embaixo, no quinto), até que ele produza \texttt{<EOS>} na saída.
+A Figura~\ref{fig:seq2seq_sutskever} reproduz a figura original de \citeonline{sutskever2014sequence}, em que o modelo traduz a frase ``ABC'' na frase ``WXYZ''. Observe que cada retângulo é um passo de uma rede recorrente, e que a seta horizontal leva o estado de um passo ao seguinte, como na Figura~\ref{fig:rnn_desdobrada}; os três primeiros retângulos são o codificador e os demais, o decodificador. Nos três primeiros passos, o codificador lê A, B e C, sem produzir saída. No quarto passo, a entrada é o símbolo \texttt{<EOS>} (\textit{end of sentence}), que marca o fim da frase de entrada; a partir dele, o decodificador produz um elemento por passo (W, X, Y e Z), e cada elemento produzido é a entrada do passo seguinte (o W que sai do quarto passo entra, embaixo, no quinto), até que ele produza \texttt{<EOS>} na saída.
 
 \begin{figure}[htbp]
     \centering
@@ -381,7 +381,7 @@ A Figura~\ref{fig:seq2seq_atencao} reproduz a figura original de \citeonline{bah
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.45\textwidth]{atencao_bahdanau2014_original.png}
-    \caption[Mecanismo de atenção na figura original]{Mecanismo de atenção: o decodificador combina todos os estados do codificador, com pesos de atenção, para gerar a saída de cada passo. Fonte: \citeonline{bahdanau2014neural}.}
+    \caption[Mecanismo de atenção na figura original]{Mecanismo de atenção: o decodificador combina todos os estados do codificador, com pesos de atenção, para gerar a saída de cada passo. Na figura, o índice \(t\) do passo do decodificador corresponde a \(k\) neste texto, e \(T\), a \(L\). Fonte: \citeonline{bahdanau2014neural}.}
     \label{fig:seq2seq_atencao}
 \end{figure}
 
@@ -396,7 +396,7 @@ A Equação~\ref{eq:atencao_aditiva} formaliza o cálculo dos pesos e do resumo,
 \label{eq:atencao_aditiva}
 \end{equation}
 
-\noindent onde \(\mathbf{s}_{k-1}\) é o estado do decodificador antes do passo \(k\); \(e_{k,j}\) é um escore que mede a relevância do estado \(\mathbf{h}_j\) para o passo \(k\); \(W_s\), \(W_h\), \(\mathbf{q}_a\) (representado por \(\mathbf{v}_a\) no artigo original de \citeonline{bahdanau2014neural}) e \(\mathbf{b}_a\) são parâmetros aprendidos; a segunda linha aplica a função \emph{softmax}, que transforma os escores em pesos \(\alpha_{k,j}\) positivos e de soma igual a 1; e \(\mathbf{c}_k\) é o contexto do passo \(k\), a média ponderada dos estados. Por exemplo, com \(L=3\) e pesos \((\alpha_{k,1},\alpha_{k,2},\alpha_{k,3})=(0{,}1;\ 0{,}2;\ 0{,}7)\), o contexto é \(\mathbf{c}_k=0{,}1\,\mathbf{h}_1+0{,}2\,\mathbf{h}_2+0{,}7\,\mathbf{h}_3\): para esse passo, o modelo usa principalmente o que leu no instante mais recente. Em outro passo, os pesos podem ser outros.
+\noindent onde \(\mathbf{s}_{k-1}\) é o estado do decodificador antes do passo \(k\); \(e_{k,j}\) é um escore que mede a relevância do estado \(\mathbf{h}_j\) para o passo \(k\); \(W_s\), \(W_h\), \(\mathbf{q}_a\) (representado por \(\mathbf{v}_a\) no artigo original de \citeonline{bahdanau2014neural}) e \(\mathbf{b}_a\) são parâmetros aprendidos; a segunda linha aplica a função \emph{softmax}, que transforma os escores em pesos \(\alpha_{k,j}\) positivos e de soma igual a 1; e \(\mathbf{c}_k\) é o contexto do passo \(k\), a média ponderada dos estados (não confundir com a memória \(\mathbf{c}_t\) da LSTM). Por exemplo, com \(L=3\) e pesos \((\alpha_{k,1},\alpha_{k,2},\alpha_{k,3})=(0{,}1;\ 0{,}2;\ 0{,}7)\), o contexto é \(\mathbf{c}_k=0{,}1\,\mathbf{h}_1+0{,}2\,\mathbf{h}_2+0{,}7\,\mathbf{h}_3\): para esse passo, o modelo usa principalmente o que leu no instante mais recente. Em outro passo, os pesos podem ser outros.
 
 O decodificador atualiza seu estado e produz a previsão conforme a Equação~\ref{eq:seq2seq_decoder}.
 
@@ -456,7 +456,7 @@ Considere um exemplo: se o valor real em uma hora foi 12 e o modelo previu 11, o
 Nenhum dos dois modos é melhor em todos os casos; cada um resolve um problema e cria outro \cite{bengio2015scheduled}:
 
 \begin{itemize}
-    \item O \textbf{\textit{teacher forcing}} é a forma usual de treinar decodificadores autorregressivos \cite{sutskever2014sequence}. No início do treinamento, as previsões do modelo ainda são ruins; recebendo sempre o valor correto, cada passo aprende a partir de uma entrada certa, e o treinamento é mais rápido e estável. O problema é que o decodificador nunca vê, no treino, os próprios erros que verá no uso real, e pode não saber lidar com eles: um erro no passo 1 vira uma entrada errada no passo 2, e assim por diante.
+    \item O \textbf{\textit{teacher forcing}} é a forma usual de treinar decodificadores autorregressivos \cite{sutskever2014sequence,bengio2015scheduled}. No início do treinamento, as previsões do modelo ainda são ruins; recebendo sempre o valor correto, cada passo aprende a partir de uma entrada certa, e o treinamento é mais rápido e estável. O problema é que o decodificador nunca vê, no treino, os próprios erros que verá no uso real, e pode não saber lidar com eles: um erro no passo 1 vira uma entrada errada no passo 2, e assim por diante.
     \item O \textbf{\textit{free running}} treina o modelo exatamente como ele será usado, recebendo as próprias previsões, e por isso o modelo aprende a conviver com seus erros. O problema é que, no início do treinamento, os erros se acumulam ao longo do horizonte, o que torna o treinamento mais lento e instável.
 \end{itemize}
 
@@ -488,8 +488,8 @@ Uma árvore de decisão é um modelo que divide os exemplos por uma sequência d
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.75\textwidth]{xgboost_chen2016_fig1_original.png}
-    \caption[Previsão do impulsionamento como soma de árvores]{Conjunto de duas árvores: a previsão para cada exemplo é a soma das previsões de cada árvore. Fonte: \citeonline{chen2016xgboost}.}
+    \includegraphics[width=0.9\textwidth]{xgboost_chen2016_fig1_original.png}
+    \caption[Previsão do impulsionamento como soma de árvores]{Conjunto de duas árvores: a previsão para cada exemplo é a soma das previsões de cada árvore. Os rótulos estão em inglês, como no original (\textit{Use Computer Daily}: usa o computador todos os dias; Y: sim; N: não), e os números usam ponto como separador decimal. Fonte: \citeonline{chen2016xgboost}.}
     \label{fig:boosting}
 \end{figure}
 
@@ -516,7 +516,7 @@ A Figura~\ref{fig:boosting} mostra o modelo pronto; a Tabela~\ref{tab:boosting_e
 
 \begin{table}[htbp]
     \centering
-    \caption{Três iterações do impulsionamento por gradiente com \(\eta=0{,}5\), para três pessoas (exemplo ilustrativo de consumo de calorias).}
+    \caption[Três iterações do impulsionamento por gradiente]{Três iterações do impulsionamento por gradiente com \(\eta=0{,}5\), para três pessoas (exemplo ilustrativo de consumo de calorias).}
     \label{tab:boosting_exemplo}
     \small
     \begin{tabular}{lrrr}
@@ -550,7 +550,7 @@ O XGBoost (\textit{Extreme Gradient Boosting}) é uma implementação do impulsi
     \label{eq:xgboost_objetivo}
 \end{equation}
 
-\noindent onde \(\ell\) é a função de perda que compara o valor observado \(y_i\) com a previsão, \(T_k\) é o número de folhas da árvore \(k\), \(\mathbf{w}_k\) é o vetor de valores das folhas, \(\gamma\) penaliza cada folha adicional e \(\lambda\) penaliza valores grandes nas folhas. Na prática, uma divisão só é feita se reduzir a perda mais do que o custo \(\gamma\) da folha nova, e os valores das folhas ficam menores do que a média simples dos resíduos usada no exemplo acima. Com isso, as árvores ficam menos propensas a ajustar o ruído do treino em vez dos padrões gerais \cite{chen2016xgboost}. Além dessa penalidade, o tamanho das árvores é limitado diretamente pela profundidade máxima, isto é, pelo número máximo de perguntas em sequência, um valor escolhido antes do treinamento.
+\noindent onde \(\ell\) é a função de perda que compara o valor observado \(y_i\) com a previsão, \(T_k\) é o número de folhas da árvore \(k\), \(\mathbf{w}_k\) é o vetor de valores das folhas, \(\gamma\) penaliza cada folha adicional e \(\lambda\) penaliza valores grandes nas folhas. Na prática, uma divisão só é feita se reduzir a perda mais do que o custo \(\gamma\) da folha nova, e os valores das folhas ficam menores, em valor absoluto, do que a média simples dos resíduos usada no exemplo acima. Com isso, as árvores ficam menos propensas a ajustar o ruído do treino em vez dos padrões gerais \cite{chen2016xgboost}. Além dessa penalidade, o tamanho das árvores é limitado diretamente pela profundidade máxima, isto é, pelo número máximo de perguntas em sequência, um valor escolhido antes do treinamento.
 
 \section{Treinamento e Hiperparâmetros}
 \label{sec:otimizacao_hpo}
@@ -572,7 +572,7 @@ Os \emph{parâmetros} de um modelo, como os pesos de uma rede neural ou os valor
     \label{eq:huber}
 \end{equation}
 
-\noindent onde \(\delta\) é o limite a partir do qual o erro deixa de ser tratado de forma quadrática. Cada perda tem um valor de previsão que a minimiza: a perda quadrática é minimizada pela média condicional, a perda absoluta pela mediana condicional e a perda de Huber por um valor intermediário \cite{gneiting2011making}. A perda também pode ser ponderada, atribuindo peso maior a determinados exemplos, na linha do aprendizado sensível ao custo \cite{elkan2001foundations}. Neste trabalho, a perda de Huber é a usada no treinamento das redes neurais, e uma perda absoluta ponderada é testada como alternativa.
+\noindent onde \(\delta\) é o limite a partir do qual o erro deixa de ser tratado de forma quadrática. Cada perda tem um valor de previsão que a minimiza: a perda quadrática é minimizada pela média condicional, a perda absoluta pela mediana condicional e a perda de Huber por um valor intermediário \cite{huber1964robust,gneiting2011making}. A perda também pode ser ponderada, atribuindo peso maior a determinados exemplos, na linha do aprendizado sensível ao custo \cite{elkan2001foundations}. Neste trabalho, a perda de Huber é a usada no treinamento das redes neurais, e uma perda absoluta ponderada é testada como alternativa.
 
 \paragraph{Busca de hiperparâmetros.} A busca de hiperparâmetros (\textit{Hyperparameter Optimization}, HPO) automatiza a escolha desses valores. Ajustá-los à mão é trabalhoso, porque muitos interagem entre si e cada teste exige um treinamento completo. Em uma validação simples, escolhe-se a configuração de menor erro de validação, como na Equação~\ref{eq:hpo_objetivo} \cite{feurer2019hyperparameter}.
 
@@ -586,12 +586,12 @@ Os \emph{parâmetros} de um modelo, como os pesos de uma rede neural ou os valor
 
 \noindent onde \(\kappa\) é uma configuração de hiperparâmetros, isto é, um valor para cada um deles; \(\mathcal{K}\) é o espaço de busca, o conjunto das configurações permitidas; \(A\) é o algoritmo de treinamento, que recebe os dados de treino \(D_{\mathrm{treino}}\) e a configuração \(\kappa\) e devolve o modelo ajustado; \(\mathcal{L}_{\mathrm{val}}(\cdot, D_{\mathrm{val}})\) é o erro desse modelo nos dados de validação \(D_{\mathrm{val}}\); \(\arg\min\) indica a configuração que torna esse erro o menor possível; e \(\kappa^{*}\) é a configuração escolhida. Em séries temporais, o erro de validação é substituído pela média entre as partições, \(\mathcal{L}_{\mathrm{CV}}\), da Equação~\ref{eq:cv_temporal}.
 
-O Optuna é uma ferramenta que realiza essa busca de hiperparâmetros \cite{akiba2019optuna}. Cada \emph{tentativa} (\textit{trial}) treina o modelo com uma configuração e devolve seu erro; o amostrador \textit{Tree-structured Parzen Estimator} (TPE) usa as tentativas anteriores para propor configurações mais promissoras, em vez de sorteá-las ao acaso \cite{bergstra2011algorithms,optunaDocsTPE2026}. Como treinar cada tentativa até o fim custa caro, a busca de hiperparâmetros trabalha com um \emph{orçamento}, a quantidade de recursos computacionais que ela pode gastar, medida em número de tentativas e em épocas de treinamento por tentativa. A \emph{poda} usa esse orçamento com mais eficiência, interrompendo cedo as tentativas pouco promissoras. O \textit{Hyperband} faz isso em etapas: treina muitas configurações por poucas épocas, mantém apenas a fração com menor erro e dá a elas mais épocas, repetindo o processo até que poucas configurações sejam treinadas até o fim \cite{li2018hyperband}. Por usar um orçamento limitado, a busca de hiperparâmetros pode não encontrar a melhor configuração possível, e sim uma configuração boa dentro do espaço e do orçamento definidos.
+O Optuna é uma ferramenta que realiza essa busca de hiperparâmetros \cite{akiba2019optuna}. Cada \emph{tentativa} (\textit{trial}) treina o modelo com uma configuração e devolve seu erro; o amostrador \textit{Tree-structured Parzen Estimator} (TPE) usa as tentativas anteriores para propor configurações mais promissoras, em vez de sorteá-las ao acaso \cite{bergstra2011algorithms,optunaDocsTPE2026}. Como treinar cada tentativa até o fim custa caro, a busca de hiperparâmetros trabalha com um \emph{orçamento}, a quantidade de recursos computacionais que ela pode gastar, medida em número de tentativas e em épocas de treinamento por tentativa. A \emph{poda} usa esse orçamento com mais eficiência, interrompendo cedo as tentativas pouco promissoras. O \textit{Hyperband} faz isso em etapas: treina muitas configurações por poucas épocas, mantém apenas a fração com menor erro e dá a elas mais épocas, repetindo o processo até que poucas configurações sejam treinadas até o fim; esse ciclo é executado algumas vezes, cada uma começando com um número diferente de configurações (LI, L. et al., 2018)\nocite{li2018hyperband}. Por usar um orçamento limitado, a busca de hiperparâmetros pode não encontrar a melhor configuração possível, e sim uma configuração boa dentro do espaço e do orçamento definidos.
 
 \section{Métricas de Avaliação}
 \label{sec:metricas_avaliacao}
 
- Nas equações, \(N\) é o número de previsões avaliadas, \(y_i\) é o valor observado, \(\hat{y}_i\) é o valor previsto e \(\bar{y}\) é a média dos valores observados. O erro médio absoluto (\textit{Mean Absolute Error}, MAE) é a média das diferenças absolutas, como mostra a Equação~\ref{eq:mae}, e tem a mesma unidade da grandeza prevista, que neste trabalho é o \(\mu\)g/m\(^3\).
+Nas equações desta seção, \(N\) é o número de previsões avaliadas, \(y_i\) é o valor observado, \(\hat{y}_i\) é o valor previsto e \(\bar{y}\) é a média dos valores observados. O erro médio absoluto (\textit{Mean Absolute Error}, MAE) é a média das diferenças absolutas, como mostra a Equação~\ref{eq:mae}, e tem a mesma unidade da grandeza prevista, que neste trabalho é o \(\mu\)g/m\(^3\).
 
 \begin{equation}
     \text{MAE} =
@@ -619,7 +619,7 @@ O coeficiente de determinação, \(R^2\), compara o erro do modelo com a variabi
 
 \noindent onde o denominador é o erro de uma previsão constante igual à média \(\bar{y}\). Valores próximos de 1 indicam que o modelo explica boa parte da variação; valores próximos de 0, que ele não supera essa previsão constante; e valores negativos, que ele é pior do que ela.
 
-As medidas acima indicam o tamanho do erro, mas não o seu sinal: um modelo que sempre prevê abaixo e outro que erra ora para cima, ora para baixo podem ter o mesmo MAE. O viés médio (\textit{Mean Bias Error}, MBE), na Equação~\ref{eq:mbe}, mostra a direção do erro \cite{willmott2005advantages}.
+As medidas acima indicam o tamanho do erro, mas não o seu sinal: um modelo que sempre prevê abaixo e outro que erra ora para cima, ora para baixo podem ter o mesmo MAE. O viés médio (\textit{Mean Bias Error}, MBE), na Equação~\ref{eq:mbe}, mostra a direção do erro.
 
 \begin{equation}
     \text{MBE} =
@@ -629,7 +629,7 @@ As medidas acima indicam o tamanho do erro, mas não o seu sinal: um modelo que 
 
 Valores negativos indicam que o modelo subestima a concentração de forma sistemática, e positivos, que a superestima.
 
-Um erro isolado também não diz se o modelo é útil: um MAE de 3~\(\mu\)g/m\(^3\) pode ser bom ou ruim, conforme a dificuldade da série. Por isso, o erro de um modelo é comparado com o de \emph{previsões ingênuas}, que não exigem treinamento, como repetir o último valor observado (persistência), repetir o valor da mesma hora do dia anterior (previsão sazonal) ou usar a média das últimas horas (média móvel) \cite{hyndman2021forecasting}. Um modelo só acrescenta algo se errar menos que elas.
+Um erro isolado também não diz se o modelo é útil: um MAE de 3~\(\mu\)g/m\(^3\) pode ser bom ou ruim, conforme a dificuldade da série. Por isso, o erro de um modelo é comparado com o de \emph{previsões ingênuas}, que não exigem treinamento, como repetir o último valor observado (persistência), repetir o valor da mesma hora do dia anterior (previsão sazonal) ou usar a média das últimas horas (média móvel). \citeonline{hyndman2021forecasting} recomendam comparar todo método de previsão com métodos simples desse tipo, como a persistência e a previsão sazonal. Um modelo só acrescenta algo se errar menos que elas.
 
 Por fim, o MAE pode ser calculado separadamente para cada horizonte \(k=1,\ldots,H\), como na Equação~\ref{eq:mae_horizonte}.
 
@@ -677,7 +677,7 @@ A Figura~\ref{fig:bootstrap_blocos} mostra o procedimento com um período de tes
         \node[anchor=west,font=\scriptsize] at (6.6,-2.7) {\(\Rightarrow\ \text{MAE}_B-\text{MAE}_A = d_2\)};
         \node[anchor=west,font=\scriptsize,align=left] at (6.6,-3.55) {\(d_1,d_2,\ldots,d_{2000}\ \Rightarrow\) IC de 95\%};
     \end{tikzpicture}
-    \caption[Bootstrap em blocos com blocos de uma semana]{Bootstrap em blocos com blocos de uma semana. Dentro de cada bloco, as horas mantêm a ordem original; os blocos são sorteados com reposição, e a diferença de erro entre os modelos é recalculada em cada reamostragem. Elaboração própria, com base em \citeonline{kunsch1989jackknife} e \citeonline{politis1992circular}.}
+    \caption[Bootstrap em blocos com blocos de uma semana]{Bootstrap em blocos com blocos de uma semana. Dentro de cada bloco, as horas mantêm a ordem original; os blocos são sorteados com reposição, e a diferença de erro entre os modelos é recalculada em cada reamostragem. Para simplificar, os blocos aparecem alinhados às semanas; no método de \citeonline{kunsch1989jackknife} e na versão circular, um bloco pode começar em qualquer hora. Elaboração própria, com base em \citeonline{kunsch1989jackknife} e \citeonline{politis1992circular}.}
     \label{fig:bootstrap_blocos}
 \end{figure}
 
@@ -690,7 +690,7 @@ A Figura~\ref{fig:bootstrap_ic} mostra esses dois casos com dados sintéticos. C
     \definecolor{linhaIC}{RGB}{0,114,178}
     \definecolor{linhaZero}{RGB}{200,70,70}
     \begin{tikzpicture}[x=0.125cm,y=1cm,every node/.style={font=\small}]
-        \foreach \mu/\sd/\lo/\hi/\yo/\titulo in {37.5/3.83/30/45/0/{(a) IC inteiro acima de zero: o modelo A erra menos que o B},3.5/4.34/-5/12/-4.1/{(b) IC contém o zero: empate estatístico}}{
+        \foreach \mu/\sd/\lo/\hi/\yo/\titulo in {37.5/3.83/30/45/0/{(a) IC inteiro acima de zero: o modelo A erra menos que o B},3.5/4.34/-5/12/-4.6/{(b) IC contém o zero: empate estatístico}}{
             \begin{scope}[yshift=\yo cm]
                 \fill[faixaIC] ({\lo+20},0) rectangle ({\hi+20},1.9);
                 \foreach \i in {-20,-18,...,58}{

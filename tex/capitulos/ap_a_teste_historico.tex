@@ -2,7 +2,7 @@
 \chapter{Tabelas e Figuras Complementares}
 \label{ap:teste_historico}
 
-Este apêndice reúne as tabelas e as figuras que complementam o Capítulo~\ref{chap:resultados} e os resultados do teste preliminar.
+Este apêndice reúne as tabelas e as figuras que complementam o Capítulo~\ref{chap:resultados}, além dos resultados do teste preliminar.
 
 \section{Tabelas Complementares do Teste Final}
 
@@ -10,30 +10,28 @@ As tabelas desta seção detalham resultados discutidos no Capítulo~\ref{chap:r
 
 \inputtabela{matriz_holdout}
 
-\inputtabela{fatorial_perda_holdout}
-
-\inputtabela{janela_validacao}
-
 \inputtabela{dinamica_holdout}
+
+\inputtabela{fatorial_perda_holdout}
 
 \inputtabela{extras_holdout}
 
 \inputtabela{ablacao_desenho_holdout}
 
-\inputtabela{atencao_contrafactual_seq2seq_attention_new__huber}
-
 \inputtabela{ablacao_pm10_holdout}
 
-\inputtabela{sensibilidade_imputados_holdout}
-
 \inputtabela{verificacao_hpo_holdout}
+
+\inputtabela{atencao_contrafactual_seq2seq_attention_new__huber}
+
+\inputtabela{sensibilidade_imputados_holdout}
 
 \inputtabela{contexto_holdout}
 
 \section{Previsões de Todos os Modelos}
 \label{sec:ap_previsoes_todos}
 
-A Figura~\ref{fig:previsao_todos_treinados} mostra, para cada um dos sete modelos treinados, a previsão no horizonte 24 do teste final inteiro (2021 a 2023), agregada por dia como na Figura~\ref{fig:previsao_por_ano}: à esquerda, a média diária, e, à direita, o máximo diário. A série medida está em preto em todos os painéis. A Figura~\ref{fig:previsao_todos_ingenuos} mostra o mesmo para as cinco previsões ingênuas. Cada dia só aparece se tiver pelo menos 12 horas medidas, e os mesmos dias valem para todos os modelos. As previsões das redes e do XGBoost são a média das quatro sementes; as da regressão Ridge e das previsões ingênuas vêm de uma execução, porque não dependem de semente. O MAE no título de cada painel é o da previsão média das sementes e por isso fica um pouco abaixo do MAE no horizonte 24 da Tabela~\ref{tab:metricas_holdout}, que é a média dos MAE de cada semente.
+A Figura~\ref{fig:previsao_todos_treinados} mostra, para cada um dos sete modelos treinados, a previsão no horizonte 24 do teste final inteiro (2021 a 2023), agregada por dia como na Figura~\ref{fig:previsao_por_ano}: à esquerda, a média diária, e, à direita, o máximo diário. A série medida está em preto em todos os painéis. A Figura~\ref{fig:previsao_todos_ingenuos} mostra o mesmo para as cinco previsões ingênuas. Cada dia só aparece se tiver pelo menos 12 horas medidas, e os mesmos dias valem para todos os modelos. As previsões das redes e do XGBoost são a média das quatro sementes; as da regressão Ridge e das previsões ingênuas vêm de uma execução, porque não dependem de semente. O MAE no título de cada painel é o da previsão média das sementes; por isso, nas redes e no XGBoost, ele fica um pouco abaixo do MAE no horizonte 24 da Tabela~\ref{tab:metricas_holdout}, que é a média dos MAE de cada semente.
 
 \begin{figure}[!htbp]
     \centering
@@ -53,10 +51,10 @@ Observe, nos painéis da esquerda, que todos os modelos treinados acompanham o n
     \label{fig:previsao_todos_ingenuos}
 \end{figure}
 
-As previsões ingênuas chegam a 35~\(\mu\)g/m\(^3\) em mais dias (até 21), porque repetem valores medidos antes: a persistência e a sazonal de 24 horas repetem o valor de 24 horas antes da hora prevista (no horizonte 24, as duas são a mesma previsão), e a sazonal de 48 horas, o de 48 horas antes. Isso reproduz parte dos episódios de pico, com atraso, mas erra mais no dia a dia: o MAE delas no horizonte 24 é maior que o de qualquer modelo treinado (Tabela~\ref{tab:previsao_picos_por_modelo}).
+As previsões ingênuas que repetem valores medidos chegam a 35~\(\mu\)g/m\(^3\) em mais dias (18 a 21) que qualquer modelo treinado (no máximo 11): a persistência e a sazonal de 24 horas repetem o valor de 24 horas antes da hora prevista (no horizonte 24, as duas são a mesma previsão), e a sazonal de 48 horas, o de 48 horas antes. Isso reproduz parte dos episódios de pico, com atraso, mas erra mais no dia a dia: o MAE delas no horizonte 24 é maior que o de qualquer modelo treinado (Tabela~\ref{tab:previsao_picos_por_modelo}).
 
 \section{Resultados do Teste Preliminar}
 
-A Tabela~\ref{tab:metricas_teste_historico} apresenta as métricas no teste preliminar (27 de maio a 31 de dezembro de 2020). Esse período foi o teste dos estudos preliminares: seus resultados foram consultados enquanto as variáveis e os modelos eram definidos, e por isso ele não é usado na comparação (Seção~\ref{sec:divisao_temporal}). Os resultados aparecem aqui como registro. Observe que, também nesse período, a regressão Ridge (MAE de 2,673), o XGBoost (2,696) e o Seq2Seq com atenção por faixas (2,721) têm os menores erros, todos os modelos treinados têm MAE menor que o da melhor previsão ingênua, a média móvel de 24 horas (3,040), e o erro cresce devagar com o horizonte.
+A Tabela~\ref{tab:metricas_teste_historico} apresenta as métricas no teste preliminar (27 de maio a 31 de dezembro de 2020). Esse período foi o teste dos estudos preliminares: seus resultados foram consultados enquanto as variáveis e os modelos eram definidos, e por isso ele não é usado na comparação (Seção~\ref{sec:divisao_temporal}). Os resultados aparecem aqui como registro. Observe que, também nesse período, a regressão Ridge (MAE de 2,673), o XGBoost (2,696) e o Seq2Seq com atenção por faixas (2,721) e o Seq2Seq com atenção (2,737) têm os menores erros, em empate estatístico com o XGBoost, todos os modelos treinados têm MAE menor que o da melhor previsão ingênua, a média móvel de 24 horas (3,040), e o erro cresce devagar com o horizonte.
 
 \inputtabela{metricas_teste_historico}
