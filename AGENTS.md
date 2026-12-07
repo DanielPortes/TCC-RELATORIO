@@ -2,10 +2,10 @@
 
 Texto do TCC "Estudo comparativo de modelos para previsão horária de PM2,5" (UFJF, Bacharelado em Ciência da Computação), orientado pela professora Luciana Conceição Dias Campos. Este repositório (`DanielPortes/TCC-RELATORIO`) é **público** no GitHub: tudo o que entra em commit fica visível.
 
-Situação em 23/11/2026:
-- Defesa marcada para 02/12/2026.
-- Entrega à banca combinada com a orientadora para sexta, 27/11/2026.
-- Banca: Éder, Léo e a orientadora; o suplente ainda não foi definido.
+Situação em 06/12/2026:
+- Defesa **online em 09/12/2026** (a data anterior, 02/12, foi adiada).
+- Banca: Heder Soares Bernardino, Leonardo Goliatt da Fonseca e a orientadora; suplente, Jairo Francisco de Souza (como em `main.tex`).
+- Depois das correções da rodada 6, a orientadora liberou o envio do texto à banca como versão final.
 
 ## Estrutura e comandos
 
@@ -18,8 +18,9 @@ Situação em 23/11/2026:
 
 **Tabelas geradas:**
 - `tex/tabelas/` é gerado pelo código do protocolo (`scripts/thesis/analyze.py`, no repositório `../TCC-wsl`). Número ou rótulo de tabela se muda lá, não à mão.
-- Esse código existe em `origin/master` e na branch `revisao-luciana4`. Para rodar os scripts de figuras deste repositório, aponte `THESIS_CODE_DIR` para uma cópia dessa branch (a que contém `scripts/thesis/`).
-- O checkout local de `master` do `TCC-wsl` está 22 commits atrás e **não tem** `scripts/thesis/`. Não conclua nada sobre o protocolo olhando só esse checkout.
+- Os treinamentos (set. 2026) gravaram o commit `f4726ee`, que não está em nenhuma branch porque o histórico foi rebaseado depois; o mesmo código, com árvore idêntica, é o commit `5a6a23a` de `origin/master`.
+- As tabelas atuais (27/11/2026) foram geradas pelo commit `7140109` da branch `revisao-luciana4` (2.000 reamostragens do bootstrap em todas as tabelas, comparação com o XGBoost, verificação com as estações vizinhas). Em 06/12/2026, `origin/master` foi avançado até esse commit, e o repositório do código ficou público, porque a conclusão aponta para ele. Para conferir o protocolo, leia `git show origin/master:<arquivo>`. Para rodar os scripts de figuras deste repositório, aponte `THESIS_CODE_DIR` para uma cópia desse commit.
+- O checkout local de `master` do `TCC-wsl` está muitos commits atrás de `origin/master`, tem alterações não commitadas e **não tem** `scripts/thesis/`. Não conclua nada sobre o protocolo olhando só esse checkout.
 
 **Comandos:**
 - Compilar: `latexmk -pdf main.tex`. O workflow do GitHub compila com `latexmk -pdf -interaction=nonstopmode -halt-on-error`.
@@ -35,10 +36,11 @@ Situação em 23/11/2026:
 |---|---|---|---|
 | 1 a 4 | jun. a nov. 2026 | Resumo, Caps. 1 a 3 e Cap. 4 até a 4.2.1 | `revisoes-orientadora/CRITICAS_E_PREFERENCIAS_ORIENTADORA.md` (consolidado) e `revisoes-orientadora/luciana4_*` |
 | 5 | 20 e 21/11/2026 | Resumo, Caps. 1 a 4 inteiros e Cap. 5 até a Seção 5.3 | Fora do repositório, em `../Revisoes-orientadora/luciana5/`: `Resumo das correções.md`, `Análise crítica ponto a ponto.md` e a transcrição |
+| 6 | 06/12/2026 | Só o Cap. 4 (Seções 4.3 a 4.8), anotado à mão no PDF, sem áudio | Fora do repositório, em `../Revisoes-orientadora/luciana6/`. As anotações são tinta achatada, sem comentários de PDF: para achá-las, compare a renderização das páginas com o PDF da rodada 5 |
 
 **Sobre essas fontes:**
 - O consolidado das rodadas 1 a 4 diz que os Caps. 4 a 6 não foram lidos. Isso deixou de valer na rodada 5.
-- Da Seção 5.4 em diante, o Cap. 6 e o apêndice ainda não foram lidos por ela.
+- Da Seção 5.4 em diante, o Cap. 6 e o apêndice ainda não foram lidos por ela. Na rodada 6 ela leu só o Cap. 4.
 - Os Caps. 1 a 3 foram aprovados no conteúdo ("ficou muito legal"), com correções pontuais.
 - O Cap. 4 é a prioridade: ela o chamou de "muito confuso" e de "filé-mignon do trabalho".
 
@@ -103,6 +105,12 @@ Quebrar qualquer uma é regressão.
     - validação e teste: escreva as duas funções. A validação avalia a generalização durante o desenvolvimento e orienta as escolhas; o teste compara modelos em dados que não influenciaram nenhuma escolha.
 14. **Ganho só se afirma quando o intervalo de confiança exclui o zero.** Caso contrário, é empate estatístico. Números vêm das tabelas geradas.
 
+**Lições da rodada 6** (só no Cap. 4), na mesma linha:
+- Termo usado antes de definido: "semente", "nível". Defina no lugar em que aparece pela primeira vez.
+- Escolha própria apresentada sem dizer que é própria: diga "é uma escolha deste trabalho" e, quando houver, cite quem faz algo parecido.
+- Tabela onde uma figura explica melhor (a defasagem do PM10 virou figura).
+- Equação do Cap. 2 só citada no Cap. 4: repita-a no Cap. 4, com o rótulo próprio, em vez de mandar o leitor voltar.
+
 ## Capítulos já aprovados
 
 Nos Caps. 1 a 3, faça só as correções que ela marcou. Nada de reescrever, acrescentar parágrafo de justificativa ou "melhorar" trecho aprovado sem pedido do autor. Foi isso que gerou boa parte das críticas da rodada 5.
@@ -117,7 +125,7 @@ Nos Caps. 1 a 3, faça só as correções que ela marcou. Nada de reescrever, ac
 
 - É um TCC de graduação: direto e fácil de acompanhar. Frases curtas, uma ideia por parágrafo.
 - Cada resultado é dito uma vez; não repita no fim da seção, na discussão e na conclusão.
-- O PDF tem 92 páginas. As figuras pedidas por ela podem entrar. Para não crescer, prefira cortar ressalvas e verificações redundantes do corpo a cortar exemplos e figuras.
+- O PDF tem 125 páginas (06/12/2026). As figuras pedidas por ela podem entrar. Para não crescer, prefira cortar ressalvas e verificações redundantes do corpo a cortar exemplos e figuras.
 - Não acrescente experimento, métrica ou seção sem o autor pedir.
 
 ## Estado dos resultados (teste final, 2021 a 2023)
