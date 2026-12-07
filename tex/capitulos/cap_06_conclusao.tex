@@ -16,7 +16,7 @@ As etapas previstas nos objetivos foram cumpridas: a preparação da série, a i
 
 Nesta série, modelos mais elaborados não trouxeram ganho sobre os mais simples, e, entre os dois de menor erro, o princípio da parcimônia favorece a regressão Ridge. As variações e verificações (função de perda, aprendizado residual, atenção por faixas e PM10) não mudaram quais modelos têm os menores erros, e acrescentar as estações vizinhas ou variáveis meteorológicas de uma estação do mesmo município não reduziu o erro de forma relevante (no XGBoost, a maior redução foi de 0,5\%; na regressão Ridge, as variáveis meteorológicas aumentaram o erro). O resultado reforça a recomendação de incluir previsões ingênuas e uma regressão linear em comparações desse tipo \cite{hyndman2021forecasting,zeng2023transformers}.
 
-Além da comparação, o trabalho deixa um procedimento reproduzível. Toda a execução segue arquivos de configuração, e cada treinamento grava as sementes, os hiperparâmetros e a versão do código e dos dados. As tabelas e as figuras de resultados são geradas por programa a partir das previsões salvas, sem transcrição manual. O código está disponível em \url{https://github.com/DanielPortes/TCC}.
+Além da comparação, o trabalho deixa um procedimento reproduzível. Toda a execução segue arquivos de configuração, e cada treinamento das redes e do XGBoost, na comparação principal e nas variações, grava as sementes, os hiperparâmetros e a versão do código e dos dados. As tabelas e as figuras de resultados são geradas por programa a partir das previsões salvas, sem transcrição manual. O código está disponível em \url{https://github.com/DanielPortes/TCC}.
 
 \section{Limitações}
 

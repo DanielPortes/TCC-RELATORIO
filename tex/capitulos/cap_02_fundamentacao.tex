@@ -297,7 +297,7 @@ Redes neurais recorrentes (\textit{Recurrent Neural Networks}, RNNs) são projet
     \label{eq:rnn}
 \end{equation}
 
-\noindent onde \(U\), \(V\) e \(W\) são as matrizes de pesos, \(\mathbf{b}\) e \(\mathbf{b}_y\) são vetores de vieses e \(\mathbf{o}_t\) é a saída da rede no instante \(t\), que corresponde à previsão do instante seguinte, \(\hat{y}_{t+1}\), quando a rede é usada para prever. No primeiro instante, \(t=1\), não há estado anterior; usa-se um estado inicial \(\mathbf{h}_0\), normalmente igual ao vetor nulo \cite{goodfellow2016deep}. A partir daí, a informação dos primeiros instantes chega aos últimos pela cadeia de estados.
+\noindent onde \(U\), \(V\) e \(W\) são as matrizes de pesos, \(\mathbf{b}\) e \(\mathbf{b}_y\) são vetores de vieses e \(\mathbf{o}_t\) é a saída da rede no instante \(t\), que corresponde à previsão do instante seguinte, \(\hat{y}_{t+1}\), quando a rede é usada para prever. No primeiro instante, \(t=1\), não há estado anterior; usa-se um estado inicial \(\mathbf{h}_0\) \cite{goodfellow2016deep}, normalmente igual ao vetor nulo. A partir daí, a informação dos primeiros instantes chega aos últimos pela cadeia de estados.
 
 Essa cadeia também explica a principal dificuldade das RNNs simples. Para ajustar os pesos, é preciso saber como o estado de um instante antigo \(\tau\) influencia a perda \(\mathcal{L}_t\) em um instante posterior \(t\). Pela regra da cadeia, essa influência é um produto de derivadas, uma por passo de tempo, como mostra a Equação~\ref{eq:gradiente_rnn} \cite{bengio1994learning,pascanu2013difficulty}.
 
